@@ -1,0 +1,227 @@
+{
+  "01": {
+    "sha256": "9b28e72246494f64c5ad8ccef3666b6b1fa82c91754937f6fea2580e27ad0fb7",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "02": {
+    "sha256": "e15c22ee915b0f043ada4c9db2585e92aa4ce0de426716474d3cc910297ce365",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "03": {
+    "sha256": "707141727bc8d1c2d5057b555a0ce51ffdf55f04189edfd484594252602c0ea1",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "04": {
+    "sha256": "7525cd2c05e3c8b1856f1bdfa23b3ad14ebc7d408018a3aab21c40380d902cc2",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "05": {
+    "sha256": "8f56f8b21e771de352a971f981da9ab91625d45da982881ff2fda953f573965f",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "06": {
+    "sha256": "1b67ba8bd3f73509f307b857062519af85ae5ee55f3c68bdf1c89b34813928c1",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "07": {
+    "sha256": "ad630ad14f0b5c0f18d92ac52b5a3efdb6562a24559aba746663d6e903ca2b54",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "08": {
+    "sha256": "8e682b7e0521fd5860daba3ab3cfd01241f8766849634658753d4d22f9c8fcfa",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "09": {
+    "sha256": "ebb060e63c83338175eb68479b5a15630ad74511a79c21632ecaf56c3d4ab427",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "10": {
+    "sha256": "4bd03a03d10899bb497ca10719152ed1c1f23d7715066c4c7235103e91c5f547",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "11": {
+    "sha256": "eaedfdfa7a8802c0694ec8a6806d178852eea4c3d4a7060fae1a25380ada4874",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "12": {
+    "sha256": "ca297a6e77432115f54f5e9e00e0b90ec1cfb7f0818f87b6bd6d1ba1f7a3a3b4",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "13": {
+    "sha256": "91b9ed266cb4a14b2ed61212cfa5705a6dfb6a7d8a9d175f819c1615707a977c",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "14": {
+    "sha256": "d739875115b07c61d7e7552695538e432b4d2b1e280dcc512d0271b875f1db0d",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "15": {
+    "sha256": "84879dade0a12ba02d408d2512a1e4967a85f56a25e5a876b744eadbcee4a4f8",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "16": {
+    "sha256": "003ddf4e70563ca5b181420cb7e439a2fd8b3e7ba8405beddac6eb66822cdf42",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "17": {
+    "sha256": "cad3ef05ebc60645bab8afbcc6940742a57e7e8fbf180abd1eec910a2b90b0f8",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "18": {
+    "sha256": "6ba7605cd573c8c2bd397e3a810a9467d32aa557bc8cc5a92fae9d5710f4f596",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "19": {
+    "sha256": "6ff83c798621f65a34ba376cebeb1f954be2ac0e741a8c4335c6a2c339ca701a",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "20": {
+    "sha256": "c12d249cc4f88b15e03350e61c005444f79072b6c15d33d8dcefe595940a71e4",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "21": {
+    "sha256": "adc3870e025a02862da888662c924fd05204f85ed378d659bfcdf5979d19d5b6",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "22": {
+    "sha256": "d820f942be03116422588bf5f8ed6da3df5e80da02870fa2fbf476da66c407a2",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "23": {
+    "sha256": "7fd1ca07d288f570ce291c854d23e88a0aa66f8ff601c68a66bf134937701942",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "24": {
+    "sha256": "e372a5784a004ee6ae0d8079d6419842e9c1f8c4fe102cbcd8660c680c884d63",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "25": {
+    "sha256": "c3abe4c47732c46c30527411f976c88de969c244ae9e09b881d1cbabb6fa3406",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "26": {
+    "sha256": "725ddae0e84d395fdcff2d733083c5427e15853b4517af45cb13c5ee09b65bae",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "27": {
+    "sha256": "51ace8800d3105769c1c8abb4e785387355461fb41ffe461e60fb8e725ceb0b9",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "28": {
+    "sha256": "fa19ea3da8315e4d9a038210209d3f10bd9b8977888f538dadb84e5921d3ebb9",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "29": {
+    "sha256": "0f903ed58d346039f8d6337b769f4847b0fbfe6353779038b585e62021ba5df8",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "30": {
+    "sha256": "70c607659aeec7de184a85a8de678aa9727ba7bf3e3cf5077de11d767c44bf4f",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "31": {
+    "sha256": "d4a1f76dd78909f1da814fbec5c6beafc78ba4668a74edae1d95aab59d52f519",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "32": {
+    "sha256": "41e70cffc58d0dedf9cd6f456a02f753a4f2313212d66e80f38d6b4780ddee7d",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "33": {
+    "sha256": "6e7ff7050d2d7314d971a28c2d38493f9b01f87f89c8fc0687aaa80a93a7d738",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "34": {
+    "sha256": "6a1ed7777affb3ddba26f4362fc6ff95a408bb0c010512a0467ca8b5295ea199",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "35": {
+    "sha256": "55f26a89a67feb3598360d6e6ed27ab3788d804be463958634af63533fe059f0",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "36": {
+    "sha256": "62607bb189347bcabab21a593aae1825b1a011be79b16d6ab9839bd4870f58c2",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "37": {
+    "sha256": "4f793158e5699d6fa7fdea365b55fcfb139cc94e0470bcf13859e951fe3cb0f0",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "38": {
+    "sha256": "d76ac95bf28b301280cc82e73afbed603f47d7b22adbf11cc6d181cf2c34afcf",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "39": {
+    "sha256": "6868ab5423b2d51809e183bce8bdeea493f02d14f7c613da09c4baa02ba7d170",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "40": {
+    "sha256": "1f3ea783205016af536ad08ddbe844cca476b4bc1c4e3c40817a69c08e7a0e12",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "41": {
+    "sha256": "8c4d5b80a569fdd045a6c3ea0db6ee39dafea3ae4036115eefadb59036861a6a",
+    "page": 1,
+    "question": "Which option is marked?"
+  },
+  "42": {
+    "sha256": "f80fb5d5d998621f0d91816cb34efa2677a672bcff33facd07ca096b69c12ed9",
+    "page": 1,
+    "question": "Which number remains in effect?"
+  },
+  "notice": {
+    "sha256": "eb243d3d952945f160a3b4b42da2ddc52b42ad69e3430e7f26a790887721c04d",
+    "page": 1,
+    "question": "bid submission due date opening technical bids deadline time"
+  },
+  "addendum": {
+    "sha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+    "page": 1,
+    "question": "bid submission due date opening technical bids deadline time"
+  },
+  "rsha": {
+    "sha256": "00834e47ddb959549976e415cee63ac17f1fbe33c58b283abf28bd4f06d07f6a",
+    "page": 4,
+    "question": "bid submission due date opening technical bids deadline time"
+  }
+}

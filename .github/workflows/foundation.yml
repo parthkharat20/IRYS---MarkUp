@@ -35,7 +35,7 @@ jobs:
           "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --group field --python 3.12
       - name: Run offline replay tests and static checks
         run: |
-          .venv/bin/pytest tests examples/field
+          .venv/bin/pytest tests examples/field examples/comparison
           .venv/bin/ruff check packages/core/src apps/api tests examples
           .venv/bin/mypy packages/core/src apps/api examples
       - name: Verify the SDK wheel outside the checkout
@@ -87,6 +87,7 @@ jobs:
           npm test
       - name: Verify the PDF inspector, shared field checker and independent local captures
         run: |
+          make blackboard
           npm --prefix apps/web run probe:build
           node --test apps/web/probe/tests/*.test.mjs
           node examples/field/reproduce.mjs

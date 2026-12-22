@@ -12,7 +12,8 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url&no-inline'
 import { dateCandidates, readText } from './reader-text'
 
 export const maxPdfSize = 8 * 1024 * 1024
-const maxPages = 20
+export const maxPages = 20
+const documentLimit = 200
 const maxPixels = 4_000_000
 const timeoutMs = 10_000
 
@@ -144,7 +145,7 @@ export async function readPage(
       canvasMaxAreaInBytes: maxPixels * 4,
     })
     const pdf = await loading.promise
-    if (pdf.numPages > maxPages) throw new ReaderError('This PDF exceeds the 20-page limit.')
+    if (pdf.numPages > documentLimit) throw new ReaderError('This PDF exceeds the 200-page limit.')
     if (page > pdf.numPages) throw new ReaderError('The selected page is outside this PDF.')
     const { info } = await pdf.getMetadata()
     if ('EncryptFilterName' in info && info.EncryptFilterName) {

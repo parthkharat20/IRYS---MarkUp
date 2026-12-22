@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, FileText, Minus, Plus, Scan, X } from 'lucide-react'
 import type { Source } from './files'
-import type { DateCandidate } from './reader'
+import { maxPages, type DateCandidate } from './reader'
 
 export function PageCanvas({ canvas }: { canvas: HTMLCanvasElement }) {
   const holder = useRef<HTMLDivElement>(null)
@@ -105,7 +105,7 @@ export function DocumentPane({
         <button
           className="icon"
           aria-label="Next page"
-          disabled={page === view.pageCount}
+          disabled={page === Math.min(view.pageCount, maxPages)}
           onClick={() => navigate(page + 1)}
         >
           <ChevronRight />
@@ -131,6 +131,7 @@ export function DocumentPane({
           <Scan />
         </button>
       </div>
+      {view.pageCount > maxPages && <span className="tag">Preview limited to pages 1–{maxPages}</span>}
       <div className="stage" ref={scroller} tabIndex={0} aria-label="Rendered PDF page">
         <div
           className={'paper' + (drawing ? ' draw' : '')}

@@ -1,44 +1,44 @@
 # IRYS Prove & Build · Challenge 02
 
-**Primary track** — Build & Contribute. The supplied Hack2skill dashboard shows a deadline of **1 January 2027, 11:59 PM IST**. Target 31 December. Verify the [event page](https://hack2skill.com/event/irys_hackathon/) and the signed-in dashboard before filing in case of changes. This file is a planning aid, not a submitted entry.
+[Blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Source](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction guide](COMPARISON.md)
 
-**Current lead demo** — the [live tender audit](https://markflip.suregiraffe512.chatgpt.site/#tender-audit), [90-second judge walkthrough and reproduction guide](TENDER-AUDIT.md), and [PDF inspector results](PROBE-RESULTS.md). The tender notice and parser output come from issuer PDFs. The task snapshots are explicitly simulated.
+## Submission pitch
 
-## Evidence for the three equally weighted criteria
+**MarkFlip checks whether a document agent retired the old deadline.** A bid coordinator reviews the amendment once. An engineer can then catch lost strike marks, grade the answer and check saved memory separately before a workflow change reaches the team.
 
-| Criterion | What to prepare |
-|---|---|
-| Product sense | A bid coordinator needs to reconcile each amendment with the working tracker. BARC's notice changes the online bid, physical deposit and opening independently. |
-| Engineering quality | A pinned PDF replay extracts three correct BARC dates. The simulator’s first CSV still contains a stale deposit and its corrected CSV passes. West Bengal's merged cell requires review, and an over-limit PDF is rejected explicitly. |
-| Go-to-market | The no-setup demo and CSV-based pilot fit after an existing tender alert. The intended first customer is a contractor or bid consultancy using a spreadsheet or tracker. External feedback and repeat use are open validation goals. |
+On a real Ministry amendment the plain table output retained both cancelled dates without their strike marks. Both AI readers still answered correctly. In the local Irys Blackboard trial, the agent replaced three entries and avoided duplicates on replay. A deliberately faulty client reused the same answers and left six active entries, then nine. MarkFlip caught both conflicts. Try the blind test, download the recorded traces or check your own board locally.
 
-IRYS use and the suggested repositories are optional in the supplied instructions. If using the seven-day trial, have the cases and capture process ready first. Do not claim an IRYS integration or benchmark unless it actually ran. Do not assume dual submission is permitted. For Challenge 01, separately verify the research, public post and `#ProveItWithIRYS` requirements.
+## Where we stand
 
-## Walkthrough plan · 150 seconds
+The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging screenshots identify three criteria. Their numeric weights are unconfirmed. The [Irys research methodology](https://www.irys.ai/research) informs our strict scoring. Its benchmark results do not apply to this project.
 
-Use the [runnable walkthrough](DEMO.md) for the current browser app. The before/after demonstration uses two explicitly simulated snapshots from the same case revision.
+| Criterion | Evidence today | Remaining risk |
+|---|---|---|
+| Product sense | A release check for teams turning bid amendments into tasks. One reviewed value, one agent answer and every active entry can be inspected together. | No observed customer workflow or willingness to pay. Count eligible revisions per team and time per check before sizing the opportunity. |
+| Engineering | Six isolated model sessions, two real local agent workflows, a deliberately faulty client and reproducible disk read-back. The browser verifies a separate user export locally. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
+| Distribution | A no-login judge link, captioned recording, one-command replay and opt-in GitHub trial form. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
 
-- **0–20** — Show the ESIC amendment and ask which one of the three tasks must change.
-- **20–50** — Show the answer and independent register side by side. If simulated, keep the label visible and say so aloud.
-- **50–90** — Run the checker, point to the outdated task and show the two unchanged tasks.
-- **90–120** — Compare the original and corrected simulated snapshots, then rerun the input files in the local app. Mention duplicate-delivery behaviour only after a trial checks it.
-- **120–150** — Show an independently reproduced result if available, one limitation and where to try the release.
+**Defensible difference.** Existing tools already detect strike marks, alert on tenders or measure extraction coverage. The useful check is whether a specific obsolete value survives conversion or still competes with its replacement in memory, even when the final answer looks right. See the [market review](strategy/PRODUCT_BET.md) and [pdfmux comparison](COMPARISON.md). Avoid a novelty claim about PDF parsing alone.
 
-## Before publication
+## Judge walkthrough
 
-- [ ] The owner has approved publication, project name, licence and attribution. No private records, tool transcripts, credentials or unauthorised testimonials are present.
-- [ ] README reflects real features and installation from a fresh clone. Public repository or pull request contains a licence and reproducible instructions.
-- [ ] Walkthrough shows the product running live in three minutes or less. Public video on YouTube or LinkedIn. Repository, social post, video and any deployment open while signed out.
-- [ ] One- or two-sentence pitch states what was built, who uses it and why. Distinguish working features from future work.
-- [ ] All numeric claims trace to run records. No staged failures are attributed to a vendor.
-- [ ] Record the release tag, exact commit, links, submitted time and confirmation privately. No automatic publication or submission.
+1. In the first 15 seconds, choose **Can’t tell**. Three fictional pages have identical text. Moving a strike changes the answer. A cosmetic edit leaves it unchanged.
+2. Open **Evidence**. Compare Original and Amendment. The November bid and the separate team review moved together. Switch to **Scripted append control**. Three answers are still correct but six entries remain active.
+3. Choose **Repeat**. Compare nine active entries with three under **Recorded agent**. Save the trace. Explain that this checks memory on a local open-source package. A calendar write would need an independent task export.
+4. Show the public PDF checks. The Ministry text answer passed despite lost marks. The scan had zero text. Run `make blackboard` from the clone or follow the [method](COMPARISON.md). The [BARC example](TENDER-AUDIT.md) is a separate simulated register.
 
-**Submission pitch**
+## Distribution test
 
-When a tender amendment lands, the bid coordinator needs to know whether each working deadline changed. MarkFlip compares the reviewed issuer notice, the extracted dates and a separate tracker export. The judge demo shows a correct extraction paired with a stale physical-deposit task, then verifies the corrected snapshot.
+Invite a bid-automation engineer and a coordinator to use a public revision without coaching. Measure attempts, completions, elapsed time, disputed fields, confirmed regressions and repeat use after a change. Ask which manual check this replaced. Retain outcomes only with consent through the [trial form](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). Identify repeated reports from the same participant and distinguish demo plays from attempts with outside files. Share no private traces. Use the [independent protocol](EVALUATION.md) before counting an external task run.
 
-**Project title** — MarkFlip · Tender amendment audit
+**Draft for owner review**
 
-**Project description** — MarkFlip gives bid teams a read-only check between receiving a tender amendment and updating their tracker. It compares issuer-backed deadlines with extracted dates and an exported register, flags unresolved fields, and saves an audit report. On three new real issuer PDFs, 10 of 11 extracted fields agreed with the visual review and one needed human review. In the BARC replay, all three extracted values were correct, but the simulated register still listed the previous physical bid security deadline. The corrected snapshot passed. A fourth real PDF hit the current 20-page limit. The live demo takes about 90 seconds and the source-pinned replay is open source.
+Can a document agent give three correct answers while six deadlines stay active? I tested a Ministry amendment with the open-source Irys Blackboard. The agent handled the change correctly. A deliberately faulty update showed exactly what an answer-only test would miss. Try the blind test and replay both runs at https://markflip.suregiraffe512.chatgpt.site/#challenge. I’m looking for engineers who can try one public amendment from their own workflow. #ProveItWithIRYS
 
-[Live judge demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit) · [Public source code](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction and pilot guide](TENDER-AUDIT.md)
+## Before filing
+
+- Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
+- The public repo has an MIT licence and a captioned browser recording under three minutes. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
+- Hosted Workbench requires an authorised login. Label unsupported conditions honestly. Never claim customer adoption from developer runs.
+- Review the public copy and obtain permission before external outreach, an upstream contribution or submission. Record the entry URL, commit and confirmation privately. No social post or submission has been sent.
+- Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.

@@ -1,5 +1,17 @@
 # Current handoff
 
+## Current release · 22 December 2026 · Revision evidence
+
+- [Blind challenge](https://markflip.suregiraffe512.chatgpt.site/#challenge), [agent replay and file checker](https://markflip.suregiraffe512.chatgpt.site/#evidence), [walkthrough](docs/walkthrough.mp4) and [methods and raw results](docs/COMPARISON.md). Start with the blind test and replay. BARC and ESIC are simulated register examples.
+- Six isolated GPT-6.2-sol sessions. The text reader reviewed every fictional file. The page reader passed 30/30 pairs. Both passed the Ministry case and the separate US filing control. Only page images resolved the roads scan. The two pdfmux manifests and separate field results are public.
+- The local Irys Blackboard MCP agent succeeded fresh, sequentially and on repeated delivery. Three entries stayed active. A deliberately faulty append client produced six and then nine. The checker failed both controls. No hosted provider failure is claimed.
+- A clean Node 24 checkout ran `make blackboard` with locked packages and matched all recorded operations. The browser can inspect the first 20 pages of documents up to 200 pages. The 31-page tender and 44-page FCC proposal both rendered. The Python adapter’s document limit is unchanged.
+- Release checks passed 90 Python tests, Ruff, strict mypy, nine Node tests and 14 local Chromium tests. The repository foundation check passed separately. Eight issuer PDFs were exercised in the browser, with different checks per document.
+- [Public release](https://markflip.suregiraffe512.chatgpt.site/#evidence) verified signed out. First run 9/10, one timeout before the PDF file input appeared. That test passed alone, then all 10 passed together on the same deployment. Cause of the first timeout is unknown. The [public recording](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) returned HTTP 200 with 68.08 seconds of video. It shows the replay in Chromium with captions.
+- Hosted Workbench redirected to sign-in. No hosted fresh or in-place attempt reached ingestion. MF-02 still needs an independent operator, an unseen reviewed pair and a separate task export. Public evidence of external use, repeat trials and real regressions caught remains zero. See the [trial form](.github/ISSUE_TEMPLATE/trial.md) and [submission gates](docs/SUBMISSION.md).
+
+## Earlier releases
+
 ## Hackathon submission package · Tender amendment audit
 
 - [Judge demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit) and [90-second walkthrough, results and pilot workflow](docs/TENDER-AUDIT.md). The demo uses real BARC extraction and two explicitly simulated task snapshots. One task is stale in the first snapshot. Only that task changes in the second.
@@ -42,7 +54,7 @@ The physical deposit is ESIC's only finding. The corrected snapshot changes only
 
 ## Evidence and submission gates
 
-**MF-02 is blocked before capture.** No consented workflow owner, disposable destination with a separately readable register, or independently reviewed unseen source pair is available to this evaluation. Zero independent runs, exports or scored tasks. Fresh, sequential and repeated delivery remain untested. These access limits are documented and the public demo is explicitly simulated. Resume using the [capture protocol](docs/EVALUATION.md) and the [run log](benchmarks/run-log.template.csv).
+**MF-02 is blocked before independent task capture.** No consented workflow owner, disposable destination with a separately readable register, or independently reviewed unseen source pair is available to this evaluation. Zero independent runs, exports or scored tasks. Fresh, sequential and repeated delivery have only been measured on local memory. Resume using the [capture protocol](docs/EVALUATION.md) and the [run log](benchmarks/run-log.template.csv).
 
 **MF-05 demonstrates a simulated before/after replay.** The app reads a second register snapshot and never writes a task. A real correction or repeat-delivery claim still requires the separate sandbox capture.
 

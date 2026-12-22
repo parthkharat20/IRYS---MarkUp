@@ -1,0 +1,59 @@
+.proof {
+  max-width: 1030px;
+  margin: 28px auto 60px;
+}
+.proof-intro {
+  background: #14233e;
+  color: white;
+  padding: clamp(22px, 3.5vw, 38px);
+  border-radius: 16px;
+}
+.proof-intro span {
+  color: #9fe2d3;
+  font-size: 12px;
+  font-weight: 670;
+  letter-spacing: .09em;
+}
+.proof-intro h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 10px 0;
+}
+.proof p, .challenge p { font-size: 16px; max-width: 82ch; }
+.proof button, .proof label, .challenge button { font-size: 14px; }
+.proof-intro p { color: #e0e9fa; font-size: 16px; max-width: 67ch; }
+.proof-intro a { color: #c5d4ff; }
+.proof h2, .proof summary { font: 660 21px var(--font); letter-spacing: -.5px; }
+.proof .panel { margin: 16px 0; padding: clamp(16px, 2.2vw, 26px); }
+.proof .row { flex-wrap: wrap; gap: 14px; }
+.proof .steps { gap: 6px; margin-left: auto; }
+.proof .steps button { padding: 0 12px; min-height: 36px; }
+.proof .modes { display: inline-flex; padding: 4px; background: #edf0f6; gap: 4px; border-radius: 10px; }
+.proof .modes button { padding: 9px 14px; border-radius: 7px; }
+.proof .modes [aria-pressed=true] { color: #2439b7; background: white; box-shadow: 0 1px 4px #13275622; }
+.proof .note { margin: 12px 0; }
+.proof .verdict { display: flex; gap: 12px; align-items: center; padding: 12px; font-weight: 550; border-radius: 8px; }
+.proof .good { background: #e3f6ec; color: #16563f; }
+.proof .bad { background: #fff1e8; color: #842f18; }
+.proof .obsolete { color: #a52f22; font-weight: 640; }
+.proof table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.proof th, .proof td { border-bottom: 1px solid var(--line); padding: 11px 10px; white-space: nowrap; }
+.proof thead { font-size: 12px; color: #4d5b71; }
+.proof .row + p { margin: 12px 0; }
+.proof .bring summary { padding: 0; color: var(--blue); font-size: 17px; }
+.proof fieldset { border: 0; margin: 14px 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof fieldset .row { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .proof .steps { margin-left: 0; }
+  .bar { gap: 10px; }
+  nav { margin-left: 0; gap: 12px; }
+  nav button { font-size: 12px; }
+  .proof fieldset { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 710px) {
+  .bar { height: auto; flex-wrap: wrap; padding-top: 10px; }
+  nav { order: 3; height: 42px; width: 100%; gap: 5px; justify-content: space-between; }
+  .proof { margin-top: 14px; }
+  .proof .steps button, .proof .modes button { padding: 8px; font-size: 12px; }
+  .proof .steps { gap: 3px; }
+  .proof .verdict { font-size: 13px; }
+}

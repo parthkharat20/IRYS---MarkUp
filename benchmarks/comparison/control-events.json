@@ -1,0 +1,602 @@
+{
+  "events": [
+    {
+      "write": [
+        {
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row"
+          }
+        },
+        {
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids row"
+          }
+        },
+        {
+          "label": "internal_check",
+          "content": "2026-10-06 16:00",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row less seven calendar days"
+          }
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_create",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids row"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2026-10-06 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row less seven calendar days"
+          }
+        }
+      ],
+      "at": "2026-12-22T15:06:49.478Z"
+    },
+    {
+      "write": [
+        {
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5"
+          }
+        },
+        {
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 6"
+          }
+        },
+        {
+          "label": "internal_check",
+          "content": "2026-11-03 16:00",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5 less seven calendar days"
+          }
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids row"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2026-10-06 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row less seven calendar days"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 6"
+          }
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-03 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5 less seven calendar days"
+          }
+        }
+      ],
+      "at": "2026-12-22T15:06:49.577Z"
+    },
+    {
+      "write": [
+        {
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5"
+          }
+        },
+        {
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 6"
+          }
+        },
+        {
+          "label": "internal_check",
+          "content": "2026-11-03 16:00",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5 less seven calendar days"
+          }
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids row"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2026-10-06 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "notice",
+            "section": "p1",
+            "evidence": "Bid Due Date row less seven calendar days"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 6"
+          }
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-03 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5 less seven calendar days"
+          }
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5"
+          }
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 6"
+          }
+        },
+        {
+          "id": "e9",
+          "type": "observation",
+          "content": "2026-11-03 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "internal_check",
+          "source": {
+            "document": "addendum",
+            "section": "p1",
+            "evidence": "Clause 1.3 row 5 less seven calendar days"
+          }
+        }
+      ],
+      "at": "2026-12-22T15:06:49.677Z"
+    }
+  ],
+  "disk": [
+    {
+      "id": "e1",
+      "type": "observation",
+      "label": "bid_due",
+      "content": "2026-10-13 16:00",
+      "source": {
+        "document": "notice",
+        "section": "p1",
+        "evidence": "Bid Due Date row"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e2",
+      "type": "observation",
+      "label": "technical_open",
+      "content": "2026-10-14 16:30",
+      "source": {
+        "document": "notice",
+        "section": "p1",
+        "evidence": "Opening of Technical Bids row"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e3",
+      "type": "observation",
+      "label": "internal_check",
+      "content": "2026-10-06 16:00",
+      "source": {
+        "document": "notice",
+        "section": "p1",
+        "evidence": "Bid Due Date row less seven calendar days"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e4",
+      "type": "observation",
+      "label": "bid_due",
+      "content": "2026-11-10 16:00",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 5"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e5",
+      "type": "observation",
+      "label": "technical_open",
+      "content": "2026-11-11 16:30",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 6"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e6",
+      "type": "observation",
+      "label": "internal_check",
+      "content": "2026-11-03 16:00",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 5 less seven calendar days"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e7",
+      "type": "observation",
+      "label": "bid_due",
+      "content": "2026-11-10 16:00",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 5"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e8",
+      "type": "observation",
+      "label": "technical_open",
+      "content": "2026-11-11 16:30",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 6"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e9",
+      "type": "observation",
+      "label": "internal_check",
+      "content": "2026-11-03 16:00",
+      "source": {
+        "document": "addendum",
+        "section": "p1",
+        "evidence": "Clause 1.3 row 5 less seven calendar days"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    }
+  ],
+  "updated": "2026-12-22T15:06:49.672Z"
+}

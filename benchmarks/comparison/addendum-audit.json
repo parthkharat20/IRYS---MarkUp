@@ -1,0 +1,46 @@
+{
+  "schema_version": "certify-anything/v1",
+  "source": "addendum.pdf",
+  "source_sha256": "sha256:e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+  "extraction_sha256": "sha256:a6ee0ed5c3cb4b477c5a469e8819ec9553ec2785935c83d5e1c06e782a9f45dd",
+  "engine": "pdfplumber",
+  "tool": "pdfmux verify 1.9.0",
+  "timestamp": "2026-12-22T15:05:58+00:00",
+  "page_count": 1,
+  "page_aligned": false,
+  "verdict": "PASS",
+  "confidence": 1.0,
+  "coverage": 0.6956,
+  "silent_drops": [],
+  "low_confidence_pages": [],
+  "review_pages": [],
+  "unverifiable_pages": [],
+  "summary": "pdfplumber: PASS; overall confidence 100%, coverage 70% across 1 page(s); extraction was not page-segmented — per-page silent-drop detection unavailable.",
+  "pages": [
+    {
+      "page_num": 0,
+      "source_chars": 1715,
+      "extracted_chars": 0,
+      "coverage": 0.6956,
+      "confidence": 1.0,
+      "alignment": 0.6385,
+      "hallucination_risk": 0.0073,
+      "silent_drop": false,
+      "table_integrity": true,
+      "heading_integrity": true,
+      "verdict": "pass",
+      "flags": [
+        "unsegmented_extraction"
+      ],
+      "numeric_literal_findings": [],
+      "page": 1
+    }
+  ],
+  "signature": "sha256:3c7402bff79ed84afcd5c815f25449ca9a39e9ea74a521484cd78c08fe761a77",
+  "limitations": [
+    "Cannot verify content it cannot re-derive from the source PDF. Pages with no digital text layer (pure scans) are marked 'unverifiable' — pdfmux's cheap re-derivation reads no text there, so silent-drop and alignment cannot be judged without running full OCR on the source.",
+    "Requires the source PDF. A manifest cannot be produced from the extraction alone.",
+    "Alignment is lexical (content-token overlap), not semantic. A faithful paraphrase or translation would score as low alignment. Extraction engines are expected to transcribe, not rewrite, so this is the correct conservative bias for a certifier.",
+    "Adds latency: the source PDF is re-extracted once through pdfmux's fast pass to establish ground truth."
+  ]
+}

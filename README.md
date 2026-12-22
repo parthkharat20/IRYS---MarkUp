@@ -1,10 +1,16 @@
 # MarkFlip
 
-**[Try the tender amendment demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit)** · No installation or account required.
+**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4)
 
-**Did the amended deadline reach your bid team’s task list?**
+**When a deadline moves, did the old one stay active?**
 
-MarkFlip checks working deadlines against a reviewed source and a separate task export. The demo uses a public tender amendment to show how a correct extraction can coexist with a stale deposit task in a simulated register. The PDF inspector also catches cancelled dates that survive as ordinary text. [Judge walkthrough, measured results and pilot workflow](docs/TENDER-AUDIT.md)
+MarkFlip helps teams building document agents check a revision at three points. Inspect the PDF conversion, grade the answer, then read back saved deadlines separately. The browser works without an account. A team can check its own deadline-only Blackboard export locally.
+
+On a public Ministry amendment, two plain table cells lost their cancellation marks. Both model readers still got the dates right. The agent retired all three old deadlines on the local Irys Blackboard and skipped a repeated write. A deliberately faulty script reused the correct dates and left six active entries, then nine. MarkFlip flagged the conflicts. The task-register walkthrough uses a [separate simulation](docs/TENDER-AUDIT.md).
+
+Run **`make evidence`** to regrade the saved responses offline or **`make blackboard`** to replay the tool calls on new local boards with Node 24, npm, Make and Python 3.12. [Method, results, limitations and input files](docs/COMPARISON.md) · [Raw outputs](benchmarks/comparison/) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md)
+
+These are single-operator development cases. Hosted Irys Workbench, independent task exports and customer adoption remain unverified.
 
 ## Try the public inspector
 
@@ -28,7 +34,7 @@ On a real Ministry amendment, two revised fields failed plain extraction and pas
 - [Use the CLI, SDK or Python adapter](docs/PROBE.md) with your own output. [Field schemas and exit codes](contracts/field/README.md) describe the supported numeric date format.
 - [Market research](docs/strategy/PRODUCT_BET.md) and [the build plan](docs/strategy/BUILD_PLAN.md) explain the original product bet. [Current status](NEXT.md) distinguishes measured results from open trials.
 
-Use public inputs up to 8 MiB and 20 pages. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
+Use public inputs up to 8 MiB. In the browser, inspect pages 1–20 of documents up to 200 pages. The Python capture adapter accepts documents up to 20 pages. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
 
 ## Optional task replay
 

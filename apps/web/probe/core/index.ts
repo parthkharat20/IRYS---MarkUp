@@ -28,7 +28,7 @@ export class Invalid extends Error {
 
 // JSON.parse validates the syntax but discards duplicate keys. Scan the original
 // string tokens too, including escaped keys, before trusting the parsed object.
-function decode(raw: Uint8Array, field: string): unknown {
+export function decode(raw: Uint8Array, field: string): unknown {
   if (raw.byteLength > JSON_LIMIT) throw new Invalid('SIZE_LIMIT', field)
   try {
     const source = new TextDecoder('utf-8', { fatal: true }).decode(raw)

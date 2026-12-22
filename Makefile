@@ -1,8 +1,10 @@
 PYTHON ?= python3
 
-.PHONY: help check app build-app serve probe probe-build probe-check
+.PHONY: help check app build-app serve probe probe-build probe-check evidence blackboard
 
 help:
+	@echo "make evidence     Regrade the recorded model and memory trials offline"
+	@echo "make blackboard   Replay the recorded writes in fresh local Irys MCP boards"
 	@echo "make probe        Build and serve the PDF inspector on 127.0.0.1:4178"
 	@echo "make probe-check  Run field tests and live local parser comparisons"
 	@echo "make app    Install locked dependencies, build and run MarkFlip"
@@ -11,6 +13,14 @@ help:
 
 check:
 	$(PYTHON) -I scripts/check_foundation.py
+
+evidence:
+	$(PYTHON) -I examples/comparison/score.py --check
+	node --experimental-strip-types examples/blackboard/check.mjs
+
+blackboard: evidence
+	npm --prefix examples/blackboard ci --ignore-scripts --no-audit --no-fund
+	node examples/blackboard/replay.mjs
 
 probe-build:
 	npm --prefix apps/web ci

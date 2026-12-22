@@ -42,7 +42,7 @@ test('tender demo compares and exports reports from separate simulated registers
 })
 
 if (process.env.MARKFLIP_TENDER_PDFS) {
-  test('inspects three new issuer notices and refuses the oversized page count', async ({ page }) => {
+  test('inspects four issuer notices including the first page of a long PDF', async ({ page }) => {
     await page.goto('/')
     const deadlines = { barc: '27-02-2026', bmc: '01.01.2026', wb: '16/11/2018' }
     for (const [name, source] of Object.entries(tenderSources)) {
@@ -50,7 +50,10 @@ if (process.env.MARKFLIP_TENDER_PDFS) {
       expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(source.sha256)
       await page.locator('#pdf-file').setInputFiles(path)
       if (name === 'embassy') {
-        await expect(page.getByRole('alert')).toContainText('20-page limit')
+        await expect(page.locator('.digest')).toContainText(source.sha256.slice(0, 12))
+        await expect(page.locator('.paper canvas')).toBeVisible()
+        await expect(page.locator('.tools')).toContainText('Page 1 of 31')
+        await expect(page.getByText('Preview limited to pages 1–20')).toBeVisible()
       } else {
         await expect(page.locator('.digest')).toContainText(source.sha256.slice(0, 12))
         await expect(page.locator('.paper canvas')).toBeVisible()
@@ -133,6 +136,84 @@ test('mobile layout and computed blind challenge', async ({ page }) => {
   await expect(page.locator('.trio canvas')).toHaveCount(3)
   await expect(page.getByText('Identical text, different answers')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.getByText('Follow a real amendment', { exact: false }).click()
+  await expect(page.getByRole('heading', { name: 'Did the old deadline stay active?' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.goBack()
+  await expect(page.getByText('Which number is still in effect?')).toBeVisible()
+})
+
+test('replays real MCP read-backs separately from scripted append and exports trace', async ({page}) => {
+  await page.goto('/#evidence')
+  const status = page.getByRole('status')
+  await expect(status).toContainText('PASS')
+  await page.getByRole('button', {name:'Fresh', exact:true}).click()
+  await expect(status).toContainText('3 active')
+  await page.getByRole('button', {name:'Original', exact:true}).click()
+  await expect(page.getByRole('row').filter({hasText:'Bid submission'})).toContainText('2026-10-13')
+  await page.getByRole('button', {name:'Amendment', exact:true}).click()
+  await page.getByRole('button', {name:'Scripted append control'}).click()
+  await expect(status).toContainText('FAIL')
+  await expect(status).toContainText('3/3 answers correct · 6 active')
+  await page.getByRole('button', {name:'Repeat', exact:true}).click()
+  await expect(status).toContainText('9 active')
+  const trace = JSON.parse(readFileSync(await save(page, 'Save trace'), 'utf8'))
+  expect(trace.result.action).toBe('unobserved')
+  expect(trace.disk).toHaveLength(9)
+  expect(trace.origin).toContain('scripted')
+  expect(trace.separateExtractionControls.fields).toHaveLength(6)
+  await page.getByRole('button', {name:'Recorded agent'}).click()
+  await expect(status).toContainText('PASS')
+  await expect(status).toContainText('3 active')
+  const record = JSON.parse(readFileSync(await save(page, 'Save trace'), 'utf8'))
+  expect(record.event.write).toBeNull()
+  expect(record.disk.filter((e: {status: string}) => e.status === 'superseded')).toHaveLength(3)
+  const results = JSON.parse(readFileSync(await save(page, 'Save reader results'), 'utf8'))
+  expect(results.observations.rsha.retrieved).toEqual([])
+  expect(results.scores.readers.pages.counts.change.passed).toBe(12)
+})
+
+if (process.env.MARKFLIP_FILING_PDFS) {
+  test('US Federal Register notices render on the public inspector', async ({page}) => {
+    await page.goto('/')
+    for (const [name, hash, pages] of [
+      ['1', 'bf146680d176d029138cb749da8095c306c48a152097be76c0bf4a910b8d775e', '44'],
+      ['2', 'd0c8f22801d3de7ff2ab1a9ba0881a9cc2f225d6d335eafa146ea91fc882b4ad', '1'],
+    ]) {
+      const path = process.env.MARKFLIP_FILING_PDFS + '/' + name + '.pdf'
+      expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(hash)
+      await page.locator('#pdf-file').setInputFiles(path)
+      await expect(page.locator('.digest')).toContainText(hash.slice(0,12))
+      await expect(page.locator('.tools')).toContainText('Page 1 of ' + pages)
+      await expect(page.getByLabel('Plain text from PDF.js')).toContainText('NG911')
+    }
+  })
+}
+
+test('checks local files, clears old verdict and rejects duplicate keys without upload', async ({page, context}) => {
+  await page.goto('/#evidence')
+  await page.getByText('Check your own Blackboard export').click()
+  const calls: string[] = []
+  await context.route('**/*', async route => {
+    calls.push(route.request().method())
+    await route.abort()
+  })
+  const form = page.locator('.bring')
+  const file = (name:string, data:string) => form.locator('input[name="' + name + '"]').setInputFiles({
+    name:name + '.json', mimeType:'application/json', buffer:Buffer.from(data),
+  })
+  const value = '{"hearing":"2030-08-02 10:00"}'
+  await file('reviewed', value)
+  await file('answer', value)
+  await file('board', '{"entries":[{"id":"e1","label":"hearing","content":"2030-08-01 10:00","status":"active"}]}')
+  await form.getByText('Check files').click()
+  await expect(form.getByRole('status')).toContainText('FAIL')
+  await expect(form.getByText('WRONG_MEMORY')).toBeVisible()
+  await file('answer','{"hearing":"REVIEW","hearing":"2030-08-02 10:00"}')
+  await expect(form.getByRole('status')).toHaveCount(0)
+  await form.getByText('Check files').click()
+  await expect(form.getByRole('alert')).toContainText('DUPLICATE_KEY')
+  expect(calls).toEqual([])
 })
 
 test('an uncertain region never approves itself', async ({ page }) => {

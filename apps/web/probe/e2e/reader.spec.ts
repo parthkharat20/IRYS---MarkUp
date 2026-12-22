@@ -98,6 +98,8 @@ test('malformed and oversized PDFs show recoverable errors', async ({ page }) =>
     buffer: Buffer.alloc(8 * 1024 * 1024 + 1),
   })
   await expect(page.getByRole('alert')).toContainText('8 MiB')
+  await file.setInputFiles(pdf(Array.from({length: 201}, () => ({content:'q Q'}))))
+  await expect(page.getByRole('alert')).toContainText('200-page limit')
   await file.setInputFiles(plain)
   await expect(page.locator('.paper canvas')).toBeVisible()
 })

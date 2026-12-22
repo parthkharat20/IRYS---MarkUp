@@ -1,0 +1,9 @@
+{
+  "name": "markflip-blackboard-trial",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@iqidis/blackboard-mcp": "0.2.4",
+    "@modelcontextprotocol/sdk": "^1.11.0"
+  }
+}

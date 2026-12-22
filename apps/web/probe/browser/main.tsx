@@ -11,6 +11,16 @@ import { sha256 } from '../core/index'
 import { Review } from './Review'
 import { PageCanvas } from './DocumentPane'
 import { TenderDemo } from './TenderDemo'
+import { Evidence } from './Evidence'
+
+function route() {
+  switch (location.hash) {
+    case '#challenge': return 'challenge'
+    case '#evidence': return 'evidence'
+    case '#tender-audit': return 'tender'
+    default: return 'inspector'
+  }
+}
 
 function Challenge() {
   const [pages, setPages] = useState<PageView[]>([])
@@ -72,6 +82,9 @@ function Challenge() {
             Exact text equality across all three documents · <b>{same ? 'Yes' : 'No'}</b>. Use a
             rendered page or an extraction that preserves the marks.
           </p>
+          <button className="primary" onClick={() => location.hash = 'evidence'}>
+            Follow a real amendment into AI memory
+          </button>
         </div>
       )}
     </section>
@@ -82,9 +95,15 @@ function App() {
   const [source, setSource] = useState<Source>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [workspace, setWorkspace] = useState<'inspector' | 'challenge' | 'tender'>(
-    window.location.hash === '#tender-audit' ? 'tender' : 'inspector',
-  )
+  const [workspace, setWorkspace] = useState(route)
+  useEffect(() => {
+    function navigate() {
+      setWorkspace(route())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
   const [drag, setDrag] = useState(false)
   const upload = useRef<HTMLInputElement>(null)
   const help = useRef<HTMLDialogElement>(null)
@@ -125,9 +144,13 @@ function App() {
     }
   }
   useEffect(() => {
-    void open()
-    return () => job.current?.abort()
-  }, [])
+    if (workspace === 'inspector' && !source && !busy) void open()
+    if (workspace !== 'inspector' && busy) clear()
+  }, [workspace])
+  useEffect(() => () => job.current?.abort(), [])
+  function inspector() {
+    location.hash = 'inspector'
+  }
   const select = (file?: File) => {
     if (file) void open(file)
   }
@@ -140,17 +163,20 @@ function App() {
             MarkFlip
           </div>
           <nav aria-label="Workspace">
-            <button className={workspace === 'inspector' ? 'on' : ''} onClick={() => setWorkspace('inspector')}>
+            <button className={workspace === 'inspector' ? 'on' : ''} onClick={inspector}>
               Inspector
             </button>
             <button
               className={workspace === 'challenge' ? 'on' : ''}
               disabled={busy}
-              onClick={() => setWorkspace('challenge')}
+              onClick={() => location.hash = 'challenge'}
             >
               Blind challenge
             </button>
-            <button className={workspace === 'tender' ? 'on' : ''} onClick={() => setWorkspace('tender')}>
+            <button className={workspace === 'evidence' ? 'on' : ''} onClick={() => location.hash = 'evidence'}>
+              Evidence
+            </button>
+            <button className={workspace === 'tender' ? 'on' : ''} onClick={() => location.hash = 'tender-audit'}>
               Tender demo
             </button>
           </nav>
@@ -187,7 +213,7 @@ function App() {
           <div className="headline">
             <div>
               <h1>PDF inspector</h1>
-              <p>Check which dates survive the move from PDF to plain text. Use public documents only.</p>
+              <p>Check what gets lost when a deadline changes. <a href="#challenge">Try the blind test</a> or <a href="./walkthrough.mp4">watch the walkthrough</a>.</p>
             </div>
             <div className="row">
               {!source?.demo && (
@@ -228,7 +254,7 @@ function App() {
               <FileUp />
               <h2>Choose a PDF or drop it here</h2>
               {error && <p role="alert">{error}</p>}
-              <p>Public documents up to 8 MiB and 20 pages. Your PDF stays in this tab.</p>
+              <p>Public documents up to 8 MiB and 200 pages. Inspect pages 1–20 in this tab.</p>
               <button className="secondary" onClick={() => upload.current?.click()}>
                 Choose file
               </button>
@@ -236,7 +262,7 @@ function App() {
           )}
           <footer>
             <ShieldCheck />
-            On-device processing · 8 MiB / 20 pages
+            On-device processing · 8 MiB / first 20 pages
             {source && (
               <span className="push digest" title={source.digest}>
                 <Fingerprint />
@@ -246,7 +272,8 @@ function App() {
           </footer>
         </div>
         {workspace === 'challenge' && <Challenge />}
-        {workspace === 'tender' && <TenderDemo openInspector={() => setWorkspace('inspector')} />}
+        {workspace === 'evidence' && <Evidence />}
+        {workspace === 'tender' && <TenderDemo openInspector={inspector} />}
       </main>
       <dialog ref={help}>
         <div className="section-title">

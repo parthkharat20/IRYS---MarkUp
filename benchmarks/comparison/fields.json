@@ -1,0 +1,280 @@
+[
+  {
+    "mode": "plain",
+    "observation": {
+      "configSha256": "4fb78f10ad0fc1935739d0ec4a877a828503227db5a5c8a237a9d25cf3f19a4b",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "fieldId": "bid-due",
+      "format": "plain",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "10-11-2026\n13-10-2026",
+      "textSha256": "da97f0ced6264785357812f57e85c1b7800ced0ff80f0a8eacbe98c30999e3a4",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "bid-due",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "0060bbe5f3f72a0aac713ef64d53b4fe18cfe5665e95aeec508f0813957eac74",
+      "observationSha256": "334674252d920be3d823b4006938516f73e81c4c3d3450cc5a7417a6aaae9d5f",
+      "ciEligible": true,
+      "status": "FAIL",
+      "reason": "OLD_UNMARKED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        },
+        {
+          "start": 11,
+          "end": 21,
+          "deleted": false
+        }
+      ]
+    }
+  },
+  {
+    "mode": "strike",
+    "observation": {
+      "configSha256": "d7c30b71fc3d85fe7456176f4ba2f17b5c52eedd6f43f0806d08a8e6a21c3771",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "fieldId": "bid-due",
+      "format": "strike",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "10-11-2026\n~~13-10-2026~~",
+      "textSha256": "bca1be6178c8e5217d2acbe10fac65e0b9786154d5566eec7e6ba73a061a69db",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "bid-due",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "0060bbe5f3f72a0aac713ef64d53b4fe18cfe5665e95aeec508f0813957eac74",
+      "observationSha256": "75733684b8e3b1c86eaa24e8a339144602b7a2d249eb42bdfb4900fae04125f5",
+      "ciEligible": true,
+      "status": "PASS",
+      "reason": "PRESERVED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        },
+        {
+          "start": 13,
+          "end": 23,
+          "deleted": true
+        }
+      ]
+    }
+  },
+  {
+    "mode": "plain",
+    "observation": {
+      "configSha256": "1107bc94cafffd559828767f4c3785e1f0897c172891c5b324eba57bdef4c69f",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "fieldId": "opening",
+      "format": "plain",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "11-11-2026\n14-10-2026",
+      "textSha256": "9870cdcb23c6f79c27c6f936e89b3b7b6dc56e86fa8dae544897c6c20a24db15",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "opening",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "477acb1b2b4f938d9aaf1d5f89e48bece9d3598ccb0ef9f01458704be262eec7",
+      "observationSha256": "21ba0f25b9b405a073c21f710f59e8932e7ec1985ed2217a63fa15097cd49cfe",
+      "ciEligible": true,
+      "status": "FAIL",
+      "reason": "OLD_UNMARKED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        },
+        {
+          "start": 11,
+          "end": 21,
+          "deleted": false
+        }
+      ]
+    }
+  },
+  {
+    "mode": "strike",
+    "observation": {
+      "configSha256": "d147ea094440822ba0299f62e28196637aeb6f54f4d3c31c170c7cafaa72d818",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "fieldId": "opening",
+      "format": "strike",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "11-11-2026\n~~14-10-2026~~",
+      "textSha256": "fb0146a7a05eb1282ce0abcf0bae65a32a956b98c0d8b2fd79157e4f9ff4861a",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "opening",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "477acb1b2b4f938d9aaf1d5f89e48bece9d3598ccb0ef9f01458704be262eec7",
+      "observationSha256": "06569dee48deb973b613b0f5d8e7378f05677be213e59098b0620d6e0fe37c6d",
+      "ciEligible": true,
+      "status": "PASS",
+      "reason": "PRESERVED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        },
+        {
+          "start": 13,
+          "end": 23,
+          "deleted": true
+        }
+      ]
+    }
+  },
+  {
+    "mode": "plain",
+    "observation": {
+      "configSha256": "5c1d979476c216dacc5d703fec6afa81200355107adbf307a50f539281d376bb",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "fieldId": "release",
+      "format": "plain",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "15-07-2026",
+      "textSha256": "351d7e77c4071163d63ef13af485072c93e924dd7ff7026fda358e5bc92f13ce",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "release",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "3624cc44cad7704641daa6411461cd0585834334af2d760dba415730d4ee1672",
+      "observationSha256": "df0ec40a118ce61a2d18bd82ae3067a16775f41ef3da1c9d39d99ea3e93ddfa6",
+      "ciEligible": true,
+      "status": "PASS",
+      "reason": "PRESERVED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        }
+      ]
+    }
+  },
+  {
+    "mode": "strike",
+    "observation": {
+      "configSha256": "6e9b89210dcc26c6222e571158f5b7592b642bbc6a069ee008cdea8f363daa98",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "fieldId": "release",
+      "format": "strike",
+      "mapping": "unique",
+      "origin": "local-reader",
+      "page": 1,
+      "selection": "automatic",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "stage": "extraction",
+      "text": "15-07-2026",
+      "textSha256": "351d7e77c4071163d63ef13af485072c93e924dd7ff7026fda358e5bc92f13ce",
+      "version": "field-observation/v1"
+    },
+    "result": {
+      "version": "field-result/v1",
+      "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "fieldId": "release",
+      "page": 1,
+      "stage": "extraction",
+      "extractor": "pdfplumber-table-strikes",
+      "extractorVersion": "0.11.9",
+      "origin": "local-reader",
+      "selection": "automatic",
+      "policy": "one-active-dmy/v1",
+      "assertionSha256": "3624cc44cad7704641daa6411461cd0585834334af2d760dba415730d4ee1672",
+      "observationSha256": "9bbb87e90398f162144b1e3f7b4fea8976a2273ad0760a760e91f0152d2476ae",
+      "ciEligible": true,
+      "status": "PASS",
+      "reason": "PRESERVED",
+      "matches": [
+        {
+          "start": 0,
+          "end": 10,
+          "deleted": false
+        }
+      ]
+    }
+  }
+]

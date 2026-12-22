@@ -2,6 +2,8 @@
 
 MarkFlip checks whether dates in a reviewed tender amendment agree with both a document pipeline’s output and the bid team's working task list. A bid coordinator can see which deadline still needs attention, open its source and send the audit report to the task owner. [Try the 90-second tender demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit).
 
+The [current lead demo](COMPARISON.md) checks recorded agent memory. This supplementary demo checks simulated task snapshots. The browser now previews pages 1–20 of longer documents including the 31-page notice below. Its Python extraction result remains unscored.
+
 ## Judge walkthrough
 
 | Time | Show | Say |

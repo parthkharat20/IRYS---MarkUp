@@ -1,0 +1,249 @@
+{
+  "schema_version": "certify-anything/v1",
+  "source": "rsha.pdf",
+  "source_sha256": "sha256:00834e47ddb959549976e415cee63ac17f1fbe33c58b283abf28bd4f06d07f6a",
+  "extraction_sha256": "sha256:82cc2f9538be24fcea613686d6bb276337af47adadfab599c17c0968cf001cb4",
+  "engine": "pdfplumber",
+  "tool": "pdfmux verify 1.9.0",
+  "timestamp": "2026-12-22T15:06:01+00:00",
+  "page_count": 4,
+  "page_aligned": true,
+  "verdict": "FAIL",
+  "confidence": 1.0,
+  "coverage": 0.2426,
+  "silent_drops": [],
+  "low_confidence_pages": [],
+  "review_pages": [
+    2
+  ],
+  "unverifiable_pages": [],
+  "summary": "pdfplumber: FAIL; 1 page(s) need review; overall confidence 100%, coverage 24% across 4 page(s).",
+  "pages": [
+    {
+      "page_num": 0,
+      "source_chars": 8391,
+      "extracted_chars": 1705,
+      "coverage": 0.2032,
+      "confidence": 1.0,
+      "alignment": 0.1567,
+      "hallucination_risk": 0.0356,
+      "silent_drop": false,
+      "table_integrity": false,
+      "heading_integrity": true,
+      "verdict": "fail",
+      "flags": [
+        "low_coverage",
+        "low_alignment",
+        "table_dropped",
+        "numeric_literal_review",
+        "severe_content_loss"
+      ],
+      "numeric_literal_findings": [
+        {
+          "literal": "0.0",
+          "normalized": "0",
+          "source_count": 59,
+          "extracted_count": 17
+        },
+        {
+          "literal": "2026",
+          "normalized": "2026",
+          "source_count": 35,
+          "extracted_count": 10
+        },
+        {
+          "literal": "3723",
+          "normalized": "3723",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3716",
+          "normalized": "3716",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "1991",
+          "normalized": "1991",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3704",
+          "normalized": "3704",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3476",
+          "normalized": "3476",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3702",
+          "normalized": "3702",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "20528325",
+          "normalized": "20528325",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3700",
+          "normalized": "3700",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "4333",
+          "normalized": "4333",
+          "source_count": 3,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3697",
+          "normalized": "3697",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "2153",
+          "normalized": "2153",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "2162",
+          "normalized": "2162",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3689",
+          "normalized": "3689",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "2269",
+          "normalized": "2269",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3688",
+          "normalized": "3688",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "8909",
+          "normalized": "8909",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "3687",
+          "normalized": "3687",
+          "source_count": 4,
+          "extracted_count": 1
+        },
+        {
+          "literal": "2253",
+          "normalized": "2253",
+          "source_count": 4,
+          "extracted_count": 1
+        }
+      ],
+      "page": 1
+    },
+    {
+      "page_num": 1,
+      "source_chars": 5813,
+      "extracted_chars": 1739,
+      "coverage": 0.2992,
+      "confidence": 1.0,
+      "alignment": 0.2389,
+      "hallucination_risk": 0.1747,
+      "silent_drop": false,
+      "table_integrity": false,
+      "heading_integrity": true,
+      "verdict": "review",
+      "flags": [
+        "low_coverage",
+        "low_alignment",
+        "table_dropped",
+        "numeric_literal_review"
+      ],
+      "numeric_literal_findings": [
+        {
+          "literal": "3685",
+          "normalized": "3685",
+          "source_count": 24,
+          "extracted_count": 2
+        },
+        {
+          "literal": "2026",
+          "normalized": "2026",
+          "source_count": 12,
+          "extracted_count": 1
+        },
+        {
+          "literal": "20422726",
+          "normalized": "20422726",
+          "source_count": 12,
+          "extracted_count": 1
+        }
+      ],
+      "page": 2
+    },
+    {
+      "page_num": 2,
+      "source_chars": 0,
+      "extracted_chars": 0,
+      "coverage": 1.0,
+      "confidence": 1.0,
+      "alignment": 1.0,
+      "hallucination_risk": 0.0,
+      "silent_drop": false,
+      "table_integrity": true,
+      "heading_integrity": true,
+      "verdict": "pass",
+      "flags": [
+        "blank_page"
+      ],
+      "numeric_literal_findings": [],
+      "page": 3
+    },
+    {
+      "page_num": 3,
+      "source_chars": 0,
+      "extracted_chars": 0,
+      "coverage": 1.0,
+      "confidence": 1.0,
+      "alignment": 1.0,
+      "hallucination_risk": 0.0,
+      "silent_drop": false,
+      "table_integrity": true,
+      "heading_integrity": true,
+      "verdict": "pass",
+      "flags": [
+        "blank_page"
+      ],
+      "numeric_literal_findings": [],
+      "page": 4
+    }
+  ],
+  "signature": "sha256:460c5031a324dda2a41ee3981f1504a0e63a774ce71a5f030262a66aa03128d3",
+  "limitations": [
+    "Cannot verify content it cannot re-derive from the source PDF. Pages with no digital text layer (pure scans) are marked 'unverifiable' — pdfmux's cheap re-derivation reads no text there, so silent-drop and alignment cannot be judged without running full OCR on the source.",
+    "Requires the source PDF. A manifest cannot be produced from the extraction alone.",
+    "Alignment is lexical (content-token overlap), not semantic. A faithful paraphrase or translation would score as low alignment. Extraction engines are expected to transcribe, not rewrite, so this is the correct conservative bias for a certifier.",
+    "Adds latency: the source PDF is re-extracted once through pdfmux's fast pass to establish ground truth."
+  ]
+}

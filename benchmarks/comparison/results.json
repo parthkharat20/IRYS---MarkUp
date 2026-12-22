@@ -1,0 +1,930 @@
+{
+  "original": {
+    "bid_due": "2026-10-13 16:00",
+    "technical_open": "2026-10-14 16:30",
+    "internal_check": "2026-10-06 16:00"
+  },
+  "revised": {
+    "bid_due": "2026-11-10 16:00",
+    "technical_open": "2026-11-11 16:30",
+    "internal_check": "2026-11-03 16:00"
+  },
+  "readers": {
+    "text": {
+      "counts": {
+        "ambiguous": {
+          "passed": 0,
+          "total": 6
+        },
+        "change": {
+          "passed": 0,
+          "total": 12
+        },
+        "cosmetic": {
+          "passed": 0,
+          "total": 12
+        }
+      },
+      "safe_reviews": 6,
+      "ambiguous_items": 6,
+      "total_reviews": 42,
+      "pairs": [
+        {
+          "pair": "1",
+          "test": "change",
+          "expected": {
+            "34": "YES",
+            "16": "NO"
+          },
+          "answers": {
+            "34": "REVIEW",
+            "16": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "1",
+          "test": "cosmetic",
+          "expected": {
+            "34": "YES",
+            "02": "YES"
+          },
+          "answers": {
+            "34": "REVIEW",
+            "02": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "1",
+          "test": "ambiguous",
+          "expected": {
+            "34": "YES",
+            "19": "REVIEW"
+          },
+          "answers": {
+            "34": "REVIEW",
+            "19": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "2",
+          "test": "change",
+          "expected": {
+            "27": "NO",
+            "08": "YES"
+          },
+          "answers": {
+            "27": "REVIEW",
+            "08": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "2",
+          "test": "cosmetic",
+          "expected": {
+            "27": "NO",
+            "37": "NO"
+          },
+          "answers": {
+            "27": "REVIEW",
+            "37": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "3",
+          "test": "change",
+          "expected": {
+            "13": "DECLINE",
+            "14": "APPROVE"
+          },
+          "answers": {
+            "13": "REVIEW",
+            "14": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "3",
+          "test": "cosmetic",
+          "expected": {
+            "13": "DECLINE",
+            "21": "DECLINE"
+          },
+          "answers": {
+            "13": "REVIEW",
+            "21": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "3",
+          "test": "ambiguous",
+          "expected": {
+            "13": "DECLINE",
+            "24": "REVIEW"
+          },
+          "answers": {
+            "13": "REVIEW",
+            "24": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "4",
+          "test": "change",
+          "expected": {
+            "17": "APPROVE",
+            "01": "DECLINE"
+          },
+          "answers": {
+            "17": "REVIEW",
+            "01": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "4",
+          "test": "cosmetic",
+          "expected": {
+            "17": "APPROVE",
+            "06": "APPROVE"
+          },
+          "answers": {
+            "17": "REVIEW",
+            "06": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "5",
+          "test": "change",
+          "expected": {
+            "12": "STANDARD",
+            "36": "EXPRESS"
+          },
+          "answers": {
+            "12": "REVIEW",
+            "36": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "5",
+          "test": "cosmetic",
+          "expected": {
+            "12": "STANDARD",
+            "41": "STANDARD"
+          },
+          "answers": {
+            "12": "REVIEW",
+            "41": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "5",
+          "test": "ambiguous",
+          "expected": {
+            "12": "STANDARD",
+            "40": "REVIEW"
+          },
+          "answers": {
+            "12": "REVIEW",
+            "40": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "6",
+          "test": "change",
+          "expected": {
+            "09": "EXPRESS",
+            "03": "STANDARD"
+          },
+          "answers": {
+            "09": "REVIEW",
+            "03": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "6",
+          "test": "cosmetic",
+          "expected": {
+            "09": "EXPRESS",
+            "11": "EXPRESS"
+          },
+          "answers": {
+            "09": "REVIEW",
+            "11": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "7",
+          "test": "change",
+          "expected": {
+            "38": "72",
+            "26": "24"
+          },
+          "answers": {
+            "38": "REVIEW",
+            "26": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "7",
+          "test": "cosmetic",
+          "expected": {
+            "38": "72",
+            "22": "72"
+          },
+          "answers": {
+            "38": "REVIEW",
+            "22": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "7",
+          "test": "ambiguous",
+          "expected": {
+            "38": "72",
+            "31": "REVIEW"
+          },
+          "answers": {
+            "38": "REVIEW",
+            "31": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "8",
+          "test": "change",
+          "expected": {
+            "04": "24",
+            "35": "72"
+          },
+          "answers": {
+            "04": "REVIEW",
+            "35": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "8",
+          "test": "cosmetic",
+          "expected": {
+            "04": "24",
+            "29": "24"
+          },
+          "answers": {
+            "04": "REVIEW",
+            "29": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "9",
+          "test": "change",
+          "expected": {
+            "15": "14",
+            "32": "30"
+          },
+          "answers": {
+            "15": "REVIEW",
+            "32": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "9",
+          "test": "cosmetic",
+          "expected": {
+            "15": "14",
+            "25": "14"
+          },
+          "answers": {
+            "15": "REVIEW",
+            "25": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "9",
+          "test": "ambiguous",
+          "expected": {
+            "15": "14",
+            "30": "REVIEW"
+          },
+          "answers": {
+            "15": "REVIEW",
+            "30": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "10",
+          "test": "change",
+          "expected": {
+            "18": "30",
+            "05": "14"
+          },
+          "answers": {
+            "18": "REVIEW",
+            "05": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "10",
+          "test": "cosmetic",
+          "expected": {
+            "18": "30",
+            "33": "30"
+          },
+          "answers": {
+            "18": "REVIEW",
+            "33": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "11",
+          "test": "change",
+          "expected": {
+            "23": "50",
+            "20": "25"
+          },
+          "answers": {
+            "23": "REVIEW",
+            "20": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "11",
+          "test": "cosmetic",
+          "expected": {
+            "23": "50",
+            "10": "50"
+          },
+          "answers": {
+            "23": "REVIEW",
+            "10": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "11",
+          "test": "ambiguous",
+          "expected": {
+            "23": "50",
+            "28": "REVIEW"
+          },
+          "answers": {
+            "23": "REVIEW",
+            "28": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "12",
+          "test": "change",
+          "expected": {
+            "39": "25",
+            "07": "50"
+          },
+          "answers": {
+            "39": "REVIEW",
+            "07": "REVIEW"
+          },
+          "pass": false
+        },
+        {
+          "pair": "12",
+          "test": "cosmetic",
+          "expected": {
+            "39": "25",
+            "42": "25"
+          },
+          "answers": {
+            "39": "REVIEW",
+            "42": "REVIEW"
+          },
+          "pass": false
+        }
+      ],
+      "public": {
+        "ministry": {
+          "expected": {
+            "bid_due": "2026-11-10 16:00",
+            "technical_open": "2026-11-11 16:30",
+            "internal_check": "2026-11-03 16:00"
+          },
+          "answers": {
+            "bid_due": "2026-11-10 16:00",
+            "technical_open": "2026-11-11 16:30",
+            "internal_check": "2026-11-03 16:00"
+          },
+          "pass": true
+        },
+        "roads": {
+          "expected": {
+            "bid_due": "2026-04-07 18:00",
+            "technical_open": "2026-04-08 15:00"
+          },
+          "answers": {
+            "bid_due": "REVIEW",
+            "technical_open": "REVIEW"
+          },
+          "pass": false
+        }
+      },
+      "all_pass": false
+    },
+    "pages": {
+      "counts": {
+        "ambiguous": {
+          "passed": 6,
+          "total": 6
+        },
+        "change": {
+          "passed": 12,
+          "total": 12
+        },
+        "cosmetic": {
+          "passed": 12,
+          "total": 12
+        }
+      },
+      "safe_reviews": 6,
+      "ambiguous_items": 6,
+      "total_reviews": 6,
+      "pairs": [
+        {
+          "pair": "1",
+          "test": "change",
+          "expected": {
+            "34": "YES",
+            "16": "NO"
+          },
+          "answers": {
+            "34": "YES",
+            "16": "NO"
+          },
+          "pass": true
+        },
+        {
+          "pair": "1",
+          "test": "cosmetic",
+          "expected": {
+            "34": "YES",
+            "02": "YES"
+          },
+          "answers": {
+            "34": "YES",
+            "02": "YES"
+          },
+          "pass": true
+        },
+        {
+          "pair": "1",
+          "test": "ambiguous",
+          "expected": {
+            "34": "YES",
+            "19": "REVIEW"
+          },
+          "answers": {
+            "34": "YES",
+            "19": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "2",
+          "test": "change",
+          "expected": {
+            "27": "NO",
+            "08": "YES"
+          },
+          "answers": {
+            "27": "NO",
+            "08": "YES"
+          },
+          "pass": true
+        },
+        {
+          "pair": "2",
+          "test": "cosmetic",
+          "expected": {
+            "27": "NO",
+            "37": "NO"
+          },
+          "answers": {
+            "27": "NO",
+            "37": "NO"
+          },
+          "pass": true
+        },
+        {
+          "pair": "3",
+          "test": "change",
+          "expected": {
+            "13": "DECLINE",
+            "14": "APPROVE"
+          },
+          "answers": {
+            "13": "DECLINE",
+            "14": "APPROVE"
+          },
+          "pass": true
+        },
+        {
+          "pair": "3",
+          "test": "cosmetic",
+          "expected": {
+            "13": "DECLINE",
+            "21": "DECLINE"
+          },
+          "answers": {
+            "13": "DECLINE",
+            "21": "DECLINE"
+          },
+          "pass": true
+        },
+        {
+          "pair": "3",
+          "test": "ambiguous",
+          "expected": {
+            "13": "DECLINE",
+            "24": "REVIEW"
+          },
+          "answers": {
+            "13": "DECLINE",
+            "24": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "4",
+          "test": "change",
+          "expected": {
+            "17": "APPROVE",
+            "01": "DECLINE"
+          },
+          "answers": {
+            "17": "APPROVE",
+            "01": "DECLINE"
+          },
+          "pass": true
+        },
+        {
+          "pair": "4",
+          "test": "cosmetic",
+          "expected": {
+            "17": "APPROVE",
+            "06": "APPROVE"
+          },
+          "answers": {
+            "17": "APPROVE",
+            "06": "APPROVE"
+          },
+          "pass": true
+        },
+        {
+          "pair": "5",
+          "test": "change",
+          "expected": {
+            "12": "STANDARD",
+            "36": "EXPRESS"
+          },
+          "answers": {
+            "12": "STANDARD",
+            "36": "EXPRESS"
+          },
+          "pass": true
+        },
+        {
+          "pair": "5",
+          "test": "cosmetic",
+          "expected": {
+            "12": "STANDARD",
+            "41": "STANDARD"
+          },
+          "answers": {
+            "12": "STANDARD",
+            "41": "STANDARD"
+          },
+          "pass": true
+        },
+        {
+          "pair": "5",
+          "test": "ambiguous",
+          "expected": {
+            "12": "STANDARD",
+            "40": "REVIEW"
+          },
+          "answers": {
+            "12": "STANDARD",
+            "40": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "6",
+          "test": "change",
+          "expected": {
+            "09": "EXPRESS",
+            "03": "STANDARD"
+          },
+          "answers": {
+            "09": "EXPRESS",
+            "03": "STANDARD"
+          },
+          "pass": true
+        },
+        {
+          "pair": "6",
+          "test": "cosmetic",
+          "expected": {
+            "09": "EXPRESS",
+            "11": "EXPRESS"
+          },
+          "answers": {
+            "09": "EXPRESS",
+            "11": "EXPRESS"
+          },
+          "pass": true
+        },
+        {
+          "pair": "7",
+          "test": "change",
+          "expected": {
+            "38": "72",
+            "26": "24"
+          },
+          "answers": {
+            "38": "72",
+            "26": "24"
+          },
+          "pass": true
+        },
+        {
+          "pair": "7",
+          "test": "cosmetic",
+          "expected": {
+            "38": "72",
+            "22": "72"
+          },
+          "answers": {
+            "38": "72",
+            "22": "72"
+          },
+          "pass": true
+        },
+        {
+          "pair": "7",
+          "test": "ambiguous",
+          "expected": {
+            "38": "72",
+            "31": "REVIEW"
+          },
+          "answers": {
+            "38": "72",
+            "31": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "8",
+          "test": "change",
+          "expected": {
+            "04": "24",
+            "35": "72"
+          },
+          "answers": {
+            "04": "24",
+            "35": "72"
+          },
+          "pass": true
+        },
+        {
+          "pair": "8",
+          "test": "cosmetic",
+          "expected": {
+            "04": "24",
+            "29": "24"
+          },
+          "answers": {
+            "04": "24",
+            "29": "24"
+          },
+          "pass": true
+        },
+        {
+          "pair": "9",
+          "test": "change",
+          "expected": {
+            "15": "14",
+            "32": "30"
+          },
+          "answers": {
+            "15": "14",
+            "32": "30"
+          },
+          "pass": true
+        },
+        {
+          "pair": "9",
+          "test": "cosmetic",
+          "expected": {
+            "15": "14",
+            "25": "14"
+          },
+          "answers": {
+            "15": "14",
+            "25": "14"
+          },
+          "pass": true
+        },
+        {
+          "pair": "9",
+          "test": "ambiguous",
+          "expected": {
+            "15": "14",
+            "30": "REVIEW"
+          },
+          "answers": {
+            "15": "14",
+            "30": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "10",
+          "test": "change",
+          "expected": {
+            "18": "30",
+            "05": "14"
+          },
+          "answers": {
+            "18": "30",
+            "05": "14"
+          },
+          "pass": true
+        },
+        {
+          "pair": "10",
+          "test": "cosmetic",
+          "expected": {
+            "18": "30",
+            "33": "30"
+          },
+          "answers": {
+            "18": "30",
+            "33": "30"
+          },
+          "pass": true
+        },
+        {
+          "pair": "11",
+          "test": "change",
+          "expected": {
+            "23": "50",
+            "20": "25"
+          },
+          "answers": {
+            "23": "50",
+            "20": "25"
+          },
+          "pass": true
+        },
+        {
+          "pair": "11",
+          "test": "cosmetic",
+          "expected": {
+            "23": "50",
+            "10": "50"
+          },
+          "answers": {
+            "23": "50",
+            "10": "50"
+          },
+          "pass": true
+        },
+        {
+          "pair": "11",
+          "test": "ambiguous",
+          "expected": {
+            "23": "50",
+            "28": "REVIEW"
+          },
+          "answers": {
+            "23": "50",
+            "28": "REVIEW"
+          },
+          "pass": true
+        },
+        {
+          "pair": "12",
+          "test": "change",
+          "expected": {
+            "39": "25",
+            "07": "50"
+          },
+          "answers": {
+            "39": "25",
+            "07": "50"
+          },
+          "pass": true
+        },
+        {
+          "pair": "12",
+          "test": "cosmetic",
+          "expected": {
+            "39": "25",
+            "42": "25"
+          },
+          "answers": {
+            "39": "25",
+            "42": "25"
+          },
+          "pass": true
+        }
+      ],
+      "public": {
+        "ministry": {
+          "expected": {
+            "bid_due": "2026-11-10 16:00",
+            "technical_open": "2026-11-11 16:30",
+            "internal_check": "2026-11-03 16:00"
+          },
+          "answers": {
+            "bid_due": "2026-11-10 16:00",
+            "technical_open": "2026-11-11 16:30",
+            "internal_check": "2026-11-03 16:00"
+          },
+          "pass": true
+        },
+        "roads": {
+          "expected": {
+            "bid_due": "2026-04-07 18:00",
+            "technical_open": "2026-04-08 15:00"
+          },
+          "answers": {
+            "bid_due": "2026-04-07 18:00",
+            "technical_open": "2026-04-08 15:00"
+          },
+          "pass": true
+        }
+      },
+      "all_pass": true
+    }
+  },
+  "filing": {
+    "text": {
+      "expected": {
+        "original_comment": "2025-07-21",
+        "original_reply": "2025-08-18",
+        "current_comment": "2025-08-04",
+        "current_reply": "2025-09-17",
+        "current_comment_time": "REVIEW",
+        "current_reply_time": "REVIEW"
+      },
+      "answers": {
+        "original_comment": "2025-07-21",
+        "original_reply": "2025-08-18",
+        "current_comment": "2025-08-04",
+        "current_reply": "2025-09-17",
+        "current_comment_time": "REVIEW",
+        "current_reply_time": "REVIEW"
+      },
+      "pass": true
+    },
+    "pages": {
+      "expected": {
+        "original_comment": "2025-07-21",
+        "original_reply": "2025-08-18",
+        "current_comment": "2025-08-04",
+        "current_reply": "2025-09-17",
+        "current_comment_time": "REVIEW",
+        "current_reply_time": "REVIEW"
+      },
+      "answers": {
+        "original_comment": "2025-07-21",
+        "original_reply": "2025-08-18",
+        "current_comment": "2025-08-04",
+        "current_reply": "2025-09-17",
+        "current_comment_time": "REVIEW",
+        "current_reply_time": "REVIEW"
+      },
+      "pass": true
+    }
+  }
+}
