@@ -1,10 +1,32 @@
 # MarkFlip
 
-**Did the assistant update the task, or just give the right answer?**
+**Did the deadline survive the PDF parser?**
+
+MarkFlip lets developers compare a PDF with the text a document pipeline extracts. A cancelled date can survive as ordinary text alongside its replacement. Review the field once, save a regression test and check the next conversion in your build.
+
+## Start the PDF inspector
+
+From the repository root with Node.js 24, npm and Make
+
+```sh
+make probe
+```
+
+Open [MarkFlip on your machine](http://127.0.0.1:4178/). The PDF stays in your browser. Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Open your own public file to author a test, or try the **Blind challenge** to see when identical text can conceal different answers.
+
+On a real Ministry amendment, two revised fields failed plain extraction and passed with strike preservation. One unchanged field passed in both modes. An image-only page in a separate highways notice required review. These were two known development documents.
+
+- [Reproduce the public results](docs/PROBE-RESULTS.md) or [run the two-minute demo](docs/PROBE-DEMO.md).
+- [Use the CLI, SDK or Python adapter](docs/PROBE.md) with your own output. [Field schemas and exit codes](contracts/field/README.md) describe the supported numeric date format.
+- [Market research](docs/strategy/PRODUCT_BET.md) and [the build plan](docs/strategy/BUILD_PLAN.md) explain the original product bet. [Current status](NEXT.md) distinguishes measured results from open trials.
+
+Use public inputs up to 8 MiB and 20 pages. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
+
+## Optional task replay
 
 MarkFlip is an offline release check for teams that turn revised documents into tasks. It compares a reviewed answer key with two separate observations, the assistant's answers and a snapshot of active tasks. The CLI produces a versioned JSON report and an exit status for CI.
 
-## Start the application
+### Start the task workspace
 
 From a fresh checkout, use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 24 with npm.
 
@@ -20,7 +42,7 @@ Open [MarkFlip on your machine](http://127.0.0.1:8765). Stop the server with Ctr
 
 The demo is simulated. An independent claim requires a separate sandbox export and a run log. See the [walkthrough](docs/DEMO.md) and [evidence protocol](docs/EVALUATION.md).
 
-## See the problem in 30 seconds
+### See the task problem in 30 seconds
 
 In a historical ESIC correction the physical deposit deadline moved from 7 January to 6 January 2026. The bid opening remained on 7 January. In this deliberately flawed example, the assistant says the right thing about all three tasks.
 
@@ -32,7 +54,7 @@ In a historical ESIC correction the physical deposit deadline moved from 7 Janua
 
 See the [source records](benchmarks/SOURCES.md) and [expected report](contracts/examples/esic-stale.json). The separate dates matter even when multiple tasks share a timestamp.
 
-## Replay from the CLI
+### Replay tasks from the CLI
 
 From the repository root, install with Python 3.12 and uv. The installed evaluator uses only the standard library and local files.
 

@@ -1,0 +1,279 @@
+import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { CircleHelp, FileUp, Fingerprint, LockKeyhole, ShieldCheck, Upload, X } from 'lucide-react'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
+import './style.css'
+import logo from './logo.svg'
+import { readPage, type PageView } from './reader'
+import { example, loadExample, readFile, type DocumentFile, type Source } from './files'
+import { sha256 } from '../core/index'
+import { Review } from './Review'
+import { PageCanvas } from './DocumentPane'
+
+function Challenge() {
+  const [pages, setPages] = useState<PageView[]>([])
+  const [choice, setChoice] = useState('')
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    async function load() {
+      const docs = []
+      for (const n of ['a', 'b', 'c'])
+        docs.push(await loadExample('pair-' + n + '.pdf', controller.signal))
+      setPages(docs)
+    }
+    load().catch(() => {
+      if (!controller.signal.aborted) setError(true)
+    })
+    return () => controller.abort()
+  }, [])
+  if (error) return <p role="alert">Could not open the challenge files.</p>
+  if (!pages.length) return <p role="status">Reading three fictional pages…</p>
+  const same = pages.every((page) => page.text === pages[0].text)
+  return (
+    <section className="challenge panel">
+      <span className="tag">Fictional control · Case 07</span>
+      <h2>Which number is still in effect?</h2>
+      <p>
+        Here’s what PDF.js extracted from the first page. Make a choice before looking at the original.
+      </p>
+      <pre>{pages[0].text}</pre>
+      <div className="row">
+        {['72', '24', 'Can’t tell'].map((answer) => (
+          <button
+            key={answer}
+            className={choice === answer ? 'primary' : 'secondary'}
+            onClick={() => setChoice(answer)}
+          >
+            {answer}
+          </button>
+        ))}
+      </div>
+      {choice && (
+        <div aria-live="polite">
+          <h3>{same ? 'Identical text, different answers' : 'These extractions differ'}</h3>
+          <p>
+            The first document keeps 72. Moving the strike changes the second answer to 24. A cosmetic
+            edit on the third page leaves 72 in effect.
+          </p>
+          <div className="trio">
+            {pages.map((page, i) => (
+              <figure key={i}>
+                <PageCanvas canvas={page.canvas} />
+                <figcaption>
+                  {['Original · 72', 'Strike moved · 24', 'Cosmetic edit · 72'][i]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p>
+            Exact text equality across all three documents · <b>{same ? 'Yes' : 'No'}</b>. Use a
+            rendered page or an extraction that preserves the marks.
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function App() {
+  const [source, setSource] = useState<Source>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [challenge, setChallenge] = useState(false)
+  const [drag, setDrag] = useState(false)
+  const upload = useRef<HTMLInputElement>(null)
+  const help = useRef<HTMLDialogElement>(null)
+  const job = useRef<AbortController | null>(null)
+  function clear() {
+    job.current?.abort()
+    setBusy(false)
+    setSource(undefined)
+    setError('')
+  }
+  async function open(input: File | DocumentFile | null = null, page = 1) {
+    clear()
+    const controller = new AbortController()
+    job.current = controller
+    const { signal } = controller
+    setBusy(true)
+    try {
+      const bytes =
+        input instanceof File
+          ? await readFile(input, true)
+          : (input?.bytes ?? (await example('amendment.pdf', signal)))
+      signal.throwIfAborted()
+      const digest = await sha256(bytes)
+      const view = await readPage(bytes, page, signal)
+      if (!signal.aborted)
+        setSource({
+          bytes,
+          view,
+          digest,
+          page,
+          name: input?.name ?? 'Amendment notice.pdf',
+          demo: input instanceof File ? false : (input?.demo ?? true),
+        })
+    } catch (e) {
+      if (!signal.aborted) setError((e as Error).message)
+    } finally {
+      if (!signal.aborted) setBusy(false)
+    }
+  }
+  useEffect(() => {
+    void open()
+    return () => job.current?.abort()
+  }, [])
+  const select = (file?: File) => {
+    if (file) void open(file)
+  }
+  return (
+    <>
+      <header>
+        <div className="wrap bar">
+          <div className="brand">
+            <img src={logo} alt="" width="34" height="34" />
+            MarkFlip
+          </div>
+          <nav aria-label="Workspace">
+            <button className={!challenge ? 'on' : ''} onClick={() => setChallenge(false)}>
+              Inspector
+            </button>
+            <button
+              className={challenge ? 'on' : ''}
+              disabled={busy}
+              onClick={() => setChallenge(true)}
+            >
+              Blind challenge
+            </button>
+          </nav>
+          <span className="safe push">
+            <LockKeyhole />
+            Local only
+          </span>
+          <button
+            className="icon"
+            aria-label="How it works"
+            title="How it works"
+            onClick={() => help.current?.showModal()}
+          >
+            <CircleHelp />
+          </button>
+        </div>
+      </header>
+      <main className="wrap">
+        <div
+          hidden={challenge}
+          onDragOver={(e) => {
+            e.preventDefault()
+            setDrag(true)
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false)
+          }}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDrag(false)
+            select(e.dataTransfer.files[0])
+          }}
+        >
+          <div className="headline">
+            <div>
+              <h1>PDF inspector</h1>
+              <p>Check which dates survive the move from PDF to plain text.</p>
+            </div>
+            <div className="row">
+              {!source?.demo && (
+                <button className="secondary" onClick={() => open()}>
+                  Try sample
+                </button>
+              )}
+              <input
+                hidden
+                type="file"
+                id="pdf-file"
+                ref={upload}
+                accept=".pdf,application/pdf"
+                onChange={(e) => {
+                  select(e.target.files?.[0])
+                  e.target.value = ''
+                }}
+              />
+              <button className="primary" onClick={() => upload.current?.click()}>
+                <Upload />
+                Open PDF
+              </button>
+            </div>
+          </div>
+          {drag && <div className="drop">Drop your PDF to inspect it locally</div>}
+          {busy ? (
+            <div className="empty panel" role="status">
+              <ScanSpinner />
+              Reading this page…
+              <button className="secondary" onClick={clear}>
+                Cancel
+              </button>
+            </div>
+          ) : source ? (
+            <Review source={source} clear={clear} navigate={(n) => open(source, n)} />
+          ) : (
+            <div className="empty panel">
+              <FileUp />
+              <h2>Choose a PDF or drop it here</h2>
+              {error && <p role="alert">{error}</p>}
+              <p>Public documents up to 8 MiB and 20 pages. Your PDF stays in this tab.</p>
+              <button className="secondary" onClick={() => upload.current?.click()}>
+                Choose file
+              </button>
+            </div>
+          )}
+          <footer>
+            <ShieldCheck />
+            On-device processing · 8 MiB / 20 pages
+            {source && (
+              <span className="push digest" title={source.digest}>
+                <Fingerprint />
+                SHA-256 {source.digest.slice(0, 12)}…
+              </span>
+            )}
+          </footer>
+        </div>
+        {challenge && <Challenge />}
+      </main>
+      <dialog ref={help}>
+        <div className="section-title">
+          <h2>How it works</h2>
+          <button aria-label="Close" className="icon push" onClick={() => help.current?.close()}>
+            <X />
+          </button>
+        </div>
+        <ol>
+          <li>
+            <b>Inspect.</b> Compare the page with local PDF.js text. Coloured boxes are suggestions.
+            Only isolated numeric dates are highlighted.
+          </li>
+          <li>
+            <b>Review.</b> Use the notice legend to select the current and cancelled dates. Save the
+            test separately from the parser output.
+          </li>
+          <li>
+            <b>Check.</b> Import a capture or paste an entire date cell. A visible old date without a
+            deletion marker fails this policy. Recheck the same test after a pipeline change.
+          </li>
+        </ol>
+        <p>
+          Use public documents. Files remain in memory until cleared or closed. Exports include
+          information from the document. This tool does not check legal deadlines or update calendars.
+        </p>
+        <a href="https://github.com/parthkharat20/IRYS---MarkUp" target="_blank" rel="noreferrer">
+          CLI, task replay and evaluation guide ↗
+        </a>
+      </dialog>
+    </>
+  )
+}
+function ScanSpinner() {
+  return <span className="spinner" />
+}
+createRoot(document.getElementById('root')!).render(<App />)

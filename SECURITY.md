@@ -12,6 +12,12 @@ MarkFlip runs as a local read-only evaluator with a loopback browser interface. 
 | Incorrect proof | Separate private answer keys from model inputs and capture the destination independently. | No self-reported task is counted as independent evidence. |
 | Replay and concurrent edits | Tie proposals to source and store revisions, require human approval and verify after writes. | Repeated events are safe. A conflicting version triggers review. |
 
+## PDF inspector
+
+Use public test material. The inspector uses a local PDF.js worker, static resources and in-memory processing. No PDF is sent to the task API. Rendering is isolated for responsiveness with page, pixel, text, time and input limits. The worker cannot cap the entire browser process's memory. The example capture script runs a separate process with size and time limits, Linux address-space limits and peak-memory checks on macOS. It is a development tool for public sources. Do not run an untrusted parser as a privileged service.
+
+Only serve the built static directory. Preserve the [preview response headers](apps/web/probe/vite.config.ts) on any independent hosting. Raw captures can include complete page text and tables. Test files contain reviewed date values. Keep test files out of parser inputs, protect exports and treat declared origins as unauthenticated.
+
 ## Handling evidence
 
 - Use public or fictional inputs for demos. Do not ingest personal documents, real contact lists, private contracts or live calendars into public demos. Keep local records only as long as needed and remove them under the agreed retention policy.

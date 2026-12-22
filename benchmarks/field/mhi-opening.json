@@ -1,0 +1,33 @@
+{
+  "version": "field-assertion/v1",
+  "testId": "mhi-opening",
+  "fieldId": "opening",
+  "revision": 1,
+  "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+  "page": 1,
+  "rotation": 0,
+  "locator": "Opening of Technical Bid",
+  "mode": "revised",
+  "active": {
+    "lexeme": "11-11-2026",
+    "iso": "2026-11-11",
+    "box": {
+      "x": 0.75425,
+      "y": 0.633578,
+      "w": 0.091715,
+      "h": 0.014253
+    }
+  },
+  "old": {
+    "lexeme": "14-10-2026",
+    "iso": "2026-10-14",
+    "box": {
+      "x": 0.75304,
+      "y": 0.649969,
+      "w": 0.093933,
+      "h": 0.014253
+    }
+  },
+  "review": "author",
+  "policy": "one-active-dmy/v1"
+}

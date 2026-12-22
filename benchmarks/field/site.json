@@ -1,0 +1,24 @@
+{
+  "version": "field-assertion/v1",
+  "testId": "site",
+  "fieldId": "site-visit",
+  "revision": 1,
+  "sourceSha256": "5b0494c0f58642de1c8ccb500220f47e990d8369d2c9cd2debfff77b4ee34123",
+  "page": 1,
+  "rotation": 0,
+  "locator": "Site Visit",
+  "mode": "fixed",
+  "active": {
+    "lexeme": "09-04-2027",
+    "iso": "2027-04-09",
+    "box": {
+      "x": 0.524127,
+      "y": 0.542747,
+      "w": 0.163229,
+      "h": 0.022568
+    }
+  },
+  "old": null,
+  "review": "synthetic",
+  "policy": "one-active-dmy/v1"
+}

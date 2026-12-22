@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "sourceSha256",
+        "page",
+        "fieldId",
+        "stage",
+        "extractor",
+        "extractorVersion",
+        "origin",
+        "selection",
+        "assertionSha256",
+        "observationSha256",
+        "policy",
+        "status",
+        "reason",
+        "ciEligible",
+        "matches"
+      ],
+      "properties": {
+        "version": {
+          "const": "field-result/v1"
+        },
+        "sourceSha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "fieldId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "extraction",
+            "model-context"
+          ]
+        },
+        "extractor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "extractorVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "local-reader",
+            "pipeline-capture",
+            "synthetic"
+          ]
+        },
+        "selection": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "automatic"
+          ]
+        },
+        "assertionSha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observationSha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policy": {
+          "const": "one-active-dmy/v1"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "REVIEW"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "PRESERVED",
+            "OLD_UNMARKED",
+            "CURRENT_MISSING_OR_DELETED",
+            "EMPTY_FIELD",
+            "UNEXPECTED_VALUE",
+            "DUPLICATE",
+            "UNSUPPORTED",
+            "NO_TEXT_LAYER",
+            "MAPPING_UNCERTAIN"
+          ]
+        },
+        "ciEligible": {
+          "type": "boolean"
+        },
+        "matches": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end",
+              "deleted"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16384
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "deleted": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "reason",
+        "field"
+      ],
+      "properties": {
+        "version": {
+          "const": "field-result/v1"
+        },
+        "status": {
+          "const": "INVALID"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    }
+  ]
+}

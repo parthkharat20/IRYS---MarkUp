@@ -1,0 +1,33 @@
+{
+  "version": "field-assertion/v1",
+  "testId": "amendment",
+  "fieldId": "bid-due",
+  "revision": 1,
+  "sourceSha256": "5b0494c0f58642de1c8ccb500220f47e990d8369d2c9cd2debfff77b4ee34123",
+  "page": 1,
+  "rotation": 0,
+  "locator": "Bid Due Date",
+  "mode": "revised",
+  "active": {
+    "lexeme": "21-04-2027",
+    "iso": "2027-04-21",
+    "box": {
+      "x": 0.524127,
+      "y": 0.463164,
+      "w": 0.163229,
+      "h": 0.022568
+    }
+  },
+  "old": {
+    "lexeme": "14-04-2027",
+    "iso": "2027-04-14",
+    "box": {
+      "x": 0.524127,
+      "y": 0.421591,
+      "w": 0.163229,
+      "h": 0.022568
+    }
+  },
+  "review": "synthetic",
+  "policy": "one-active-dmy/v1"
+}

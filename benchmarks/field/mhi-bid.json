@@ -1,0 +1,33 @@
+{
+  "version": "field-assertion/v1",
+  "testId": "mhi-bid",
+  "fieldId": "bid-due",
+  "revision": 1,
+  "sourceSha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+  "page": 1,
+  "rotation": 0,
+  "locator": "Bid Due Date",
+  "mode": "revised",
+  "active": {
+    "lexeme": "10-11-2026",
+    "iso": "2026-11-10",
+    "box": {
+      "x": 0.753645,
+      "y": 0.600226,
+      "w": 0.092723,
+      "h": 0.014253
+    }
+  },
+  "old": {
+    "lexeme": "13-10-2026",
+    "iso": "2026-10-13",
+    "box": {
+      "x": 0.75304,
+      "y": 0.616617,
+      "w": 0.093933,
+      "h": 0.014253
+    }
+  },
+  "review": "author",
+  "policy": "one-active-dmy/v1"
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "sourceSha256",
+    "page",
+    "fieldId",
+    "stage",
+    "extractor",
+    "extractorVersion",
+    "origin",
+    "selection",
+    "configSha256",
+    "format",
+    "text",
+    "textSha256",
+    "mapping"
+  ],
+  "properties": {
+    "version": {
+      "const": "field-observation/v1"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "fieldId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "preview",
+        "extraction",
+        "model-context"
+      ]
+    },
+    "extractor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "extractorVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "local-reader",
+        "pipeline-capture",
+        "synthetic"
+      ]
+    },
+    "selection": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "automatic"
+      ]
+    },
+    "configSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "plain",
+        "strike"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "textSha256": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mapping": {
+      "type": "string",
+      "enum": [
+        "unique",
+        "ambiguous",
+        "missing",
+        "no-text"
+      ]
+    }
+  }
+}

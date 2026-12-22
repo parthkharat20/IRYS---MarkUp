@@ -2,6 +2,10 @@
 
 Read [NEXT.md](../NEXT.md) for the active ticket. The order below protects the first reproducible result. Dates are working targets in IST. Each ticket needs its own verification. A planning file is never proof of completed functionality.
 
+## PDF inspector · Local implementation complete, outside trial open
+
+The [field test build](PROBE.md) covers browser inspection, authoring, CLI and SDK, two extraction modes and automated controls. See [actual runs](PROBE-RESULTS.md). T9 still needs independent labels and external use. T10 has a [walkthrough and reproduction draft](PROBE-DEMO.md). Public recording, outreach and submission remain open. These field tests do not complete MF-02.
+
 ## MF-01 · Offline replay | 22–23 December | Implemented
 
 Build only the Python evaluator, CLI and tests in [core](../packages/core/README.md). The [contract](../contracts/README.md) and [test matrix](../tests/README.md) define acceptance. Start with a failing test for the case where the answer is correct but the old task remains.

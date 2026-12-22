@@ -1,0 +1,29 @@
+{
+  "version": "field-result/v1",
+  "sourceSha256": "5b0494c0f58642de1c8ccb500220f47e990d8369d2c9cd2debfff77b4ee34123",
+  "fieldId": "bid-due",
+  "page": 1,
+  "stage": "extraction",
+  "extractor": "pdfplumber-table",
+  "extractorVersion": "0.11.9",
+  "origin": "local-reader",
+  "selection": "automatic",
+  "policy": "one-active-dmy/v1",
+  "assertionSha256": "ad13993e1988b3664535670a3e622065f8bc9ad38dd6eec187f1bb3e01cfac53",
+  "observationSha256": "cd0f96f8d9033955a84868625a5b8f1bb4ad8ad29d978a3a969835802043f51d",
+  "ciEligible": false,
+  "status": "FAIL",
+  "reason": "OLD_UNMARKED",
+  "matches": [
+    {
+      "start": 0,
+      "end": 10,
+      "deleted": false
+    },
+    {
+      "start": 11,
+      "end": 21,
+      "deleted": false
+    }
+  ]
+}

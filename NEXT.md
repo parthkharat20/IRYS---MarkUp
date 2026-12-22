@@ -1,6 +1,17 @@
 # Current handoff
 
-**Working hackathon application.** The MarkFlip browser workspace, loopback evaluator, offline review file, CLI and SDK are implemented. Run `make app` and open [MarkFlip](http://127.0.0.1:8765). Use `make serve` for a previously built checkout. The [walkthrough](docs/DEMO.md) is ready for a live recording or judge demo.
+**Start with the PDF inspector.** Run `make probe` and open [MarkFlip](http://127.0.0.1:4178/). With an existing build use `npm --prefix apps/web run probe:serve`. Follow the [two-minute demo](docs/PROBE-DEMO.md) or [developer guide](docs/PROBE.md).
+
+## Field tests · 22 December 2026
+
+- T1–T8 are implemented locally. The inspector shows source and extracted text, supports manual field review, saves a versioned assertion and compares separately captured evidence. The Node CLI, local SDK and browser share the same decision function. The optional Python adapter supports ordinary table extraction and a vector strike heuristic.
+- The first negative test failed with `PRESERVED` instead of `OLD_UNMARKED` before the rule was implemented. It now passes. The [two public controls](docs/PROBE-RESULTS.md) produced two revised Ministry fields failing then passing with strike preservation. An unchanged field passed twice. Rajasthan highways page 4 had no extractable text and required review.
+- The locked clean checkout passed `make probe-check`. Local checks passed 88 Python tests including four capture tests, Ruff, strict mypy, six Node test groups, eight inspector Chromium tests plus one opt-in public-PDF Chromium test, and six original task browser tests. The foundation check is separate.
+- T9 remains open for blind evaluation, third-party trials and repeat usage. T10 includes a walkthrough, README, release checks and an upstream reproduction draft. No user adoption, hosted provider run, external publication of a video or hackathon submission is claimed.
+
+## Original task workspace
+
+Run `make app` and open [task replay](http://127.0.0.1:8765). Use `make serve` for a previously built checkout. See the [task walkthrough](docs/DEMO.md).
 
 ## Observed simulated results
 

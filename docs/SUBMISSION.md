@@ -2,6 +2,8 @@
 
 **Primary track** — Build & Contribute. The supplied Hack2skill dashboard shows a deadline of **1 January 2027, 11:59 PM IST**. Target 31 December. Verify the [event page](https://hack2skill.com/event/irys_hackathon/) and the signed-in dashboard before filing in case of changes. This file is a planning aid, not a submitted entry.
 
+**Current lead demo** — the [PDF inspector walkthrough](PROBE-DEMO.md) and [measured public cases](PROBE-RESULTS.md). The task replay below is an optional downstream demonstration. Its snapshots remain simulated.
+
 ## Evidence for the three equally weighted criteria
 
 | Criterion | What to prepare |

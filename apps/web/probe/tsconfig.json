@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".", "outDir": "build", "noEmit": false, "allowJs": true,
+    "types": ["node", "vite/client"], "declaration": true
+  },
+  "include": ["core", "generated", "cli", "browser"]
+}

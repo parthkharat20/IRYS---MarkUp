@@ -32,10 +32,10 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv-tools"
           "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
-          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --python 3.12
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --group field --python 3.12
       - name: Run offline replay tests and static checks
         run: |
-          .venv/bin/pytest
+          .venv/bin/pytest tests examples/field
           .venv/bin/ruff check packages/core/src apps/api tests examples
           .venv/bin/mypy packages/core/src apps/api examples
       - name: Verify the SDK wheel outside the checkout
@@ -77,7 +77,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv-tools"
           "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
-          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --python 3.12
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --group field --python 3.12
       - name: Build and test the review workspace
         working-directory: apps/web
         run: |
@@ -85,6 +85,17 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
           npm test
+      - name: Verify the PDF inspector, shared field checker and independent local captures
+        run: |
+          npm --prefix apps/web run probe:build
+          node --test apps/web/probe/tests/*.test.mjs
+          node examples/field/reproduce.mjs
+          npm --prefix apps/web run probe:browser
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: markflip-pdf-inspector
+          path: apps/web/probe/dist
+          if-no-files-found: error
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: markflip-offline-review
