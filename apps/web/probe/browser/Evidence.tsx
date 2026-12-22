@@ -15,8 +15,7 @@ import { decode, serialize, sha256 } from '../core/index'
 import { readFile, download } from './files'
 import './evidence.css'
 
-const repo = 'https://github.com/parthkharat20/IRYS---MarkUp'
-const guide = repo + '/blob/main/docs/COMPARISON.md'
+const guide = './methods.txt'
 const stages = ['Fresh', 'Original', 'Amendment', 'Repeat'] as const
 const labels: Record<string, string> = {
   bid_due: 'Bid submission', internal_check: 'Team review', technical_open: 'Technical opening',
@@ -78,7 +77,7 @@ function LocalBoard() {
   return <details className="panel bring">
     <summary>Check your own Blackboard export</summary>
     <p>Use a public test case and a deadline-only board. All three JSON files stay in this tab.
-      Up to 64 KiB each. <a href={guide + '#check-your-own-board'}>File examples</a></p>
+      Up to 64 KiB each. <a href={guide} target="_blank" rel="noreferrer">File examples</a></p>
     <form onSubmit={verify} onChange={clear} onReset={clear}>
       <fieldset disabled={busy}>
         <label>Reviewed deadlines<input required type="file" name="reviewed" accept=".json" /></label>
@@ -154,8 +153,11 @@ export function Evidence() {
         <button className="secondary" onClick={() => download(serialize(trace), 'markflip-' + stage + '.json')}>
           <Download size={16} /> Save trace
         </button>
-        <a href={guide}>Reproduce with one command</a>
+        <a href="./markflip-replay.zip" download>Download replay kit</a>
+        <a href={guide} target="_blank" rel="noreferrer">Read the method</a>
       </div>
+      <p>Unzip the kit. Run <code>make blackboard</code> in the MarkFlip folder with Node 24,
+        npm, Python 3.12 and Make. No API key required.</p>
       <p>Local Irys open-source package · No hosted Workbench trial or external task export.
         {final ? ' Scored from the final file on disk.' : ' Scored from the MCP read-back.'}</p>
     </section>
@@ -204,7 +206,6 @@ export function Evidence() {
       <div className="row">
         <button className="primary" onClick={() => location.hash = 'challenge'}>Try the blind challenge</button>
         <button className="secondary" onClick={() => download(serialize({manifest, observations, scores}), 'readers.json')}>Save reader results</button>
-        <a href={repo + '/tree/main/benchmarks/comparison'}>Raw evidence</a>
         <a href="./walkthrough.mp4">Watch the walkthrough</a>
       </div>
     </section>
@@ -213,8 +214,8 @@ export function Evidence() {
       <p>Test a public amendment, then try it again after changing your workflow. Share only the outcome
         and what you would change. Nothing is sent automatically.</p>
       <div className="row">
-        <a href={repo + '/issues/new?template=trial.md'}>Report a trial on GitHub</a>
-        <a href={repo + '/issues/new?template=case.md'}>Suggest a public case</a>
+        <a href="./trial.txt" download>Download trial form</a>
+        <a href="./case.txt" download>Download case template</a>
         <a href="#tender-audit">See the simulated task register</a>
       </div>
     </section>

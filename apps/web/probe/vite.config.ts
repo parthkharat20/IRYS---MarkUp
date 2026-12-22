@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -42,6 +43,15 @@ export default defineConfig({
         }]
       },
       generateBundle() {
+        const kit = fileURLToPath(new URL('../../../scripts/judge_kit.py', import.meta.url))
+        this.emitFile({type:'asset', fileName:'markflip-replay.zip',
+          source:execFileSync('python3', ['-I', kit])})
+        for (const [fileName, path] of Object.entries({
+          'methods.txt':'docs/COMPARISON.md', 'tender-guide.txt':'docs/TENDER-AUDIT.md',
+          'trial.txt':'.github/ISSUE_TEMPLATE/trial.md', 'case.txt':'.github/ISSUE_TEMPLATE/case.md',
+        })) {
+          this.emitFile({type:'asset', fileName, source:readFileSync(new URL('../../../'+path, import.meta.url))})
+        }
         this.emitFile({type:'asset', fileName:'walkthrough.mp4',
           source:readFileSync(new URL('../../../docs/walkthrough.mp4', import.meta.url))})
         const licenses = ['react', 'react-dom', 'scheduler', 'ajv', 'lucide-react',

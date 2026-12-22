@@ -171,6 +171,12 @@ test('replays real MCP read-backs separately from scripted append and exports tr
   const results = JSON.parse(readFileSync(await save(page, 'Save reader results'), 'utf8'))
   expect(results.observations.rsha.retrieved).toEqual([])
   expect(results.scores.readers.pages.counts.change.passed).toBe(12)
+  const zipDownload = page.waitForEvent('download')
+  await page.getByRole('link', {name:'Download replay kit'}).click()
+  const archive = readFileSync(await (await zipDownload).path())
+  const bundled = readFileSync(new URL('../dist/markflip-replay.zip', import.meta.url))
+  expect(archive.equals(bundled)).toBe(true)
+  expect(archive.includes(Buffer.from('MarkFlip/examples/blackboard/replay.mjs'))).toBe(true)
 })
 
 if (process.env.MARKFLIP_FILING_PDFS) {

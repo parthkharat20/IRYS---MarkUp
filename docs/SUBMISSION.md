@@ -38,7 +38,7 @@ Can a document agent give three correct answers while six deadlines stay active?
 ## Before filing
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
-- The public repo has an MIT licence and a captioned browser recording under three minutes. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
+- The GitHub checkout has an MIT licence. Confirm public visibility before filing. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
 - Hosted Workbench requires an authorised login. Label unsupported conditions honestly. Never claim customer adoption from developer runs.
 - Review the public copy and obtain permission before external outreach, an upstream contribution or submission. Record the entry URL, commit and confirmation privately. No social post or submission has been sent.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.

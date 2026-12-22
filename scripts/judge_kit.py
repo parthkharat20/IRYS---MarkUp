@@ -1,0 +1,84 @@
+"""Build the portable public replay from an explicit allowlist, without Git history."""
+
+import hashlib
+import io
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+FILES = [
+    "LICENSE",
+    "apps/web/probe/core/blackboard.ts",
+    "benchmarks/public/mhi/key.csv",
+    "benchmarks/visual/SHA256SUMS",
+    "examples/comparison/score.py",
+    "examples/comparison/prepare.py",
+    "examples/comparison/filing.py",
+    "examples/blackboard/board.mjs",
+    "examples/blackboard/check.mjs",
+    "examples/blackboard/replay.mjs",
+    "examples/blackboard/package.json",
+    "examples/blackboard/package-lock.json",
+    "docs/COMPARISON.md",
+]
+EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
+fcc-text.json fields.json fresh-events.json fresh.json manifest.json observations.json
+pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json
+text.json""".split()
+
+
+def read(name: str) -> bytes:
+    path = ROOT / name
+    if path.resolve() != path or not path.is_file():
+        raise ValueError("Only regular files inside the release are allowed")
+    return path.read_bytes()
+
+
+def bundle() -> bytes:
+    sources = {name: read(name) for name in FILES}
+    for name in EVIDENCE:
+        path = "benchmarks/comparison/" + name
+        sources[path] = read(path)
+    checks = sources["benchmarks/visual/SHA256SUMS"].decode().splitlines()
+    if len(checks) != 43:
+        raise ValueError("Expected 42 controls and one pair manifest")
+    for line in checks:
+        digest, name = line.split()
+        if not re.fullmatch(r"pairs\.csv|cases/[0-9]{2}/[a-f0-9]{8}\.pdf", name):
+            raise ValueError("Unexpected visual fixture name")
+        path = "benchmarks/visual/" + name
+        data = read(path)
+        if hashlib.sha256(data).hexdigest() != digest or path in sources:
+            raise ValueError("Invalid visual fixture")
+        sources[path] = data
+    recipes = read("Makefile").decode().split("\nevidence:\n", 1)[1].split("\nprobe-build:", 1)[0]
+    sources["Makefile"] = ("PYTHON ?= python3\n.PHONY: evidence blackboard\nevidence:\n" + recipes).encode()
+    sources["README.txt"] = (
+        b"MarkFlip | Verified deadline replay\n\n"
+        b"Extract the entire archive. Open a terminal in the MarkFlip folder.\n"
+        b"Use Node 24, npm, Make and Python 3.12. No model account is needed.\n\n"
+        b"make evidence    Regrade the stored answers and memory offline.\n"
+        b"make blackboard  Also install locked npm packages and run local Irys MCP.\n\n"
+        b"Expect two FAIL lines for the deliberately faulty append client.\n"
+        b"Fresh and sequential agent runs should pass. No live reminders are sent.\n"
+        b"No hosted Workbench or external task store was tested.\n\n"
+        b"See docs/COMPARISON.md for methods and benchmarks/comparison for outputs.\n"
+        b"The optional PDF recapture instructions refer to the full project.\n"
+        b"No private documents, issuer PDFs, model weights or Git history are bundled.\n"
+        b"Video https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4\n"
+    )
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w") as archive:
+        for name, data in sorted(sources.items()):
+            info = zipfile.ZipInfo("MarkFlip/" + name)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data)
+    return output.getvalue()
+
+
+if __name__ == "__main__":
+    sys.stdout.buffer.write(bundle())

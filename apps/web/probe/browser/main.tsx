@@ -300,8 +300,8 @@ function App() {
           Use public documents. Files remain in memory until cleared or closed. Exports include
           information from the document. This tool does not check legal deadlines or update calendars.
         </p>
-        <a href="https://github.com/parthkharat20/IRYS---MarkUp" target="_blank" rel="noreferrer">
-          CLI, task replay and evaluation guide
+        <a href="./methods.txt" target="_blank" rel="noreferrer">
+          Agent replay and evaluation guide
         </a>
       </dialog>
     </>

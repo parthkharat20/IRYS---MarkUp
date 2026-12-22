@@ -1,6 +1,6 @@
 # MarkFlip
 
-**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4)
+**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Download the standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
 
 **When a deadline moves, did the old one stay active?**
 
@@ -20,7 +20,7 @@ The hosted inspector runs in your browser. Your selected PDF stays on your devic
 
 ### Run a local copy
 
-From the repository root with Node.js 24, npm and Make
+From the repository root with Node.js 24, npm, Python 3.12 and Make
 
 ```sh
 make probe

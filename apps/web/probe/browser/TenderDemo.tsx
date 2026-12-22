@@ -5,7 +5,7 @@ import initialFile from '../../../../benchmarks/tender-audit/barc-register.json?
 import reviewedFile from '../../../../benchmarks/tender-audit/barc-register-reviewed.json?url'
 import sources from '../../../../benchmarks/tender-audit/sources.json'
 
-const guide = 'https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/TENDER-AUDIT.md'
+const guide = './tender-guide.txt'
 const labels: Record<string, string> = {
   online_bid: 'Submit online bid',
   physical_deposit: 'Deliver physical bid security (EMD)',

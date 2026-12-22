@@ -2,6 +2,7 @@
 
 ## Current release · 22 December 2026 · Revision evidence
 
+- **GitHub is private at the time of verification.** Signed-out access returned 404. The [standalone download](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) includes the evaluation code, licence, 42 fictional PDFs and recorded outputs without Git history. Extracted into a clean folder, `make blackboard` reproduced all seven MCP operations. The public repository requirement remains open until visibility is confirmed.
 - [Blind challenge](https://markflip.suregiraffe512.chatgpt.site/#challenge), [agent replay and file checker](https://markflip.suregiraffe512.chatgpt.site/#evidence), [walkthrough](docs/walkthrough.mp4) and [methods and raw results](docs/COMPARISON.md). Start with the blind test and replay. BARC and ESIC are simulated register examples.
 - Six isolated GPT-6.2-sol sessions. The text reader reviewed every fictional file. The page reader passed 30/30 pairs. Both passed the Ministry case and the separate US filing control. Only page images resolved the roads scan. The two pdfmux manifests and separate field results are public.
 - The local Irys Blackboard MCP agent succeeded fresh, sequentially and on repeated delivery. Three entries stayed active. A deliberately faulty append client produced six and then nine. The checker failed both controls. No hosted provider failure is claimed.
