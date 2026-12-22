@@ -4,6 +4,22 @@
 
 MarkFlip is an offline release check for teams that turn revised documents into tasks. It compares a reviewed answer key with two separate observations, the assistant's answers and a snapshot of active tasks. The CLI produces a versioned JSON report and an exit status for CI.
 
+## Start the application
+
+From a fresh checkout, use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 24 with npm.
+
+```sh
+make app
+```
+
+Open [MarkFlip on your machine](http://127.0.0.1:8765). Stop the server with Ctrl+C. For later runs of the built app, use `make serve`.
+
+- **Review a demo.** The ESIC simulated example opens first. Select the physical deposit to inspect its source, then choose **Compare corrected snapshot** to see the effect of changing the register.
+- **Replay your snapshots.** Open **Run replay** and select the case metadata, reviewed key, assistant answers and separate register. Declare the origin and evaluate. The request goes to the local Python evaluator.
+- **Review offline.** Import a v1.0 JSON report or open `apps/web/dist/markflip-review.html` directly in a browser. This single-file viewer also ships as the `markflip-offline-review` artifact in the [GitHub Actions build](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml). It supports report import, comparison and export. File evaluation uses the local server.
+
+The demo is simulated. An independent claim requires a separate sandbox export and a run log. See the [walkthrough](docs/DEMO.md) and [evidence protocol](docs/EVALUATION.md).
+
 ## See the problem in 30 seconds
 
 In a historical ESIC correction the physical deposit deadline moved from 7 January to 6 January 2026. The bid opening remained on 7 January. In this deliberately flawed example, the assistant says the right thing about all three tasks.
@@ -16,7 +32,7 @@ In a historical ESIC correction the physical deposit deadline moved from 7 Janua
 
 See the [source records](benchmarks/SOURCES.md) and [expected report](contracts/examples/esic-stale.json). The separate dates matter even when multiple tasks share a timestamp.
 
-## Replay the simulated controls
+## Replay from the CLI
 
 From the repository root, install with Python 3.12 and uv. The installed evaluator uses only the standard library and local files.
 
@@ -29,7 +45,7 @@ case_dir=benchmarks/public/esic
 
 ESIC exits 1 with 3/3 correct answers and 2/3 fully correct tasks. Repeat the command with `case_dir=benchmarks/public/mhi` for a clean control that exits 0 with 3/3 fully correct. Exit 2 indicates invalid evidence or options. Exit 3 indicates an internal error. The bundled observations are simulated.
 
-Run the product tests with `uv run --locked pytest`. Run `python3 scripts/check_foundation.py` for the separate repository and fixture checks. See the [current handoff](NEXT.md) for verified outcomes.
+Run the CLI and API tests with `uv run --locked --group app pytest`. The [web guide](apps/web/README.md) covers browser tests. Run `python3 scripts/check_foundation.py` for the separate repository and fixture checks. See the [current handoff](NEXT.md) for verified outcomes.
 
 ## Project map
 

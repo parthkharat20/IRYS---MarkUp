@@ -31,10 +31,10 @@ Open the root in your editor so the agent sees [AGENTS.md](../AGENTS.md) and [NE
 | Foundation | Python standard library, optional Git and Make | No installation step or keys |
 | MF-01 | Python 3.12, uv, pytest, Ruff, mypy | Core, tests and CLI. Root TOML provides settings. |
 | MF-03 | Isolated consumer and build environment | Package install and reproducible examples |
-| MF-04 | Node 24 with npm, React, TypeScript, Tailwind | Web directory, only when a viewer is built |
-| Later | FastAPI, PostgreSQL or provider SDKs | Only when the corresponding integration is needed |
+| Browser app | Node 24 with npm, React, TypeScript, Tailwind, Playwright | Web viewer and end-to-end tests |
+| Local transport | FastAPI and Uvicorn | Loopback file replay |
 
-The version files select runtime families. The root project defines one Python distribution under `packages/core/src`. Development dependencies are locked in `uv.lock`. Install with `uv sync --locked --python 3.12`. Run tests through the same environment. In the web phase commit `apps/web/package-lock.json` and use `npm ci` from that directory. Avoid two package managers for one environment.
+The version files select runtime families. The root project defines one Python distribution under `packages/core/src`. Development dependencies are locked in `uv.lock`. Install with `uv sync --locked --python 3.12`. Run tests through the same environment. Install the local transport with `uv sync --locked --group app --python 3.12`. Use `npm ci` with the web lockfile in `apps/web`. Avoid two package managers for one environment.
 
 ## Configuration
 

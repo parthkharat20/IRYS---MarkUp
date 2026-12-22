@@ -1,6 +1,6 @@
 # Security and data handling
 
-MF-01 runs as a local read-only Python evaluator. The default is local read-only work with synthetic or public inputs. The following controls are requirements for implementation.
+MarkFlip runs as a local read-only evaluator with a loopback browser interface. The standalone report viewer can run without a server. The default is local read-only work with synthetic or public inputs. The following controls are requirements for implementation.
 
 | Risk | Control | Verification |
 |---|---|---|

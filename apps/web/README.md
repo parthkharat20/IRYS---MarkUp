@@ -1,7 +1,18 @@
-# Review client · planned
+# MarkFlip review app
 
-When MF-04 starts, initialise React with strict TypeScript and Tailwind in this directory. Keep the npm lockfile here. No frontend package, build process or server exists yet.
+Use `make app` from the project root to build and start the [local browser workspace](http://127.0.0.1:8765). Import or export v1.0 JSON reports, filter findings, inspect source evidence, compare snapshots for the same case revision, or choose **Run replay** to review four separate local evidence files. The same Python evaluator serves the CLI and the browser.
 
-The initial client opens a local JSON file and validates the [report contract](../../contracts/README.md) before rendering it. Follow the [review workflow](../../docs/REVIEW.md). Render evidence and status. Do not recompute decisions, request AI credentials or upload files silently.
+After a build, open `dist/markflip-review.html` on disk to review reports without a server or network. The review UI uses strict TypeScript and a validator generated at build time from the [report schema](../../contracts/report.schema.json). The local replay form is available when the loopback server is running. Bundled controls are explicitly simulated.
 
-Use a conspicuous simulated-data label for the two examples. Test stale, clean, unsupported and invalid states. A future HTTP adapter should supply the same report type.
+From the project root, run the production build and browser suite.
+
+```sh
+uv sync --locked --group app --python 3.12
+npm --prefix apps/web ci
+npm --prefix apps/web run build
+cd apps/web
+npx playwright install chromium
+npm test
+```
+
+The tests cover the production browser bundle, narrow screen layout, keyboard review, import errors, JSON export and file replay. A test opens the standalone viewer from disk with network requests blocked. See the [review design](../../docs/REVIEW.md) and [walkthrough](../../docs/DEMO.md).

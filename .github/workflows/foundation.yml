@@ -32,9 +32,61 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv-tools"
           "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
-          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --python 3.12
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --python 3.12
       - name: Run offline replay tests and static checks
         run: |
           .venv/bin/pytest
-          .venv/bin/ruff check packages/core/src tests
-          .venv/bin/mypy packages/core/src
+          .venv/bin/ruff check packages/core/src apps/api tests examples
+          .venv/bin/mypy packages/core/src apps/api examples
+      - name: Verify the SDK wheel outside the checkout
+        run: |
+          uv="$RUNNER_TEMP/uv-tools/bin/uv"
+          "$uv" build --wheel
+          consumer="$RUNNER_TEMP/consumer"
+          "$uv" venv "$consumer" --python 3.12
+          "$uv" pip install --python "$consumer/bin/python" --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          for variant in stale corrected; do
+            register="$GITHUB_WORKSPACE/benchmarks/public/esic/register.csv"
+            expected=1
+            if [ "$variant" = corrected ]; then
+              register="$GITHUB_WORKSPACE/benchmarks/demo/esic-corrected-register.csv"
+              expected=0
+            fi
+            status=0
+            "$consumer/bin/python" "$GITHUB_WORKSPACE/examples/sdk_replay.py" \
+              "$GITHUB_WORKSPACE/benchmarks/public/esic" \
+              --answers "$GITHUB_WORKSPACE/benchmarks/public/esic/answers.csv" \
+              --register "$register" --origin simulated || status=$?
+            test "$status" -eq "$expected"
+          done
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install the local evaluation server
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-tools"
+          "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --python 3.12
+      - name: Build and test the review workspace
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+          npm test
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: markflip-offline-review
+          path: apps/web/dist/markflip-review.html
+          if-no-files-found: error

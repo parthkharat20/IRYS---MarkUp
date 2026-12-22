@@ -1,6 +1,6 @@
 # System design
 
-**Status** — the offline Python evaluator and CLI implement stage 1 replay. Capture integrations, the viewer and stage 2 remain planned. See [decision 0001](decisions/0001-local-core.md).
+**Status** — the Python evaluator, CLI, local browser app and loopback transport implement stage 1 replay. Capture integrations and stage 2 remain planned. See [decision 0001](decisions/0001-local-core.md).
 
 ## Stage 1 · read-only replay
 
@@ -27,10 +27,10 @@ flowchart TD
 | [Core](../packages/core/README.md) | Validated domain objects, comparisons, report types and CLI | Web frameworks, provider SDKs, database calls |
 | Case authoring | Official references, revision, task IDs, private expected outcomes | Vendor-specific scoring and secret data |
 | Capture adapter | Normalising provider output, storing run metadata, exporting the task register | Expected results or permission to change them |
-| [API](../apps/api/README.md) | Future local transport, upload limits, error translation | Independent scoring rules |
-| [Web](../apps/web/README.md) | Future read-only report viewer, filtering and explanation | Credentials, recomputation of outcomes |
+| [API](../apps/api/README.md) | Optional loopback transport, upload limits, error translation | Independent scoring rules |
+| [Web](../apps/web/README.md) | Read-only report viewer, filtering and explanation | Credentials, recomputation of outcomes |
 
-Dependencies point toward the Python core. The CLI and future FastAPI adapter both call the same evaluator. The web client reads the [versioned contract](../contracts/README.md). It must never load the private key before evaluation.
+Dependencies point toward the Python core. The CLI and FastAPI adapter both call the same evaluator. The web client reads the [versioned contract](../contracts/README.md). The report viewer consumes only the report. The replay form passes an explicitly selected key to the loopback evaluator for that request.
 
 ## Run boundary
 

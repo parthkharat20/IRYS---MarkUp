@@ -56,3 +56,6 @@ AGENTS.override.md
 *.swp
 *.swo
 *~
+
+# Web artifacts generated from the shared report schema
+apps/web/src/generated/

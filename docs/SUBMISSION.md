@@ -14,10 +14,12 @@ IRYS use and the suggested repositories are optional in the supplied instruction
 
 ## Walkthrough plan · 150 seconds
 
+Use the [runnable walkthrough](DEMO.md) for the current browser app. The before/after demonstration uses two explicitly simulated snapshots from the same case revision.
+
 - **0–20** — Show the ESIC amendment and ask which one of the three tasks must change.
 - **20–50** — Show the answer and independent register side by side. If simulated, keep the label visible and say so aloud.
 - **50–90** — Run the checker, point to the outdated task and show the two unchanged tasks.
-- **90–120** — Show a sandbox correction and rerun. Explain how duplicate changes are detected if tested.
+- **90–120** — Compare the original and corrected simulated snapshots, then rerun the input files in the local app. Mention duplicate-delivery behaviour only after a trial checks it.
 - **120–150** — Show an independently reproduced result if available, one limitation and where to try the release.
 
 ## Before publication
@@ -29,6 +31,6 @@ IRYS use and the suggested repositories are optional in the supplied instruction
 - [ ] All numeric claims trace to run records. No staged failures are attributed to a vendor.
 - [ ] Record the release tag, exact commit, links, submitted time and confirmation privately. No automatic publication or submission.
 
-**Working pitch, to update after implementation**
+**Submission pitch**
 
-MarkFlip checks whether an AI assistant's updated answer matches a team's actual task list after a document changes. A developer can replay an amendment, see exactly which task still has the old deadline and rerun the same check after a fix.
+MarkFlip checks whether an AI assistant's updated answer matches a team's actual task list after a document changes. Developers can replay four local evidence files, see which deadline stayed stale, and compare the same case after a correction.
