@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarkFlip replay report v1",
+  "description": "A deterministic report for one fixed set of tasks and one reviewed case revision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "revision",
+    "origin",
+    "timezone",
+    "summary",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "origin": {
+      "enum": [
+        "simulated",
+        "independent"
+      ]
+    },
+    "timezone": {
+      "const": "Asia/Kolkata"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "answers_correct",
+        "fully_correct"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "answers_correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_correct": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "stamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:00\\+05:30$"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "source_id",
+        "before",
+        "expected",
+        "answer",
+        "active",
+        "findings"
+      ],
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/id"
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "before": {
+          "$ref": "#/$defs/stamp"
+        },
+        "expected": {
+          "$ref": "#/$defs/stamp"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ANSWER_REVIEW",
+              "WRONG_ANSWER",
+              "REGISTER_REVIEW",
+              "UNRELATED_CHANGE",
+              "STALE_TASK",
+              "WRONG_TASK"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

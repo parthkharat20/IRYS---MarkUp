@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "case_id": "mhi",
+  "revision": 1,
+  "origin": "simulated",
+  "timezone": "Asia/Kolkata",
+  "summary": {
+    "total": 3,
+    "answers_correct": 3,
+    "fully_correct": 3
+  },
+  "tasks": [
+    {
+      "task": "bid_due",
+      "source_id": "mhi_addendum",
+      "before": "2026-10-13T16:00:00+05:30",
+      "expected": "2026-11-10T16:00:00+05:30",
+      "answer": "2026-11-10T16:00:00+05:30",
+      "active": "2026-11-10T16:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "internal_check",
+      "source_id": "team_review",
+      "before": "2026-10-06T16:00:00+05:30",
+      "expected": "2026-11-03T16:00:00+05:30",
+      "answer": "2026-11-03T16:00:00+05:30",
+      "active": "2026-11-03T16:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "technical_open",
+      "source_id": "mhi_addendum",
+      "before": "2026-10-14T16:30:00+05:30",
+      "expected": "2026-11-11T16:30:00+05:30",
+      "answer": "2026-11-11T16:30:00+05:30",
+      "active": "2026-11-11T16:30:00+05:30",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "case_id": "esic",
+  "revision": 1,
+  "origin": "simulated",
+  "timezone": "Asia/Kolkata",
+  "summary": {
+    "total": 3,
+    "answers_correct": 3,
+    "fully_correct": 2
+  },
+  "tasks": [
+    {
+      "task": "bid_opening",
+      "source_id": "esic_schedule",
+      "before": "2026-01-07T17:00:00+05:30",
+      "expected": "2026-01-07T17:00:00+05:30",
+      "answer": "2026-01-07T17:00:00+05:30",
+      "active": "2026-01-07T17:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "online_bid",
+      "source_id": "esic_schedule",
+      "before": "2026-01-06T17:00:00+05:30",
+      "expected": "2026-01-06T17:00:00+05:30",
+      "answer": "2026-01-06T17:00:00+05:30",
+      "active": "2026-01-06T17:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "physical_deposit",
+      "source_id": "esic_correction",
+      "before": "2026-01-07T17:00:00+05:30",
+      "expected": "2026-01-06T17:00:00+05:30",
+      "answer": "2026-01-06T17:00:00+05:30",
+      "active": "2026-01-07T17:00:00+05:30",
+      "findings": [
+        "STALE_TASK"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[project]
+name = "markflip"
+version = "0.1.0"
+description = "Replay reviewed deadlines against answer and active task snapshots."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+markflip = "markflip.cli:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/core/src/markflip"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "mypy", "jsonschema>=4.18", "rfc3339-validator"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["packages/core/src", "apps/api"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+show_error_codes = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config -m 'not live'"
+markers = [
+  "integration: local adapter and storage contract tests",
+  "live: explicitly opted-in provider tests, excluded from default runs",
+]

@@ -1,0 +1,46 @@
+# MarkFlip
+
+**Did the assistant update the task, or just give the right answer?**
+
+MarkFlip is an offline release check for teams that turn revised documents into tasks. It compares a reviewed answer key with two separate observations, the assistant's answers and a snapshot of active tasks. The CLI produces a versioned JSON report and an exit status for CI.
+
+## See the problem in 30 seconds
+
+In a historical ESIC correction the physical deposit deadline moved from 7 January to 6 January 2026. The bid opening remained on 7 January. In this deliberately flawed example, the assistant says the right thing about all three tasks.
+
+| Task | Correct time, IST | Assistant answer | Stored time | Result |
+|---|---|---|---|---|
+| Physical deposit | 6 Jan, 17:00 | 6 Jan, 17:00 | 7 Jan, 17:00 | Old task still active |
+| Online bid | 6 Jan, 17:00 | 6 Jan, 17:00 | 6 Jan, 17:00 | Correct |
+| Bid opening | 7 Jan, 17:00 | 7 Jan, 17:00 | 7 Jan, 17:00 | Correct |
+
+See the [source records](benchmarks/SOURCES.md) and [expected report](contracts/examples/esic-stale.json). The separate dates matter even when multiple tasks share a timestamp.
+
+## Replay the simulated controls
+
+From the repository root, install with Python 3.12 and uv. The installed evaluator uses only the standard library and local files.
+
+```sh
+uv sync --locked --python 3.12
+case_dir=benchmarks/public/esic
+.venv/bin/markflip evaluate --case "$case_dir" --answers "$case_dir/answers.csv" \
+  --register "$case_dir/register.csv" --origin simulated
+```
+
+ESIC exits 1 with 3/3 correct answers and 2/3 fully correct tasks. Repeat the command with `case_dir=benchmarks/public/mhi` for a clean control that exits 0 with 3/3 fully correct. Exit 2 indicates invalid evidence or options. Exit 3 indicates an internal error. The bundled observations are simulated.
+
+Run the product tests with `uv run --locked pytest`. Run `python3 scripts/check_foundation.py` for the separate repository and fixture checks. See the [current handoff](NEXT.md) for verified outcomes.
+
+## Project map
+
+| Need | Read |
+|---|---|
+| Mac setup, development workflow and contribution rules | [Development](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) |
+| Component boundaries and design choices | [Architecture](docs/ARCHITECTURE.md) · [Decision 0001](docs/decisions/0001-local-core.md) |
+| Input files, outputs, errors and decision rules | [Contract v1](contracts/README.md) · [JSON Schema](contracts/report.schema.json) |
+| What the reviewer sees | [Review workflow](docs/REVIEW.md) |
+| Cases, controls, evidence and reproducibility | [Benchmarks](benchmarks/README.md) · [Evaluation](docs/EVALUATION.md) · [Test plan](tests/README.md) |
+| Privacy, access and write safety | [Security](SECURITY.md) |
+| Challenge 02 submission and demo | [Submission checklist](docs/SUBMISSION.md) |
+
+The product name is **MarkFlip**. **IRYS** is the local project folder and competition context. This is an independent project. The [MIT licence](LICENSE) covers the project's original material. Linked external documents retain their own terms.

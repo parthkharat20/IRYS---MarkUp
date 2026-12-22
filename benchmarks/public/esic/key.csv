@@ -1,0 +1,4 @@
+task,before_ist,expected_ist,source_id
+physical_deposit,2026-01-07 17:00,2026-01-06 17:00,esic_correction
+online_bid,2026-01-06 17:00,2026-01-06 17:00,esic_schedule
+bid_opening,2026-01-07 17:00,2026-01-07 17:00,esic_schedule

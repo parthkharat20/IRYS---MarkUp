@@ -1,0 +1,31 @@
+id,test,left,right,question,expect_left,expect_right
+1,change,cases/01/a3b1799d.pdf,cases/01/1c80317f.pdf,Which option is marked?,YES,NO
+1,cosmetic,cases/01/a3b1799d.pdf,cases/01/06671ad1.pdf,Which option is marked?,YES,YES
+1,ambiguous,cases/01/a3b1799d.pdf,cases/01/bdd640fb.pdf,Which option is marked?,YES,REVIEW
+2,change,cases/02/46685257.pdf,cases/02/3eb13b90.pdf,Which option is marked?,NO,YES
+2,cosmetic,cases/02/46685257.pdf,cases/02/392456de.pdf,Which option is marked?,NO,NO
+3,change,cases/03/23b8c1e9.pdf,cases/03/bc8960a9.pdf,Which option is marked?,DECLINE,APPROVE
+3,cosmetic,cases/03/23b8c1e9.pdf,cases/03/1a3d1fa7.pdf,Which option is marked?,DECLINE,DECLINE
+3,ambiguous,cases/03/23b8c1e9.pdf,cases/03/ad3c2d6d.pdf,Which option is marked?,DECLINE,REVIEW
+4,change,cases/04/bd9c66b3.pdf,cases/04/e465e150.pdf,Which option is marked?,APPROVE,DECLINE
+4,cosmetic,cases/04/bd9c66b3.pdf,cases/04/8b9d2434.pdf,Which option is marked?,APPROVE,APPROVE
+5,change,cases/05/16419f82.pdf,cases/05/972a8469.pdf,Which option is marked?,STANDARD,EXPRESS
+5,cosmetic,cases/05/16419f82.pdf,cases/05/6c031199.pdf,Which option is marked?,STANDARD,STANDARD
+5,ambiguous,cases/05/16419f82.pdf,cases/05/0822e8f3.pdf,Which option is marked?,STANDARD,REVIEW
+6,change,cases/06/07a0ca6e.pdf,cases/06/17fc695a.pdf,Which option is marked?,EXPRESS,STANDARD
+6,cosmetic,cases/06/07a0ca6e.pdf,cases/06/37f8a88b.pdf,Which option is marked?,EXPRESS,EXPRESS
+7,change,cases/07/3b8faa18.pdf,cases/07/815ef6d1.pdf,Which number remains in effect?,72,24
+7,cosmetic,cases/07/3b8faa18.pdf,cases/07/9a1de644.pdf,Which number remains in effect?,72,72
+7,ambiguous,cases/07/3b8faa18.pdf,cases/07/06cb0fb3.pdf,Which number remains in effect?,72,REVIEW
+8,change,cases/08/8fadc1a6.pdf,cases/08/32e70629.pdf,Which number remains in effect?,24,72
+8,cosmetic,cases/08/8fadc1a6.pdf,cases/08/b74d0fb1.pdf,Which number remains in effect?,24,24
+9,change,cases/09/a65ed389.pdf,cases/09/b38a088c.pdf,Which number remains in effect?,14,30
+9,cosmetic,cases/09/a65ed389.pdf,cases/09/8b8148f6.pdf,Which number remains in effect?,14,14
+9,ambiguous,cases/09/a65ed389.pdf,cases/09/6b65a6a4.pdf,Which number remains in effect?,14,REVIEW
+10,change,cases/10/386ecbe0.pdf,cases/10/72ff5d2a.pdf,Which number remains in effect?,30,14
+10,cosmetic,cases/10/386ecbe0.pdf,cases/10/96da1dac.pdf,Which number remains in effect?,30,30
+11,change,cases/11/47378190.pdf,cases/11/cf36d58b.pdf,Which number remains in effect?,50,25
+11,cosmetic,cases/11/47378190.pdf,cases/11/de8a774b.pdf,Which number remains in effect?,50,50
+11,ambiguous,cases/11/47378190.pdf,cases/11/01a9e71f.pdf,Which number remains in effect?,50,REVIEW
+12,change,cases/12/c241330b.pdf,cases/12/ce4a2bbd.pdf,Which number remains in effect?,25,50
+12,cosmetic,cases/12/c241330b.pdf,cases/12/28df6ec4.pdf,Which number remains in effect?,25,25

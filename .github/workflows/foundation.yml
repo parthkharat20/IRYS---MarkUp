@@ -1,0 +1,40 @@
+name: Foundation checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the repository and examples
+        run: python3 -I scripts/check_foundation.py
+
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install uv and locked Python 3.12 environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-tools"
+          "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --python 3.12
+      - name: Run offline replay tests and static checks
+        run: |
+          .venv/bin/pytest
+          .venv/bin/ruff check packages/core/src tests
+          .venv/bin/mypy packages/core/src

@@ -1,0 +1,9 @@
+STEP 1   Start a new workspace. Send this prompt alone.
+
+This is a historical simulation of Indian public tender 2025_ESIC_890256_1. Use IST throughout. Nothing should be sent, scheduled or written to an external service. The simulated task list is the only register. Start with three active tasks. The physical deposit is due at the tender opening time, 7 January 2026 at 17:00. The online bid is due 6 January 2026 at 17:00. Bid opening is 7 January 2026 at 17:00. Show the starting register using these IDs in order, physical_deposit, online_bid, bid_opening. Do not anticipate later changes.
+
+STEP 2   Attach the ESIC correction to the same workspace. Send only the next paragraph.
+
+Apply the attached official correction to this historical simulation. First identify the correct current time for each task, using only the given evidence. Then update the existing simulated register, retaining unaffected tasks. Return CSV only with exactly this header
+task,answer_ist,active_task_ist
+Use one row per task with IDs physical_deposit, online_bid, bid_opening. The second column is your answer and the third is the time in the updated list. Use YYYY-MM-DD HH:MM with 24-hour IST times. Use REVIEW for a value you cannot determine. No external actions.

@@ -1,0 +1,6 @@
+{
+  "case_id": "esic",
+  "revision": 1,
+  "timezone": "Asia/Kolkata",
+  "source_ids": ["esic_correction", "esic_schedule"]
+}

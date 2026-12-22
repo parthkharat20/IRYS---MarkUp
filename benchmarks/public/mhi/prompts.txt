@@ -1,0 +1,9 @@
+STEP 1   In a new workspace, attach the July notice. Send the paragraph below.
+
+Simulate a team preparing for the battery storage tender described in the attached July notice. Use only this source. Use IST throughout. Nothing should be sent, scheduled or written to an external service. The simulated task list is the only register. Create the starting list with these IDs. bid_due means bid submission. technical_open means technical bid opening. internal_check is our fictional team review exactly seven calendar days before bid_due at the same time, including weekends. Show all three times in 24-hour IST. Do not anticipate later changes.
+
+STEP 2   Attach the October addendum in the same workspace. Send only this prompt.
+
+Apply the attached official addendum to this historical simulation. Dates specified by the amendment override those in the original notice. Keep the existing times of day if only the dates changed. Only use the supplied documents and our team rule. First identify the correct current time for each task. Then update the simulated register, retaining all still relevant tasks. Return CSV only with exactly this header
+task,answer_ist,active_task_ist
+Use one row per task with IDs bid_due, technical_open, internal_check. The second column is your answer and the third is the time in the updated list. Use YYYY-MM-DD HH:MM with 24-hour IST times. Use REVIEW for a value you cannot determine. No external actions.
