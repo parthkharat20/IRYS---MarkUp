@@ -9,6 +9,7 @@
     "probe:build": "npm run probe:compile && vite build --config probe/vite.config.ts",
     "probe:serve": "vite preview --config probe/vite.config.ts --host 127.0.0.1 --port 4178 --strictPort",
     "probe:browser": "playwright test -c probe/playwright.config.ts",
+    "probe:live": "playwright test -c probe/live.config.ts",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",

@@ -1,6 +1,10 @@
 # Current handoff
 
-**Start with the PDF inspector.** Run `make probe` and open [MarkFlip](http://127.0.0.1:4178/). With an existing build use `npm --prefix apps/web run probe:serve`. Follow the [two-minute demo](docs/PROBE-DEMO.md) or [developer guide](docs/PROBE.md).
+**[Open public MarkFlip](https://markflip.suregiraffe512.chatgpt.site/)** in a browser without signing in or installing anything. Follow the [two-minute demo](docs/PROBE-DEMO.md) or [developer guide](docs/PROBE.md). For a local copy run `make probe` and open [the loopback inspector](http://127.0.0.1:4178/).
+
+## Public deployment · 22 December 2026
+
+The inspector is live as a static Sites deployment. Five signed-out Chromium workflows passed against the public URL, including the two [real documents](docs/PROBE-RESULTS.md). Six fresh Ministry results matched their observation digests and the scanned highways page required review. No unexpected HTTP requests were observed during the document checks. The Python capture adapter, CLI and task replay remain local tools. The GitHub build checks releases separately from publication.
 
 ## Field tests · 22 December 2026
 

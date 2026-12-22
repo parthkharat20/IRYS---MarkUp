@@ -1,10 +1,18 @@
 # MarkFlip
 
+**[Open MarkFlip in your browser](https://markflip.suregiraffe512.chatgpt.site/)** · No installation or account required.
+
 **Did the deadline survive the PDF parser?**
 
 MarkFlip lets developers compare a PDF with the text a document pipeline extracts. A cancelled date can survive as ordinary text alongside its replacement. Review the field once, save a regression test and check the next conversion in your build.
 
-## Start the PDF inspector
+## Try the public inspector
+
+Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Select **Open PDF** to inspect a public file on your device, or try **Blind challenge** to see how identical text can conceal different answers.
+
+The hosted inspector runs in your browser. Your selected PDF stays on your device. The CLI, capture adapter and original task workspace are optional developer tools.
+
+### Run a local copy
 
 From the repository root with Node.js 24, npm and Make
 
@@ -12,7 +20,7 @@ From the repository root with Node.js 24, npm and Make
 make probe
 ```
 
-Open [MarkFlip on your machine](http://127.0.0.1:4178/). The PDF stays in your browser. Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Open your own public file to author a test, or try the **Blind challenge** to see when identical text can conceal different answers.
+Open [MarkFlip on your machine](http://127.0.0.1:4178/).
 
 On a real Ministry amendment, two revised fields failed plain extraction and passed with strike preservation. One unchanged field passed in both modes. An image-only page in a separate highways notice required review. These were two known development documents.
 

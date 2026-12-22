@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="See which dates survive PDF conversion. Inspect a page locally, compare extracted text and save a reusable deadline test." />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#f6f7fa" />
     <title>MarkFlip · PDF inspector</title>
     <link rel="icon" type="image/svg+xml" href="./browser/logo.svg" />
@@ -10,7 +12,8 @@
   <body>
     <div id="root">
       <h1>MarkFlip PDF inspector</h1>
-      <p>If you opened this file directly, run <code>make probe</code> from the repository and open <a href="http://127.0.0.1:4178/">the local inspector</a>. The PDF reader needs a web worker.</p>
+      <p>Loading the PDF inspector… Use a browser with JavaScript and web workers enabled.</p>
+      <noscript>JavaScript is required for on-device PDF processing.</noscript>
     </div>
     <script type="module" src="./browser/main.tsx"></script>
   </body>

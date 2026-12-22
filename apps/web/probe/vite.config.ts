@@ -31,6 +31,16 @@ export default defineConfig({
     react(),
     {
       name: 'owned-pdfs',
+      // Keep a document policy on static hosts that don't apply preview server
+      // headers. frame-ancestors is permitted only in an HTTP response header.
+      transformIndexHtml() {
+        const content = headers['Content-Security-Policy'].replace("; frame-ancestors 'none'", '')
+        return [{
+          tag: 'meta',
+          attrs: { 'http-equiv': 'Content-Security-Policy', content },
+          injectTo: 'head-prepend',
+        }]
+      },
       generateBundle() {
         const licenses = ['react', 'react-dom', 'scheduler', 'ajv', 'lucide-react',
           '@fontsource-variable/inter', '@fontsource-variable/space-grotesk',

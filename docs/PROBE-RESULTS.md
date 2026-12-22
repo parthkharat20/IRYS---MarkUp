@@ -1,6 +1,12 @@
 # PDF inspector · measured results
 
-22 December 2026 · local development evaluation · [Reproduction guide](PROBE.md)
+22 December 2026 · [Public inspector](https://markflip.suregiraffe512.chatgpt.site/) · [Reproduction guide](PROBE.md)
+
+## Public deployment check
+
+An unauthenticated HTTPS request returned 200. All five Playwright tests passed in fresh Chromium contexts against the deployed URL with no local web server. The suite covered sample fail/pass and CLI parity, keyboard authoring and download/reload, the 375-pixel challenge layout, uncertain manual selection and the two public notices below.
+
+The public-site run generated fresh table captures locally from the verified Ministry PDF and imported all six observations into the live app. All six downloaded results contained the digest of the exact observation supplied. Both revised fields failed on plain text and passed on marked text. The fixed field passed both ways. The Rajasthan PDF rendered on page four and required review. During the document checks the browser allowed only same-origin static asset reads after initial page load. It observed no unexpected HTTP requests. No issuer PDFs or raw captures were included in the deployment.
 
 ## Public PDFs
 
@@ -13,9 +19,9 @@ I used two previously inspected issuer documents. The assertions were authored f
 | Same p. 1 row 1, [RFP release](../benchmarks/field/mhi-fixed.json) | 15-07-2026 · PASS (0) | 15-07-2026 · PASS (0) | This unchanged control stayed intact. |
 | [Rajasthan State Highways Authority](https://diprfile.rajasthan.gov.in/nitRelease/4979/2026/131-Corrigendum.pdf#page=4) p. 4 | No text layer | No automatic decision | The populated image remained visible in Chromium. The reader returned no text and the inspector requested review. |
 
-Of three scored fields on a single MHI notice, both revised fields changed from fail to pass. The fixed field passed twice. The second document contributed one page-level review and zero scored fields. A separate browser test observed eight date overlays and two potential strikes on MHI. It imported both real bid captures, saw fail then pass and navigated the second PDF to page four. PDF.js 6.5.438 and the pdfplumber 0.11.9 adapter operate independently.
+Of three scored fields on a single MHI notice, both revised fields changed from fail to pass. The fixed field passed twice. The second document contributed one page-level review and zero scored fields. The browser identified eight date overlays and two potential strikes on MHI. PDF.js 6.5.438 and the pdfplumber 0.11.9 adapter operate independently.
 
-These are known development documents. The geometry heuristic was informed by inspecting the first one. No blind accuracy, user adoption, model accuracy or savings estimate is supported. No public claim about a hosted product follows. An independently labelled holdout, external workflow owner and real task export remain outstanding. The current evidence covers representation loss in local conversions.
+These are known development documents. The geometry heuristic was informed by inspecting the first one. No blind accuracy, user adoption, model accuracy or savings estimate is supported. The hosted test verifies MarkFlip's workflow. No third-party assistant was evaluated. An independently labelled holdout, external workflow owner and real task export remain outstanding.
 
 ## Reproduce
 
@@ -23,11 +29,11 @@ Install the locked [inspector and field dependencies](PROBE.md). Save the two li
 
 ```sh
 node examples/field/reproduce.mjs .local/public
-sh examples/field/compare.sh .local/public/addendum.pdf 1 "Bid Due Date" 7 bid-due .local/public/mhi-run
-MARKFLIP_PUBLIC_PDFS="$PWD/.local/public" npm --prefix apps/web run probe:browser
+MARKFLIP_LIVE_URL="https://markflip.suregiraffe512.chatgpt.site/" \
+  MARKFLIP_PUBLIC_PDFS="$PWD/.local/public" npm --prefix apps/web run probe:live
 ```
 
-The second command creates a fresh output directory for the opt-in browser test. Keep previous runs intact. Use a new input directory for another complete attempt. Standard CI runs offline against the original fictional notice and scan after dependency installation. It checks the plain and marked captures against the shipped sample, tests exact CLI and browser parity, and verifies that a manual pass cannot satisfy the CI gate.
+The first command compares the CLI and SDK. The second starts a separate fresh capture and uses a signed-out browser against the live URL. Use only the trusted MarkFlip origin. Omit `MARKFLIP_PUBLIC_PDFS` to run just the four sample workflows. Standard CI runs locally against the original fictional notice and scan after dependency installation. It checks the plain and marked captures against the shipped sample, tests exact CLI and browser parity, and verifies that a manual pass cannot satisfy the CI gate.
 
 ## Trial log for the next release
 

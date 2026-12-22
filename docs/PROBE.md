@@ -4,13 +4,19 @@
 
 ## First minute
 
-Use Node 24 with npm and Make. Run `make probe` from the repository and open [the inspector](http://127.0.0.1:4178/). This installs the locked web dependencies, builds the inspector and serves it on loopback. After the first build use `npm --prefix apps/web run probe:serve`. The worker needs an HTTP origin. To use a downloaded static artifact, extract it and serve its directory on loopback, for example with `python3 -m http.server 4178 --bind 127.0.0.1`. Use the provided Vite preview for the configured CSP. No external fonts or CDN are required.
+Open the [public inspector](https://markflip.suregiraffe512.chatgpt.site/) in a modern browser with JavaScript and workers enabled. No account or installation is needed. Start with the fictional example or choose a public PDF. Your selected document and imported observations are read inside the browser.
 
 1. Compare the crossed-out April date on the fictional notice with PDF.js plain text. The amber highlight is a visual suggestion.
 2. Pick **Use the sample’s reviewed test**. Check the crops. Click **1 · Plain text**, then **2 · Preserve marks**. Both observations were produced locally by the Python adapter on the same file. The review is synthetic. The inspector computes the results on demand.
 3. Open **Blind challenge**. Try to answer from the text. After you choose, MarkFlip renders three owned documents and reports whether the freshly extracted strings match.
 4. To author a test, open a PDF, pick the correct page and give the field a name and a stable ID. For a changed field, select the active and cancelled values against the source. Check **Unchanged field** for a fixed control. Use **Mark a region** if the date has no box. Draw it or enter percentages. Confirm only when the source is clear.
 5. Choose **Save test**. Keep the resulting `reviewed.json` out of the input to the pipeline. Import an observation or paste the complete isolated date cell. A pasted check is always manual. Saving a raw observation exports field text. You can load the original PDF and saved test to repeat a check later. Replacing the source or changing pages clears unsaved review state.
+
+## Local and hosted builds
+
+For an optional local copy use Node 24, npm and Make. Run `make probe` and open [the local inspector](http://127.0.0.1:4178/). After the first build, use `npm --prefix apps/web run probe:serve`. The PDF worker needs an HTTP origin.
+
+The public deployment is a static snapshot of `apps/web/probe/dist/` from `make probe-build`. GitHub Actions tests and packages the artifact. A push alone does not update the public site. For a release, publish the contents of that directory to the existing MarkFlip site, including its worker, fonts, CMaps, decoder assets, fictional controls and notices. Do not publish the checkout, raw captures or local API. The build embeds a document content security policy and a no-referrer policy. Apply the [full headers](../apps/web/probe/vite.config.ts) where the host supports them. The browser cannot enforce frame-ancestor restrictions from a meta element.
 
 ## Use your own conversion
 

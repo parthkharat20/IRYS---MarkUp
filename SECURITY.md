@@ -16,7 +16,7 @@ MarkFlip runs as a local read-only evaluator with a loopback browser interface. 
 
 Use public test material. The inspector uses a local PDF.js worker, static resources and in-memory processing. No PDF is sent to the task API. Rendering is isolated for responsiveness with page, pixel, text, time and input limits. The worker cannot cap the entire browser process's memory. The example capture script runs a separate process with size and time limits, Linux address-space limits and peak-memory checks on macOS. It is a development tool for public sources. Do not run an untrusted parser as a privileged service.
 
-Only serve the built static directory. Preserve the [preview response headers](apps/web/probe/vite.config.ts) on any independent hosting. Raw captures can include complete page text and tables. Test files contain reviewed date values. Keep test files out of parser inputs, protect exports and treat declared origins as unauthenticated.
+Only serve the built static directory. The public inspector embeds a restrictive document policy and no-referrer metadata. Use the [preview response headers](apps/web/probe/vite.config.ts) where configurable. A meta policy cannot apply `frame-ancestors` or HTTP response headers to a worker. Do not rely on the public demo for sensitive documents. Raw captures can include complete page text and tables. Test files contain reviewed date values. Keep test files out of parser inputs, protect exports and treat declared origins as unauthenticated.
 
 ## Handling evidence
 

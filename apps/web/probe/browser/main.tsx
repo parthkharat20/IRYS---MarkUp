@@ -150,7 +150,7 @@ function App() {
           </nav>
           <span className="safe push">
             <LockKeyhole />
-            Local only
+            PDFs stay on device
           </span>
           <button
             className="icon"
@@ -181,7 +181,7 @@ function App() {
           <div className="headline">
             <div>
               <h1>PDF inspector</h1>
-              <p>Check which dates survive the move from PDF to plain text.</p>
+              <p>Check which dates survive the move from PDF to plain text. Use public documents only.</p>
             </div>
             <div className="row">
               {!source?.demo && (
@@ -267,7 +267,7 @@ function App() {
           information from the document. This tool does not check legal deadlines or update calendars.
         </p>
         <a href="https://github.com/parthkharat20/IRYS---MarkUp" target="_blank" rel="noreferrer">
-          CLI, task replay and evaluation guide ↗
+          CLI, task replay and evaluation guide
         </a>
       </dialog>
     </>

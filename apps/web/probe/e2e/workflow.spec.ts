@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 
 const fixture = (name: string) =>
   fileURLToPath(new URL('../../../../benchmarks/field/' + name, import.meta.url))
@@ -98,19 +99,74 @@ test('an uncertain region never approves itself', async ({ page }) => {
 })
 
 if (process.env.MARKFLIP_PUBLIC_PDFS) {
-  test('historical public notices, live conversion and scan review', async ({ page }) => {
+  test('historical public notices, live conversion and scan review', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
     const dir = process.env.MARKFLIP_PUBLIC_PDFS!
-    await page.goto('/')
+    // Only the two reviewed, public revisions may be selected by a hosted test.
+    for (const [name, digest] of Object.entries({
+      'addendum.pdf': 'e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521',
+      'rsha.pdf': '00834e47ddb959549976e415cee63ac17f1fbe33c58b283abf28bd4f06d07f6a',
+    })) {
+      expect(
+        createHash('sha256')
+          .update(readFileSync(dir + '/' + name))
+          .digest('hex'),
+      ).toBe(digest)
+    }
+    const captures = spawnSync(process.execPath, ['examples/field/reproduce.mjs', dir, '--json'], {
+      cwd: fileURLToPath(new URL('../../../../', import.meta.url)),
+      encoding: 'utf8',
+    })
+    expect(captures.status, captures.stderr).toBe(0)
+    const { directory } = JSON.parse(captures.stdout)
+    const response = await page.goto('./')
+    expect(response?.ok()).toBe(true)
+    await expect(page.locator('.paper canvas')).toBeVisible()
+    expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin)
+    // Any request during inspection must be a read of a known bundled asset.
+    const unexpected: string[] = []
+    await context.route('**/*', async (route) => {
+      const req = route.request()
+      const url = new URL(req.url())
+      const assets = new URL('./assets/', baseURL)
+      if (
+        req.method() !== 'GET' ||
+        req.postDataBuffer() ||
+        url.search ||
+        url.origin !== assets.origin ||
+        !url.pathname.startsWith(assets.pathname) ||
+        !/^[A-Za-z0-9_.-]+$/.test(url.pathname.slice(assets.pathname.length))
+      ) {
+        unexpected.push(req.method() + ' ' + req.resourceType())
+        await route.abort()
+      } else await route.continue()
+    })
     await page.locator('#pdf-file').setInputFiles(dir + '/addendum.pdf')
     await expect(page.locator('.paper .pin')).toHaveCount(8)
     await expect(page.locator('.paper .strike')).toHaveCount(2)
-    await page.locator('#key-file').setInputFiles(fixture('mhi-bid.json'))
-    for (const [file, status] of [
-      ['plain', 'FAIL'],
-      ['strike', 'PASS'],
-    ]) {
-      await page.locator('#obs-file').setInputFiles(dir + '/mhi-run/' + file + '.json')
-      await expect(page.locator('.outcome')).toContainText(status)
+    for (const field of ['mhi-bid', 'mhi-opening', 'mhi-fixed']) {
+      await page.locator('#key-file').setInputFiles(fixture(field + '.json'))
+      for (const mode of ['plain', 'strike']) {
+        const observation = directory + '/' + field + '/' + mode + '.json'
+        await page.locator('#obs-file').setInputFiles(observation)
+        const changed = field !== 'mhi-fixed' && mode === 'plain'
+        // Both captures pass on the fixed row. Check the extractor identity and
+        // exact bytes too, so a stale success cannot satisfy this assertion.
+        const result = page.locator('.outcome')
+        await expect(result).toContainText(changed ? 'FAIL · OLD_UNMARKED' : 'PASS · PRESERVED')
+        await expect(result.locator('small')).toContainText(
+          mode === 'strike' ? 'pdfplumber-table-strikes' : 'pdfplumber-table ',
+        )
+        const saved = JSON.parse(readFileSync(await save(page, 'Save result'), 'utf8'))
+        expect(saved.observationSha256).toBe(
+          createHash('sha256').update(readFileSync(observation)).digest('hex'),
+        )
+        expect(saved.ciEligible).toBe(true)
+      }
+      await page.getByRole('button', { name: 'New review' }).click()
     }
     await page.locator('#pdf-file').setInputFiles(dir + '/rsha.pdf')
     for (let n = 1; n < 4; n++) {
@@ -119,5 +175,7 @@ if (process.env.MARKFLIP_PUBLIC_PDFS) {
     }
     await expect(page.getByText('No text layer found')).toBeVisible()
     await expect(page.locator('.paper canvas')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Confirm dates' })).toHaveCount(0)
+    expect(unexpected).toEqual([])
   })
 }

@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { sha256, checkField } from '../../apps/web/probe/build/core/index.js'
 
 const folder = process.argv[2]
+const jsonOutput = process.argv[3] === '--json'
 const work = mkdtempSync(join(tmpdir(), 'markflip-check-'))
 const owned = 'benchmarks/field/'
 const cli = 'apps/web/probe/build/cli/main.js'
@@ -50,7 +51,7 @@ for (const [name, row, column, id, expected] of rows) {
     const result = await checkField(pdf, frozen, bytes)
     assert.deepEqual(JSON.parse(run.stdout), result)
     assert.equal(run.status, mode === 'plain' ? expected : 0, JSON.stringify(result))
-    console.log(name, mode, result.status, result.reason, 'exit', run.status)
+    if (!jsonOutput) console.log(name, mode, result.status, result.reason, 'exit', run.status)
   }
 }
 const scan = folder ? join(folder, 'rsha.pdf') : owned + 'scan.pdf'
@@ -74,4 +75,5 @@ const control = spawnSync('.venv/bin/python', [
 ])
 assert.equal(control.status, 0, control.stderr.toString())
 assert.equal(JSON.parse(control.stdout).mapping, 'no-text')
-console.log('Image-only page requires review. Local captures in', work)
+if (jsonOutput) console.log(JSON.stringify({ directory: work }))
+else console.log('Image-only page requires review. Local captures in', work)
