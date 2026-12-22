@@ -1,10 +1,10 @@
 # MarkFlip
 
-**[Open MarkFlip in your browser](https://markflip.suregiraffe512.chatgpt.site/)** · No installation or account required.
+**[Try the tender amendment demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit)** · No installation or account required.
 
-**Did the deadline survive the PDF parser?**
+**Did the amended deadline reach your bid team’s task list?**
 
-MarkFlip lets developers compare a PDF with the text a document pipeline extracts. A cancelled date can survive as ordinary text alongside its replacement. Review the field once, save a regression test and check the next conversion in your build.
+MarkFlip checks working deadlines against a reviewed source and a separate task export. The demo uses a public tender amendment to show how a correct extraction can coexist with a stale deposit task in a simulated register. The PDF inspector also catches cancelled dates that survive as ordinary text. [Judge walkthrough, measured results and pilot workflow](docs/TENDER-AUDIT.md)
 
 ## Try the public inspector
 

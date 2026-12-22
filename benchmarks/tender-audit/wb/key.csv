@@ -1,0 +1,5 @@
+task,before_ist,expected_ist,source_id
+online_bid,2018-10-30 17:30,2018-11-16 17:30,wb_p1
+hard_copy,2018-10-31 16:00,2018-11-19 16:00,wb_p1
+technical_opening,2018-11-02 11:00,2018-11-20 11:00,wb_p1
+question_cutoff,2018-09-30 14:00,2018-09-30 14:00,wb_p1

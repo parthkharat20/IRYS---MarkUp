@@ -2,7 +2,7 @@
 
 **Primary track** — Build & Contribute. The supplied Hack2skill dashboard shows a deadline of **1 January 2027, 11:59 PM IST**. Target 31 December. Verify the [event page](https://hack2skill.com/event/irys_hackathon/) and the signed-in dashboard before filing in case of changes. This file is a planning aid, not a submitted entry.
 
-**Current lead demo** — the [PDF inspector walkthrough](PROBE-DEMO.md) and [measured public cases](PROBE-RESULTS.md). The task replay below is an optional downstream demonstration. Its snapshots remain simulated.
+**Current lead demo** — the [live tender audit](https://markflip.suregiraffe512.chatgpt.site/#tender-audit), [90-second judge walkthrough and reproduction guide](TENDER-AUDIT.md), and [PDF inspector results](PROBE-RESULTS.md). The tender notice and parser output come from issuer PDFs. The task snapshots are explicitly simulated.
 
 ## Evidence for the three equally weighted criteria
 
@@ -35,4 +35,4 @@ Use the [runnable walkthrough](DEMO.md) for the current browser app. The before/
 
 **Submission pitch**
 
-MarkFlip checks whether an AI assistant's updated answer matches a team's actual task list after a document changes. Developers can replay four local evidence files, see which deadline stayed stale, and compare the same case after a correction.
+When a tender amendment lands, the bid coordinator needs to know whether each working deadline changed. MarkFlip compares the reviewed issuer notice, the extracted dates and a separate tracker export. The judge demo shows a correct extraction paired with a stale physical-deposit task, then verifies the corrected snapshot.

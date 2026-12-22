@@ -1,0 +1,94 @@
+{
+  "barc": {
+    "url": "https://www.barc.gov.in/tenders/tender396c.pdf",
+    "sha256": "c02d0893f4c4e580092bdcc80f50e230cc0351e14564ffcda1c8dcbc7a7022d7",
+    "page": 1,
+    "layout": "dash",
+    "selectors": [
+      {
+        "task": "online_bid",
+        "row": "Bid Submission End Date &\nEnd Date of Download of\nBid Documents",
+        "column": 4
+      },
+      {
+        "task": "physical_deposit",
+        "row": "Submission of EMD in\nphysical form",
+        "column": 4
+      },
+      {
+        "task": "cover_opening",
+        "row": "Bid opening Date /Date and\ntime\nof online opening of Cover-1",
+        "column": 4
+      }
+    ]
+  },
+  "bmc": {
+    "url": "https://mcgm.gov.in/irj/go/km/docs/documents/Tenders/HE/HE_8000102640_Corri_8000101362_311225.pdf",
+    "sha256": "fb4b7fba8b89b32b813348da7af754325d4d60d2c0df5e7bcf5519ebf21eff97",
+    "page": 1,
+    "layout": "dot",
+    "selectors": [
+      {
+        "task": "sale",
+        "row": "Last date & time for\nsale of tender",
+        "column": 5
+      },
+      {
+        "task": "online_bid",
+        "row": "Submission of packet\nA& B (Online &\nReceipt of Bid\nsecurity deposit)",
+        "column": 5
+      },
+      {
+        "task": "packet_a",
+        "row": "Opening of Packet A",
+        "column": 5
+      },
+      {
+        "task": "packet_b",
+        "row": "Opening of Packet B",
+        "column": 5
+      }
+    ]
+  },
+  "wb": {
+    "url": "https://tetsd.wb.gov.in/tetsd/uploads/1540814564.pdf",
+    "sha256": "405eca1dacf5c5590e2201ab51872da37bfa2819aeff117c98c314256ac34d40",
+    "page": 1,
+    "layout": "row-clock",
+    "selectors": [
+      {
+        "task": "online_bid",
+        "row": "Last date for online Proposal Submission\n(uploading of documents by 5.30 pm.)",
+        "column": 6
+      },
+      {
+        "task": "hard_copy",
+        "row": "Last date for Proposal Submission (Hard copy\ndocuments as indicated by 4 pm.)",
+        "column": 6
+      },
+      {
+        "task": "technical_opening",
+        "row": "Opening of the Technical part of the Bid (11 am)",
+        "column": 6
+      },
+      {
+        "task": "question_cutoff",
+        "row": "Last date for receiving queries on RFP (through e-\nmails) by 2pm.",
+        "column": 6
+      }
+    ]
+  },
+  "embassy": {
+    "url": "https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf",
+    "sha256": "be7357f756bfbfa5d40da6255bfff954e4b3c9884ca237e8a4ce08c1998f7ed3",
+    "page": 1,
+    "layout": "unsupported",
+    "selectors": [
+      {
+        "task": "online_bid",
+        "row": "Last date and time for submission of tenders",
+        "column": 3
+      }
+    ]
+  }
+}

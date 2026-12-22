@@ -4,12 +4,62 @@ import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 
+const tenderSources = JSON.parse(readFileSync(
+  new URL('../../../../benchmarks/tender-audit/sources.json', import.meta.url), 'utf8',
+)) as Record<string, { sha256: string }>
+
 const fixture = (name: string) =>
   fileURLToPath(new URL('../../../../benchmarks/field/' + name, import.meta.url))
 async function save(page: Page, name: string) {
   const event = page.waitForEvent('download')
   await page.getByRole('button', { name, exact: true }).click()
   return (await event).path()
+}
+
+test('tender demo compares and exports reports from separate simulated registers', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 810 })
+  await page.goto('/#tender-audit')
+  await expect(page.getByRole('heading', { name: 'Deadline reconciliation' })).toBeVisible()
+  await expect(page.getByText(/Simulated task register/)).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('2/3 tasks match')
+  const deposit = page.getByRole('row').filter({ hasText: 'Deliver physical bid security' })
+  await expect(deposit).toContainText('Stale task')
+  await expect(deposit).toContainText('2026-02-20')
+  await page.getByRole('button', { name: 'Corrected snapshot' }).click()
+  await expect(page.getByRole('status')).toContainText('3/3 tasks match')
+  await expect(deposit).toContainText('2026-02-27')
+  await expect(deposit).not.toContainText('2026-02-20')
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'Download this audit report' }).click()
+  const reportPath = await (await download).path()
+  const fixturePath = fileURLToPath(
+    new URL('../../../../benchmarks/tender-audit/barc-register-reviewed.json', import.meta.url),
+  )
+  expect(readFileSync(reportPath!)).toEqual(readFileSync(fixturePath))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.getByRole('button', { name: 'Open PDF inspector' }).click()
+  await expect(page.getByRole('heading', { name: 'PDF inspector', exact: true })).toBeVisible()
+})
+
+if (process.env.MARKFLIP_TENDER_PDFS) {
+  test('inspects three new issuer notices and refuses the oversized page count', async ({ page }) => {
+    await page.goto('/')
+    const deadlines = { barc: '27-02-2026', bmc: '01.01.2026', wb: '16/11/2018' }
+    for (const [name, source] of Object.entries(tenderSources)) {
+      const path = process.env.MARKFLIP_TENDER_PDFS + '/' + name + '.pdf'
+      expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(source.sha256)
+      await page.locator('#pdf-file').setInputFiles(path)
+      if (name === 'embassy') {
+        await expect(page.getByRole('alert')).toContainText('20-page limit')
+      } else {
+        await expect(page.locator('.digest')).toContainText(source.sha256.slice(0, 12))
+        await expect(page.locator('.paper canvas')).toBeVisible()
+        await expect(page.getByLabel('Plain text from PDF.js')).toContainText(
+          deadlines[name as keyof typeof deadlines],
+        )
+      }
+    }
+  })
 }
 
 test('recorded extractions fail then pass on one frozen sample test', async ({ page }) => {

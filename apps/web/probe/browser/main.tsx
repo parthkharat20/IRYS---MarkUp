@@ -10,6 +10,7 @@ import { example, loadExample, readFile, type DocumentFile, type Source } from '
 import { sha256 } from '../core/index'
 import { Review } from './Review'
 import { PageCanvas } from './DocumentPane'
+import { TenderDemo } from './TenderDemo'
 
 function Challenge() {
   const [pages, setPages] = useState<PageView[]>([])
@@ -81,7 +82,9 @@ function App() {
   const [source, setSource] = useState<Source>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [challenge, setChallenge] = useState(false)
+  const [workspace, setWorkspace] = useState<'inspector' | 'challenge' | 'tender'>(
+    window.location.hash === '#tender-audit' ? 'tender' : 'inspector',
+  )
   const [drag, setDrag] = useState(false)
   const upload = useRef<HTMLInputElement>(null)
   const help = useRef<HTMLDialogElement>(null)
@@ -137,15 +140,18 @@ function App() {
             MarkFlip
           </div>
           <nav aria-label="Workspace">
-            <button className={!challenge ? 'on' : ''} onClick={() => setChallenge(false)}>
+            <button className={workspace === 'inspector' ? 'on' : ''} onClick={() => setWorkspace('inspector')}>
               Inspector
             </button>
             <button
-              className={challenge ? 'on' : ''}
+              className={workspace === 'challenge' ? 'on' : ''}
               disabled={busy}
-              onClick={() => setChallenge(true)}
+              onClick={() => setWorkspace('challenge')}
             >
               Blind challenge
+            </button>
+            <button className={workspace === 'tender' ? 'on' : ''} onClick={() => setWorkspace('tender')}>
+              Tender demo
             </button>
           </nav>
           <span className="safe push">
@@ -164,7 +170,7 @@ function App() {
       </header>
       <main className="wrap">
         <div
-          hidden={challenge}
+          hidden={workspace !== 'inspector'}
           onDragOver={(e) => {
             e.preventDefault()
             setDrag(true)
@@ -239,7 +245,8 @@ function App() {
             )}
           </footer>
         </div>
-        {challenge && <Challenge />}
+        {workspace === 'challenge' && <Challenge />}
+        {workspace === 'tender' && <TenderDemo openInspector={() => setWorkspace('inspector')} />}
       </main>
       <dialog ref={help}>
         <div className="section-title">

@@ -1,0 +1,8 @@
+{
+  "case_id": "barc",
+  "revision": 3,
+  "timezone": "Asia/Kolkata",
+  "source_ids": [
+    "barc_p1"
+  ]
+}

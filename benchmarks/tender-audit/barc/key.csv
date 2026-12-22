@@ -1,0 +1,4 @@
+task,before_ist,expected_ist,source_id
+online_bid,2026-02-16 16:00,2026-02-23 16:00,barc_p1
+physical_deposit,2026-02-20 14:00,2026-02-27 14:00,barc_p1
+cover_opening,2026-02-20 15:00,2026-02-27 15:00,barc_p1

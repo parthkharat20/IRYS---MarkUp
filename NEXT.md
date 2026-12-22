@@ -1,5 +1,11 @@
 # Current handoff
 
+## Hackathon submission package · Tender amendment audit
+
+- [Judge demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit) and [90-second walkthrough, results and pilot workflow](docs/TENDER-AUDIT.md). The demo uses real BARC extraction and two explicitly simulated task snapshots. One task is stale in the first snapshot. Only that task changes in the second.
+- Newly tested three issuers with 11 selected task fields. Ten extracted dates matched the visual key and one merged-cell case requested review. A fourth issuer PDF reached the 20-page limit and produced no score. An additional issuer link returned 404 before capture. These were single-operator tests.
+- The replay can be run against separate, read-only snapshots. Independent labelling, a consented customer run, video publication and the signed-in submission remain open.
+
 **[Open public MarkFlip](https://markflip.suregiraffe512.chatgpt.site/)** in a browser without signing in or installing anything. Follow the [two-minute demo](docs/PROBE-DEMO.md) or [developer guide](docs/PROBE.md). For a local copy run `make probe` and open [the loopback inspector](http://127.0.0.1:4178/).
 
 ## Public deployment · 22 December 2026

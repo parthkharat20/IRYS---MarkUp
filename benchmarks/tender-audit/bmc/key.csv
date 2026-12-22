@@ -1,0 +1,5 @@
+task,before_ist,expected_ist,source_id
+sale,2025-12-23 12:00,2025-12-31 12:00,bmc_p1
+online_bid,2025-12-23 16:00,2025-12-31 16:00,bmc_p1
+packet_a,2025-12-24 16:05,2026-01-01 16:05,bmc_p1
+packet_b,2025-12-30 15:00,2026-01-06 15:00,bmc_p1

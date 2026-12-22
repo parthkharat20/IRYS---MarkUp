@@ -1,0 +1,8 @@
+{
+  "case_id": "bmc",
+  "revision": 2,
+  "timezone": "Asia/Kolkata",
+  "source_ids": [
+    "bmc_p1"
+  ]
+}

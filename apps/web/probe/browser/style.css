@@ -1,6 +1,43 @@
 * {
   box-sizing: border-box;
 }
+.tender-demo {
+  max-width: 1060px;
+  margin: 32px auto 48px;
+  font-size: 1.08rem;
+}
+.tender-intro {
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 18px;
+  color: #f8faff;
+  background: #172543;
+}
+.tender-intro h1 {
+  max-width: 750px;
+  font: 680 clamp(2rem, 5vw, 4rem)/1.05 var(--font);
+  letter-spacing: -0.035em;
+}
+.tender-intro p {
+  max-width: 65ch;
+  margin: 0 0 14px;
+}
+.tender-intro h1 + p { margin-top: 18px; color: #e2eaff; }
+.tender-intro a { color: #d7e0ff; }
+.tender-context { font-weight: 650; color: #b8d4ff; }
+.tender-audit { margin-top: 22px; padding: clamp(16px, 3vw, 28px); }
+.tender-audit .headline { margin: 0; align-items: flex-start; flex-wrap: wrap; }
+.tender-audit .row { flex-wrap: wrap; }
+.tender-audit .tender-summary { margin: 18px 0 0; padding: 12px 16px; background: #eff3fb; border-radius: 9px; }
+.tender-scroll { overflow-x: auto; margin: 8px 0 14px; }
+.tender-audit table { width: 100%; border-collapse: collapse; }
+.tender-audit th, .tender-audit td { padding: 12px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.tender-audit td { font-variant-numeric: tabular-nums; }
+.tender-stale { color: #972926; }
+.tender-match { color: #276044; font-weight: 600; }
+.tender-audit > a { display: inline-block; margin-top: 12px; }
+.tender-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 18px; }
+.tender-next .panel { padding: 20px; }
+.tender-next p { margin: 6px 0 12px; }
 :root {
   font:
     14px/1.5 'Inter Variable',

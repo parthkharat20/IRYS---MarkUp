@@ -1,0 +1,43 @@
+{
+  "case_id": "barc",
+  "revision": 3,
+  "origin": "simulated",
+  "summary": {
+    "total": 3,
+    "answers_correct": 3,
+    "fully_correct": 2
+  },
+  "tasks": [
+    {
+      "task": "cover_opening",
+      "source_id": "barc_p1",
+      "before": "2026-02-20T15:00:00+05:30",
+      "expected": "2026-02-27T15:00:00+05:30",
+      "answer": "2026-02-27T15:00:00+05:30",
+      "active": "2026-02-27T15:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "online_bid",
+      "source_id": "barc_p1",
+      "before": "2026-02-16T16:00:00+05:30",
+      "expected": "2026-02-23T16:00:00+05:30",
+      "answer": "2026-02-23T16:00:00+05:30",
+      "active": "2026-02-23T16:00:00+05:30",
+      "findings": []
+    },
+    {
+      "task": "physical_deposit",
+      "source_id": "barc_p1",
+      "before": "2026-02-20T14:00:00+05:30",
+      "expected": "2026-02-27T14:00:00+05:30",
+      "answer": "2026-02-27T14:00:00+05:30",
+      "active": "2026-02-20T14:00:00+05:30",
+      "findings": [
+        "STALE_TASK"
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "timezone": "Asia/Kolkata"
+}
