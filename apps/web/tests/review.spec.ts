@@ -98,3 +98,19 @@ test('standalone viewer loads from disk with the network blocked', async ({ page
   await page.locator('input[type=file]').first().setInputFiles(goldenPath)
   await expect(page.getByText('Simulated data')).toBeVisible()
 })
+
+test('a hosted copy keeps file replay disabled', async ({ page }) => {
+  const attempted: string[] = []
+  const html = await readFile(path.resolve('dist/markflip-review.html'), 'utf8')
+  await page.route('https://review.example/**', async route => {
+    const pathname = new URL(route.request().url()).pathname
+    attempted.push(pathname)
+    await route.fulfill(pathname === '/'
+      ? { status: 200, contentType: 'text/html', body: html }
+      : { status: 200, json: { ready: true } })
+  })
+  await page.goto('https://review.example/')
+  await page.getByRole('button', { name: 'Run replay' }).click()
+  await expect(page.getByRole('dialog')).toContainText('File replay requires the loopback server')
+  expect(attempted).toEqual(['/'])
+})

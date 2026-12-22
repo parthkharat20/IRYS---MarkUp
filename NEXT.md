@@ -15,7 +15,7 @@ The physical deposit is ESIC's only finding. The corrected snapshot changes only
 ## Verification
 
 - Foundation check passed separately. The Python suite passed **84 tests** with the local app dependency group, including HTTP transport checks. Ruff, strict mypy and the locked builds passed.
-- The production browser bundle passed **five Chromium tests** covering keyboard focus, import/export, matching case comparisons, local file replay, 375-pixel layout and opening the HTML file with its network blocked. The 1280-pixel desktop layout was also visually reviewed.
+- The production browser bundle passed **six Chromium tests** covering keyboard focus, import/export, matching case comparisons, local file replay, 375-pixel layout and opening the HTML file with its network blocked, and keeping file replay off on a hosted copy. The 1280-pixel desktop layout was also visually reviewed.
 - The SDK wheel installed in a clean Python 3.12.13 environment outside the checkout. Its CLI and SDK example both exited 1 for stale ESIC and 0 for the corrected ESIC register. CI runs these gates and builds the standalone viewer.
 
 ## Evidence and submission gates

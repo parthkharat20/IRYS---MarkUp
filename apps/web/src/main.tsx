@@ -166,7 +166,7 @@ function App() {
   const compareInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (location.protocol === 'file:') return
+    if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return
     const abort = new AbortController()
     fetch('/api/v1/health', { signal: abort.signal })
       .then(response => response.ok && response.json())
