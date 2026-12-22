@@ -8,9 +8,9 @@
 
 | Criterion | What to prepare |
 |---|---|
-| Product sense | One developer's actual workflow, the cost of a manual check, a specific gap and a clear first user. Explain why comparing documents alone cannot prove what remains stored. |
-| Engineering quality | A clean local install, one command, reproducible fail and pass examples, an independent export, tests and a documented limitation. |
-| Go-to-market | A public explanation, a repeatable challenge others can try, external attempts and consented feedback. Count completed runs, repeat use and contributed cases separately from views. |
+| Product sense | A bid coordinator needs to reconcile each amendment with the working tracker. BARC's notice changes the online bid, physical deposit and opening independently. |
+| Engineering quality | A pinned PDF replay extracts three correct BARC dates. The simulator’s first CSV still contains a stale deposit and its corrected CSV passes. West Bengal's merged cell requires review, and an over-limit PDF is rejected explicitly. |
+| Go-to-market | The no-setup demo and CSV-based pilot fit after an existing tender alert. The intended first customer is a contractor or bid consultancy using a spreadsheet or tracker. External feedback and repeat use are open validation goals. |
 
 IRYS use and the suggested repositories are optional in the supplied instructions. If using the seven-day trial, have the cases and capture process ready first. Do not claim an IRYS integration or benchmark unless it actually ran. Do not assume dual submission is permitted. For Challenge 01, separately verify the research, public post and `#ProveItWithIRYS` requirements.
 
@@ -36,3 +36,9 @@ Use the [runnable walkthrough](DEMO.md) for the current browser app. The before/
 **Submission pitch**
 
 When a tender amendment lands, the bid coordinator needs to know whether each working deadline changed. MarkFlip compares the reviewed issuer notice, the extracted dates and a separate tracker export. The judge demo shows a correct extraction paired with a stale physical-deposit task, then verifies the corrected snapshot.
+
+**Project title** — MarkFlip · Tender amendment audit
+
+**Project description** — MarkFlip gives bid teams a read-only check between receiving a tender amendment and updating their tracker. It compares issuer-backed deadlines with extracted dates and an exported register, flags unresolved fields, and saves an audit report. On three new real issuer PDFs, 10 of 11 extracted fields agreed with the visual review and one needed human review. In the BARC replay, all three extracted values were correct, but the simulated register still listed the previous physical bid security deadline. The corrected snapshot passed. A fourth real PDF hit the current 20-page limit. The live demo takes about 90 seconds and the source-pinned replay is open source.
+
+[Live judge demo](https://markflip.suregiraffe512.chatgpt.site/#tender-audit) · [Public source code](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction and pilot guide](TENDER-AUDIT.md)
