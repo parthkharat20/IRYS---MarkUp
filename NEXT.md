@@ -2,8 +2,8 @@
 
 ## Hosted access and pilot recruitment · 23 December 2026
 
-- Checked the signed-in Hack2skill Resources page and the organizer’s Irys entry point. Workbench stopped at login. The participant instructions specify the registration email and a seven-day access window. [Hosted run sheet](docs/HOSTED-IRYS.md) records zero hosted trials and defines the fresh, same-matter and repeat conditions.
-- Published a [self-serve pilot guide](docs/PILOT.md) with a known control and a path for an outside case. External completions, independent task exports and repeat use have no verified reports yet. MF-02 remains open.
+- After trial activation, [hosted Irys Workbench](docs/HOSTED-IRYS.md#observed-hosted-result) returned 12/12 correct deadline values across four public-URL prompts. The questions share one known development case. Chrome blocked PDF attachment. There was no in-place document replacement or independent task export.
+- Published a [self-serve pilot guide](docs/PILOT.md) with a known control and a path for an outside case. X required sign-in. Discord returned “Invite Invalid” for the link on the signed-in Hack2skill dashboard. No recruitment post was published in either channel. External completions, independent task exports and repeat use have no verified reports yet. MF-02 remains open.
 
 ## Current release · 23 December 2026 · Deadline changes across two matters
 

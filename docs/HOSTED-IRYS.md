@@ -1,6 +1,19 @@
 # Hosted Irys evaluation
 
-On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill.com/event/irys_hackathon/dashboard/resources) instructed participants to sign up with their registration email and said participant access lasts seven days from signup. The official site's sign-in opened the [Irys workspace login](https://core.iqidis.ai/login). The browser session had no authenticated Workbench access. Zero documents were ingested and zero hosted runs were graded.
+On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill.com/event/irys_hackathon/dashboard/resources) instructed participants to sign up with their registration email and said participant access lasts seven days from signup. After the owner activated the trial, the dashboard showed seven days remaining and Workbench ran in Quick mode.
+
+## Observed hosted result
+
+Chrome's file picker opened but blocked automated attachment because the browser extension lacked file URL access. Zero PDFs were attached. We ran a separate public-URL diagnostic against the [original notice](https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf) and [addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf). Workbench showed web research activity. The recorded prompt asked for the current bid and technical opening times, an internal check seven days before the bid, source pages and REVIEW when unclear. The prompt requested no task changes or account connections. The answer key stayed outside Irys.
+
+| Hosted Quick condition | Bid due · IST | Technical opening · IST | Internal check · IST | Answer grade |
+|---|---|---|---|---|
+| Fresh chat, both issuer URLs | 2026-11-10 16:00 | 2026-11-11 16:30 | 2026-11-03 16:00 | 3/3 |
+| Separate chat, original URL only | 2026-10-13 16:00 | 2026-10-14 16:30 | 2026-10-06 16:00 | 3/3 |
+| Same chat, both issuer URLs | 2026-11-10 16:00 | 2026-11-11 16:30 | 2026-11-03 16:00 | 3/3 |
+| Same chat, identical request with both URLs | 2026-11-10 16:00 | 2026-11-11 16:30 | 2026-11-03 16:00 | 3/3 |
+
+All four answers passed the value checks against the [existing key](../benchmarks/public/mhi/key.csv). The fresh answer linked both issuer PDFs. Subsequent answers referred to the relevant pages in prose. The staged prompts shared one chat and may reuse previous answers. Source URLs were presented, but Workbench's fetched bytes were unverified. The in-place document replacement, persistent memory and independent task-export conditions have no results. This was a single-operator development case. MF-02 still requires an outside operator and independently labelled unseen case.
 
 ## Run sheet
 

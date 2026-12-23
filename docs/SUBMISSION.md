@@ -32,14 +32,18 @@ The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging s
 
 Invite a bid-automation engineer and a coordinator to use a public revision without coaching. Measure attempts, completions, elapsed time, disputed fields, confirmed regressions and repeat use after a change. Ask which manual check this replaced. Retain outcomes only with consent through the [trial form](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). Identify repeated reports from the same participant and distinguish demo plays from attempts with outside files. Share no private traces. Use the [independent protocol](EVALUATION.md) before counting an external task run.
 
-**Draft for owner review**
+**X recruitment post**
 
-Can a document agent give three correct answers while six deadlines stay active? I tested a Ministry amendment with the open-source Irys Blackboard. The agent handled the change correctly. A deliberately faulty update showed exactly what an answer-only test would miss. Try the blind test and replay both runs at https://markflip.suregiraffe512.chatgpt.site/#challenge. I’m looking for engineers who can try one public amendment from their own workflow. #ProveItWithIRYS
+When a tender deadline moves, does your AI workflow retire the old one? I’m looking for bid coordinators and automation builders to try MarkFlip on one public amendment and tell me what they find. Three-minute demo and pilot: https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/PILOT.md #ProveItWithIRYS
+
+**Hack2skill community invitation**
+
+I’m testing MarkFlip with bid coordinators and people building document-to-task workflows. The three-minute exercise uses a real tender amendment and a simulated register. If you have a public amendment of your own, the same guide shows how to check it and share an outcome. I’d like to know what you completed, what needed review, and where you got stuck. Please keep private documents and task details out of the feedback. [Try the pilot](PILOT.md) #ProveItWithIRYS
 
 ## Before filing
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
 - The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
-- Hosted Workbench requires an authorised login. Label unsupported conditions honestly. Never claim customer adoption from developer runs.
+- [Hosted Workbench URL diagnostic](HOSTED-IRYS.md#observed-hosted-result) passed the answer checks. PDF attachment, in-place replacement and independent task export are still unverified. Developer runs do not count toward external adoption.
 - Review the public copy and obtain permission before external outreach, an upstream contribution or submission. Record the entry URL, commit and confirmation privately. No social post or submission has been sent.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
