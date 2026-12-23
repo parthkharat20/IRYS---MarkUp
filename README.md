@@ -4,6 +4,8 @@
 
 **When a deadline moves, did the old one stay active?**
 
+**We’re recruiting bid coordinators and document automation engineers for a short pilot.** Try one public tender amendment, then share how long the check took and what you found. [Start the pilot](docs/PILOT.md)
+
 MarkFlip helps teams building document agents check a revision at three points. Inspect the PDF conversion, grade the answer, then read back saved deadlines separately. The browser works without an account. A team can check its own deadline-only Blackboard export locally.
 
 On a public Ministry amendment, two plain table cells lost their cancellation marks. Both model readers still got the dates right. The agent retired all three old deadlines on the local Irys Blackboard and skipped a repeated write. A deliberately faulty script reused the correct dates and left six active entries, then nine. MarkFlip flagged the conflicts. The task-register walkthrough uses a [separate simulation](docs/TENDER-AUDIT.md).

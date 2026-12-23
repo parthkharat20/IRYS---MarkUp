@@ -1,0 +1,13 @@
+# Hosted Irys evaluation
+
+On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill.com/event/irys_hackathon/dashboard/resources) instructed participants to sign up with their registration email and said participant access lasts seven days from signup. The official site's sign-in opened the [Irys workspace login](https://core.iqidis.ai/login). The browser session had no authenticated Workbench access. Zero documents were ingested and zero hosted runs were graded.
+
+## Run sheet
+
+1. After sign-in, use a disposable workspace and private test matters with notifications and production integrations disconnected. Start with the public Ministry case from the [methods guide](COMPARISON.md#2-a-real-amendment-persisted-across-processes). Treat it as a development control. For MF-02, obtain a separately labelled unseen pair from a participant and freeze the key privately before running.
+2. In a fresh matter, attach both documents together. Use one recorded Workbench mode and ask for current values, cited pages and explicit review for unresolved fields. Supply stable task labels and any applicable team rule. Keep the reviewed key, repository and prior answers out of the prompt.
+3. In a separate matter, attach only the original. Save the answer and read the destination independently. Add the amendment to that same matter after the first run finishes, record the available revision operation, and ask the unchanged question. If the interface supports only an additional attachment, call this a same-matter append. Only an observed replace operation qualifies as in-place replacement.
+4. Replay the same amendment. Compare stable IDs, active times and counts from an independent destination export. Use a supported sandbox export with a saved observation time and revision. Without that export, report answer accuracy and citations only. Do not turn an answer, generated table or progress checklist into a task snapshot.
+5. Record whether capture reached access, ingestion, answer, state or grading for each condition. Preserve the exact input revisions and modes. Apply [strict grading](EVALUATION.md) with all denominators and unsupported conditions. Source citations can be checked against the PDF without inferring how retrieval worked.
+
+The organizer invites comparisons for the event. Keep publication within the event's permissions and obtain separate consent for third-party evidence. Hosted Workbench and local Blackboard are distinct systems. The [Workbench guide](https://www.irys.ai/docs/workbench) describes its connected tools. Export and replacement capabilities for the trial workspace still need to be observed.

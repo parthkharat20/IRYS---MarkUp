@@ -1,5 +1,10 @@
 # Current handoff
 
+## Hosted access and pilot recruitment · 23 December 2026
+
+- Checked the signed-in Hack2skill Resources page and the organizer’s Irys entry point. Workbench stopped at login. The participant instructions specify the registration email and a seven-day access window. [Hosted run sheet](docs/HOSTED-IRYS.md) records zero hosted trials and defines the fresh, same-matter and repeat conditions.
+- Published a [self-serve pilot guide](docs/PILOT.md) with a known control and a path for an outside case. External completions, independent task exports and repeat use have no verified reports yet. MF-02 remains open.
+
 ## Current release · 23 December 2026 · Deadline changes across two matters
 
 - **[MarkFlip is public](https://markflip.suregiraffe512.chatgpt.site/).** The [GitHub repository](https://github.com/parthkharat20/IRYS---MarkUp), methods and issues returned HTTP 200 signed out. The earlier 404 is resolved. The default view opens the blind test. [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) includes direct links to the raw runs, consent-based trial form and public case template. [Inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) remains available directly.
