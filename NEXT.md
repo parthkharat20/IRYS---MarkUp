@@ -1,5 +1,11 @@
 # Current handoff
 
+## Recruitment and Thorough follow-up
+
+- Published a [new X invitation for five testers](https://x.com/ParthK70372/status/2135735719629123936). No completed outside trials were verified at publication.
+- Reopened the fresh Quick chat directly after the prior client exception. Selecting Thorough and entering the same prompt reproduced the client-side exception before submission. The saved chat and attachments were visible before the crash. No Thorough result was produced.
+- Verified the fresh Quick scoreboard row on GitHub Pages. The Quick release deployment and CI succeeded.
+
 ## New hosted attempt
 
 - A fresh Irys Workbench Quick chat with two user-attached PDFs and the suite prompt returned 0/3 after removing the displayed IST suffix. The attachment bytes were not independently hashed. [Verbatim response and method](benchmarks/comparison/hosted-same-prompt-quick.json). An attempted Thorough follow-up encountered a client-side exception before submission. No new external trials were verified.
