@@ -4,7 +4,23 @@ On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill
 
 ## Observed hosted result
 
-Chrome's file picker opened but blocked automated attachment because the browser extension lacked file URL access. Zero PDFs were attached. We ran a separate public-URL diagnostic against the [original notice](https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf) and [addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf). Workbench showed web research activity. The recorded prompt asked for the current bid and technical opening times, an internal check seven days before the bid, source pages and REVIEW when unclear. The prompt requested no task changes or account connections. The answer key stayed outside Irys.
+### Fresh run with actual PDF attachments
+
+The owner manually uploaded the public Ministry original and addendum. Both filenames appeared as PDF attachment chips on the first submitted message in a fresh Workbench Quick chat. [The exact prompt and transcribed answer rows](../benchmarks/comparison/hosted-attachments-mhi.json) are public. The UI showed document review and four source markers. We did not independently hash the bytes held by Workbench or inspect its internal extraction.
+
+| Deadline | Reviewed value · IST | Hosted answer · IST |
+|---|---|---|
+| Bid submission | 2026-11-10 16:00 | 2026-11-11 16:00 |
+| Technical opening | 2026-11-11 16:30 | 2026-11-10 16:30 |
+| Internal check | 2026-11-03 16:00 | 2026-11-04 16:00 |
+
+**0/3 correct.** The answer assigned the opening date to submission and the submission date to opening. The internal check correctly applied its seven-day rule to the wrong date. Page 1 of the issuer addendum visually confirms 10 November in row 5 and 11 November in row 6. This is a reproducible answer mismatch against the frozen key. The exact mechanism is unknown. The URL diagnostic used a different prompt wrapper and one run per condition, so these observations do not isolate the effect of attachment versus URL retrieval.
+
+An original-only chat for the sequential trial could not reuse the PDFs through Library or Recents, and the automation file chooser still reported the extension file-access error. The same-chat attachment update and repeat were not run. No task state was observed.
+
+### Public-URL diagnostic
+
+The earlier public-URL diagnostic used no attachments. It supplied the [original notice](https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf) and [addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf) as links. Workbench showed web research activity. The recorded prompt asked for the current bid and technical opening times, an internal check seven days before the bid, source pages and REVIEW when unclear. The prompt requested no task changes or account connections. The answer key stayed outside Irys.
 
 | Hosted Quick condition | Bid due · IST | Technical opening · IST | Internal check · IST | Answer grade |
 |---|---|---|---|---|
@@ -13,7 +29,7 @@ Chrome's file picker opened but blocked automated attachment because the browser
 | Same chat, both issuer URLs | 2026-11-10 16:00 | 2026-11-11 16:30 | 2026-11-03 16:00 | 3/3 |
 | Same chat, identical request with both URLs | 2026-11-10 16:00 | 2026-11-11 16:30 | 2026-11-03 16:00 | 3/3 |
 
-All four answers passed the value checks against the [existing key](../benchmarks/public/mhi/key.csv). The fresh answer linked both issuer PDFs. Subsequent answers referred to the relevant pages in prose. The staged prompts shared one chat and may reuse previous answers. Source URLs were presented, but Workbench's fetched bytes were unverified. The in-place document replacement, persistent memory and independent task-export conditions have no results. This was a single-operator development case. MF-02 still requires an outside operator and independently labelled unseen case.
+All four answers passed the value checks against the [existing key](../benchmarks/public/mhi/key.csv). The fresh answer linked both issuer PDFs. Subsequent answers referred to the relevant pages in prose. The staged prompts shared one chat and may reuse previous answers. Source URLs were presented, but Workbench's fetched bytes were unverified. The in-place document replacement, persistent memory and independent task-export conditions have no results. These runs used one known development case. MF-02 still requires an outside operator and independently labelled unseen case.
 
 ## Run sheet
 

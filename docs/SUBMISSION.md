@@ -46,6 +46,6 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
 - The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
-- [Hosted Workbench URL diagnostic](HOSTED-IRYS.md#observed-hosted-result) passed the answer checks. PDF attachment, in-place replacement and independent task export are still unverified. Developer runs do not count toward external adoption.
+- [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run on the same case swapped the dates and scored 0/3. The runs differ in how evidence was supplied and cannot diagnose the cause. In-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
 - The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.

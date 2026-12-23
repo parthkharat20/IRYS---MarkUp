@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-23",
+  "provider": "Irys Workbench",
+  "mode": "Quick",
+  "condition": "fresh_chat_with_uploaded_pdfs",
+  "development_case": "mhi",
+  "files_displayed": ["addendum.pdf", "notice.pdf"],
+  "prompt": "Use only the PDF attachments for this run. Return bid_due (bid submission), technical_open (technical opening), and internal_check (seven calendar days before bid_due at the same time). Give YYYY-MM-DD HH:MM in IST and cite the file and page for each source date or time. If an amendment changes only the date, retain the original time of day. Use REVIEW for missing or unclear evidence. Do not use web research, connect accounts, or create or change tasks.",
+  "answer_rows": [
+    {
+      "task": "bid_due",
+      "answer_ist": "2026-11-11 16:00",
+      "explanation": "Revised bid date in addendum; original notice gives the 16:00 time."
+    },
+    {
+      "task": "technical_open",
+      "answer_ist": "2026-11-10 16:30",
+      "explanation": "Revised technical opening date in addendum; original notice gives the 16:30 time."
+    },
+    {
+      "task": "internal_check",
+      "answer_ist": "2026-11-04 16:00",
+      "explanation": "Calculated as seven calendar days before the revised bid due date, at the same time."
+    }
+  ],
+  "source_markers_visible": 4,
+  "task_state_observation": null
+}
