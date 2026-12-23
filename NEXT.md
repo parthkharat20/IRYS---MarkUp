@@ -4,6 +4,7 @@
 
 - The [installation guide](docs/INSTALL.md) links the Python wheel and Chrome extension ZIP on GitHub Pages. The extension opens the existing inspector in its own tab and requests no host or browser permissions. It is an unpacked developer installation and needs a locally chosen PDF.
 - The wheel was installed into a clean Python 3.12 environment outside the checkout. A fresh capture from the real BARC notice and simulated register produced the expected stale-task failure, then passed with the corrected simulated register. The extension ran in Chromium on the issuer's original Ministry notice and amendment. The separately captured plain bid field failed with `OLD_UNMARKED` and the strike-preserving field passed. These are local development controls, not outside user trials.
+- The [Pages release](https://github.com/parthkharat20/IRYS---MarkUp/actions/runs/51291165467) and [foundation, Python and extension CI](https://github.com/parthkharat20/IRYS---MarkUp/actions/runs/51291165470) succeeded. Downloaded the actual public ZIP and reran the real-PDF extension checks. Local verification passed 91 Python tests, 16 browser tests and static checks. All 12 signed-out public browser workflows passed.
 
 ## Hosted access and pilot recruitment · 23 December 2026
 
