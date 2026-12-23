@@ -1,5 +1,11 @@
 # Current handoff
 
+## Hosted evaluation and external trial readiness
+
+- The [hosted suite](benchmarks/hosted-suite/README.md) provides eight development cases from nine issuer PDFs. The public inspector grades answers locally. CLI and browser use the same strict answer comparison. New hosted comparisons and independent task exports remain unobserved.
+- The [trial ledger](docs/TRIALS.md), [market worksheet](docs/MARKET-SIZING.md) and [outreach drafts](docs/LAUNCH-KIT.md) are available. No new outside runs are counted. The existing Workbench results and recorded benchmark files were preserved.
+- The [independent holdout kit](benchmarks/holdout/README.md) includes a blank key and a freeze receipt tool. A second human still needs to supply labels. The [Blackboard report](docs/upstream/BLACKBOARD-DRAFT.md) is a draft. The PDF ingestion patch and expanded field grammar remain open.
+
 ## Downloadable SDK and Chrome extension · 23 December 2026
 
 - The [installation guide](docs/INSTALL.md) links the Python wheel and Chrome extension ZIP on GitHub Pages. The extension opens the existing inspector in its own tab and requests no host or browser permissions. It is an unpacked developer installation and needs a locally chosen PDF.

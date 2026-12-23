@@ -1,0 +1,17 @@
+name: Report a problematic public PDF
+description: Help reproduce a PDF extraction or deadline grading problem.
+title: "[Public PDF] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Public issuer URL and page
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected value and observed value
+      description: Include steps and parser or assistant mode if available. Keep private files and task exports out of this issue.
+    validations:
+      required: true

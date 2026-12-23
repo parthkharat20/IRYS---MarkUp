@@ -1,0 +1,18 @@
+{
+  "case_id": "",
+  "provider": "",
+  "mode": "",
+  "recorded_utc": "",
+  "delivery": "",
+  "attempt": 1,
+  "source_sha256": [],
+  "status": "pending",
+  "response_path": null,
+  "response_sha256": null,
+  "screenshot_path": null,
+  "screenshot_sha256": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost": null,
+  "task_state_observation": null
+}

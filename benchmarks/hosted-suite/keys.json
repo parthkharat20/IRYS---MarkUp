@@ -1,0 +1,44 @@
+{
+  "mhi-original": {
+    "bid_due": "2026-10-13 16:00",
+    "technical_open": "2026-10-14 16:30",
+    "internal_check": "2026-10-06 16:00"
+  },
+  "mhi-amended": {
+    "bid_due": "2026-11-10 16:00",
+    "technical_open": "2026-11-11 16:30",
+    "internal_check": "2026-11-03 16:00"
+  },
+  "barc": {
+    "online_bid": "2026-02-23 16:00",
+    "physical_deposit": "2026-02-27 14:00",
+    "cover_opening": "2026-02-27 15:00"
+  },
+  "bmc": {
+    "sale": "2025-12-31 12:00",
+    "online_bid": "2025-12-31 16:00",
+    "packet_a": "2026-01-01 16:05",
+    "packet_b": "2026-01-06 15:00"
+  },
+  "wb": {
+    "online_bid": "2018-11-16 17:30",
+    "hard_copy": "2018-11-19 16:00",
+    "technical_opening": "2018-11-20 11:00",
+    "question_cutoff": "REVIEW"
+  },
+  "rajasthan": {
+    "bid_due": "2026-04-07 18:00",
+    "technical_open": "2026-04-08 15:00"
+  },
+  "fcc": {
+    "original_comment": "2025-07-21",
+    "original_reply": "2025-08-18",
+    "current_comment": "2025-08-04",
+    "current_reply": "2025-09-17",
+    "current_comment_time": "REVIEW",
+    "current_reply_time": "REVIEW"
+  },
+  "embassy": {
+    "online_bid": "REVIEW"
+  }
+}

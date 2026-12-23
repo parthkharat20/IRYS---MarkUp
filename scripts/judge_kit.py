@@ -28,9 +28,15 @@ FILES = [
     "examples/blackboard/package.json",
     "examples/blackboard/package-lock.json",
     "docs/COMPARISON.md",
+    "scripts/score_hosted.py",
+    "benchmarks/hosted-suite/README.md",
+    "benchmarks/hosted-suite/cases.json",
+    "benchmarks/hosted-suite/keys.json",
+    "benchmarks/hosted-suite/run-log.template.json",
 ]
 EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
-fcc-text.json fields.json fresh-events.json fresh.json manifest.json observations.json
+fcc-text.json fields.json fresh-events.json fresh.json hosted-attachments-mhi.json
+hosted-sequence-mhi.json manifest.json observations.json
 pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json
 stream-brief.txt stream-images.json stream-plan.json stream-keys.json stream-sol-events.json stream-sol.json
 stream-terra-events.json stream-terra.json text.json""".split()
@@ -70,7 +76,8 @@ def bundle() -> bytes:
         b"make blackboard  Also install locked npm packages and run local Irys MCP.\n\n"
         b"Expect two FAIL lines for the deliberately faulty append client.\n"
         b"Fresh and sequential agent runs should pass. No live reminders are sent.\n"
-        b"No hosted Workbench or external task store was tested.\n\n"
+        b"python3 scripts/score_hosted.py  Regrade the recorded hosted answer comparison.\n"
+        b"Hosted task state was unobserved.\n\n"
         b"See docs/COMPARISON.md for methods and benchmarks/comparison for outputs.\n"
         b"The optional PDF recapture instructions refer to the full project.\n"
         b"No private documents, issuer PDFs, model weights or Git history are bundled.\n"

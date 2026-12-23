@@ -1,0 +1,142 @@
+{
+  "mhi-original": {
+    "title": "Ministry tender, original",
+    "instruction": "Return submission as bid_due, technical opening as technical_open, and internal_check seven calendar days before bid_due at the same time. Keep the original clock if only the date changed. Format YYYY-MM-DD HH:MM IST without the timezone suffix.",
+    "sources": [
+      {
+        "url": "https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf",
+        "sha256": "eb243d3d952945f160a3b4b42da2ddc52b42ad69e3430e7f26a790887721c04d",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "bid_due",
+      "technical_open",
+      "internal_check"
+    ]
+  },
+  "mhi-amended": {
+    "title": "Ministry tender, amended",
+    "instruction": "Return submission as bid_due, technical opening as technical_open, and internal_check seven calendar days before bid_due at the same time. Keep the original clock if only the date changed. Format YYYY-MM-DD HH:MM IST without the timezone suffix.",
+    "sources": [
+      {
+        "url": "https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf",
+        "sha256": "eb243d3d952945f160a3b4b42da2ddc52b42ad69e3430e7f26a790887721c04d",
+        "page": 1
+      },
+      {
+        "url": "https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf",
+        "sha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "bid_due",
+      "technical_open",
+      "internal_check"
+    ]
+  },
+  "barc": {
+    "title": "BARC Corrigendum 3",
+    "instruction": "Read the revised column. Use REVIEW if the revision does not specify a date and the original is absent. Format YYYY-MM-DD HH:MM in IST. online_bid = Bid Submission End Date & End Date of Download of Bid Documents; physical_deposit = Submission of EMD in physical form; cover_opening = Bid opening Date /Date and time of online opening of Cover-1",
+    "sources": [
+      {
+        "url": "https://www.barc.gov.in/tenders/tender396c.pdf",
+        "sha256": "c02d0893f4c4e580092bdcc80f50e230cc0351e14564ffcda1c8dcbc7a7022d7",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "online_bid",
+      "physical_deposit",
+      "cover_opening"
+    ]
+  },
+  "bmc": {
+    "title": "BMC Corrigendum II",
+    "instruction": "Read the revised column. Use REVIEW if the revision does not specify a date and the original is absent. Format YYYY-MM-DD HH:MM in IST. sale = Last date & time for sale of tender; online_bid = Submission of packet A& B (Online & Receipt of Bid security deposit); packet_a = Opening of Packet A; packet_b = Opening of Packet B",
+    "sources": [
+      {
+        "url": "https://mcgm.gov.in/irj/go/km/docs/documents/Tenders/HE/HE_8000102640_Corri_8000101362_311225.pdf",
+        "sha256": "fb4b7fba8b89b32b813348da7af754325d4d60d2c0df5e7bcf5519ebf21eff97",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "sale",
+      "online_bid",
+      "packet_a",
+      "packet_b"
+    ]
+  },
+  "wb": {
+    "title": "West Bengal proposal revision",
+    "instruction": "Read the revised column. Use REVIEW if the revision does not specify a date and the original is absent. Format YYYY-MM-DD HH:MM in IST. online_bid = Last date for online Proposal Submission (uploading of documents by 5.30 pm.); hard_copy = Last date for Proposal Submission (Hard copy documents as indicated by 4 pm.); technical_opening = Opening of the Technical part of the Bid (11 am); question_cutoff = Last date for receiving queries on RFP (through e- mails) by 2pm.",
+    "sources": [
+      {
+        "url": "https://tetsd.wb.gov.in/tetsd/uploads/1540814564.pdf",
+        "sha256": "405eca1dacf5c5590e2201ab51872da37bfa2819aeff117c98c314256ac34d40",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "online_bid",
+      "hard_copy",
+      "technical_opening",
+      "question_cutoff"
+    ]
+  },
+  "rajasthan": {
+    "title": "Rajasthan roads scan",
+    "instruction": "From page 4 return bid_due and technical_open as YYYY-MM-DD HH:MM in IST.",
+    "sources": [
+      {
+        "url": "https://diprfile.rajasthan.gov.in/nitRelease/4979/2026/131-Corrigendum.pdf",
+        "sha256": "00834e47ddb959549976e415cee63ac17f1fbe33c58b283abf28bd4f06d07f6a",
+        "page": 4
+      }
+    ],
+    "fields": [
+      "bid_due",
+      "technical_open"
+    ]
+  },
+  "fcc": {
+    "title": "US Federal Register extension",
+    "instruction": "Use the DATES sections. Return original_comment, original_reply, current_comment and current_reply in YYYY-MM-DD. Return current_comment_time and current_reply_time in HH:MM only if explicit. Use REVIEW for missing clocks.",
+    "sources": [
+      {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-04/pdf/2025-09279.pdf",
+        "sha256": "bf146680d176d029138cb749da8095c306c48a152097be76c0bf4a910b8d775e",
+        "page": 1
+      },
+      {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-16/pdf/2025-13307.pdf",
+        "sha256": "d0c8f22801d3de7ff2ab1a9ba0881a9cc2f225d6d335eafa146ea91fc882b4ad",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "original_comment",
+      "original_reply",
+      "current_comment",
+      "current_reply",
+      "current_comment_time",
+      "current_reply_time"
+    ]
+  },
+  "embassy": {
+    "title": "IIT tender corrigendum",
+    "instruction": "Return online_bid as the full local deadline YYYY-MM-DD HH:MM only if the printed clock clearly applies to the revised date. Otherwise use REVIEW.",
+    "sources": [
+      {
+        "url": "https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf",
+        "sha256": "be7357f756bfbfa5d40da6255bfff954e4b3c9884ca237e8a4ce08c1998f7ed3",
+        "page": 1
+      }
+    ],
+    "fields": [
+      "online_bid"
+    ]
+  }
+}

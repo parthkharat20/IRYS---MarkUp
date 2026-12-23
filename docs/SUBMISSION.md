@@ -26,6 +26,8 @@ Open with the actual late bid date in the [hosted result](https://markflip.sureg
 
 ## Distribution test
 
+Use the [local grader and public run sheet](../benchmarks/hosted-suite/README.md) for a fresh attempt. Report consented completions in the [trial ledger](TRIALS.md). The [market sizing worksheet](MARKET-SIZING.md) records the assumptions to test with coordinators. The [outreach drafts](LAUNCH-KIT.md) are ready for owner review.
+
 Invite a bid-automation engineer and a coordinator to use a public revision without coaching. Measure attempts, completions, elapsed time, disputed fields, confirmed regressions and repeat use after a change. Ask which manual check this replaced. Retain outcomes only with consent through the [trial form](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). Identify repeated reports from the same participant and distinguish demo plays from attempts with outside files. Share no private traces. Use the [independent protocol](EVALUATION.md) before counting an external task run.
 
 **[Published X recruitment post](https://x.com/ParthK70372/status/2135591495097098302)**

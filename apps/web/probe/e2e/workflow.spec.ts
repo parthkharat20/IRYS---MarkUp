@@ -169,6 +169,17 @@ test('hosted result opens first and exposes actual answers and rerun inputs', as
   expect(JSON.parse(readFileSync(await save(page,'Download recorded answers'),'utf8')).sequence.stages).toHaveLength(3)
 })
 
+test('grades an assistant response against the public case locally', async ({page}) => {
+  await page.goto('./#hosted')
+  await page.getByLabel('Case', {exact:true}).selectOption('embassy')
+  await page.getByLabel('Paste the answer JSON').fill('{"online_bid":"REVIEW"}')
+  await page.getByRole('button', {name:'Grade answers'}).click()
+  await expect(page.getByText('Correct review', {exact:true})).toBeVisible()
+  await page.getByLabel('Paste the answer JSON').fill('{"online_bid":"REVIEW","online_bid":"REVIEW"}')
+  await page.getByRole('button', {name:'Grade answers'}).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+})
+
 test('replays real MCP read-backs separately from scripted append and exports trace', async ({page}) => {
   await page.goto('./#evidence')
   const status = page.getByRole('status')
