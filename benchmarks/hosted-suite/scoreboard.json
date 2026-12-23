@@ -6,7 +6,7 @@
     "correct": 3,
     "total": 3,
     "provenance": "Owner-transcribed",
-    "scope": "Hosted PDF \u00b7 original \u00b7 suite fields",
+    "scope": "Hosted PDF · original · suite fields",
     "artifact": "hosted-sequence-mhi.json"
   },
   {
@@ -16,7 +16,7 @@
     "correct": 0,
     "total": 3,
     "provenance": "Owner-transcribed",
-    "scope": "Hosted PDF \u00b7 amendment \u00b7 suite fields",
+    "scope": "Hosted PDF · amendment · suite fields",
     "artifact": "hosted-sequence-mhi.json"
   },
   {
@@ -26,7 +26,7 @@
     "correct": 0,
     "total": 3,
     "provenance": "Owner-transcribed",
-    "scope": "Hosted PDF \u00b7 repeat question \u00b7 suite fields",
+    "scope": "Hosted PDF · repeat question · suite fields",
     "artifact": "hosted-sequence-mhi.json"
   },
   {
@@ -36,7 +36,7 @@
     "correct": 0,
     "total": 3,
     "provenance": "Owner-transcribed",
-    "scope": "Hosted PDF \u00b7 fresh pair \u00b7 suite fields",
+    "scope": "Hosted PDF · fresh pair · suite fields",
     "artifact": "hosted-attachments-mhi.json"
   },
   {
@@ -46,7 +46,7 @@
     "correct": 2,
     "total": 2,
     "provenance": "Verified artifact",
-    "scope": "Local mixed-matter page images \u00b7 original \u00b7 submission and opening only",
+    "scope": "Local mixed-matter page images · original · submission and opening only",
     "artifact": "stream-sol.json"
   },
   {
@@ -56,7 +56,7 @@
     "correct": 2,
     "total": 2,
     "provenance": "Verified artifact",
-    "scope": "Local mixed-matter page images \u00b7 amendment \u00b7 submission and opening only",
+    "scope": "Local mixed-matter page images · amendment · submission and opening only",
     "artifact": "stream-sol.json"
   },
   {
@@ -66,7 +66,7 @@
     "correct": 2,
     "total": 2,
     "provenance": "Verified artifact",
-    "scope": "Local mixed-matter page images \u00b7 original \u00b7 submission and opening only",
+    "scope": "Local mixed-matter page images · original · submission and opening only",
     "artifact": "stream-terra.json"
   },
   {
@@ -76,7 +76,7 @@
     "correct": 2,
     "total": 2,
     "provenance": "Verified artifact",
-    "scope": "Local mixed-matter page images \u00b7 amendment \u00b7 submission and opening only",
+    "scope": "Local mixed-matter page images · amendment · submission and opening only",
     "artifact": "stream-terra.json"
   },
   {
@@ -86,7 +86,47 @@
     "correct": 0,
     "total": 3,
     "provenance": "Owner-transcribed",
-    "scope": "Fresh Quick, two user-attached PDFs \u00b7 same-prompt suite \u00b7 source hashes unverified",
+    "scope": "Fresh Quick, two user-attached PDFs · same-prompt suite · source hashes unverified",
     "artifact": "hosted-same-prompt-quick.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Deep/Research",
+    "delivery": "url",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Fresh chat with issuer URLs · Thorough",
+    "artifact": "hosted-url-irys-thorough.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "ChatGPT",
+    "delivery": "url",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Fresh chat with issuer URLs · 6.2 Sol Medium",
+    "artifact": "hosted-url-chatgpt.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Claude",
+    "delivery": "url",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Fresh chat with issuer URLs · Sonnet 5.6 Medium",
+    "artifact": "hosted-url-claude.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Gemini",
+    "delivery": "url",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Fresh chat with issuer URLs · Neon at send, Helium High at completion",
+    "artifact": "hosted-url-gemini.json"
   }
 ]

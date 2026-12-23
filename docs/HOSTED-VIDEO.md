@@ -1,16 +1,16 @@
-# Hosted demo transcript and credits
+# MarkFlip submission video
 
-[Watch the 64-second narrated MP4](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge rerun guide](HOSTED-DEMO.md)
+[Watch the 70-second narrated story](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge rerun guide](HOSTED-DEMO.md)
 
-| At | On screen | Narration |
-| --- | --- | --- |
-| 0:00 | Issuer 10 November, Workbench 11 November. Actual cropped reply. | Imagine checking a bid on November eleventh. The deadline was yesterday. That one day error showed up in a real Irys Workbench test. |
-| 0:09 | Actual issuer addendum, page 1, rows 5 and 6. | The source puts November tenth on the submission row. November eleventh belongs to technical opening. The crossed out dates are the old schedule. |
-| 0:18 | Original, amendment and repeat scored independently. | Irys got the original right. We attached the amendment in the same Quick chat and asked the identical question. Three misses. Asking again kept them. |
-| 0:28 | MarkFlip test runner with sources, hashes, prompt and inputs. | Open MarkFlip. Pick the Ministry case, verify the issuer files, and copy the prompt. Paste an assistant reply for an all-pass grade. |
-| 0:36 | Two previously recorded Quick replies regraded on the same case. | Pin your first run. Grade a second reply against the same key. Compare where they disagree, and whether asking for review was warranted. |
-| 0:45 | Labelled scripted local control showing obsolete active entries. | A separate local test shows why we check state too. The script repeats the right dates but leaves the old entries active. The read-back catches it. |
-| 0:54 | Public app link and call to share a consented result. | Try the case with your own assistant. Share a redacted result if you choose. Pass or fail, your result helps measure what happens on real documents. |
+| Time | Narration |
+| --- | --- |
+| 0:00 | A bid coordinator asks an assistant when submissions close. It says November eleventh. The actual deadline is November tenth. That one day could cost the bid. |
+| 0:10 | Start with the source. In the amendment, November tenth is the submission deadline. The next row says November eleventh, for technical opening. |
+| 0:20 | Irys Quick got the original schedule right. After the addendum went into the same chat, all three checks failed. Asking the same question returned the same values. |
+| 0:30 | MarkFlip gives the coordinator a way to check the answer. Open the case, verify the PDFs on your device, copy the prompt, and paste the reply. |
+| 0:39 | In this replay, both answers got the bid date wrong. The comparison also shows an unnecessary request for review on the opening. Each finding points to a field. |
+| 0:49 | A separate local control answers correctly, yet leaves six deadlines active. The read back catches the stale entries. A real task update needs its own export. |
+| 1:00 | Try MarkFlip on a public amendment. Compare what the source says, what your assistant answers, and what remains active. Share a redacted result if you choose. |
 
 ## Credits
 

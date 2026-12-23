@@ -35,8 +35,6 @@ The public browser app requires JavaScript and workers. It needs no account, and
 
 ## Workflow
 
-![Illustration of the MarkFlip workflow, from a revised PDF through reviewed evidence, an AI answer and saved state.](assets/readme/workflow.png)
-
 
 1. **Pin the source.** Record the issuer, revision, SHA-256, page and relevant field or row. Keep the reviewed key out of the system under test.
 2. **Review the field.** Record the current and cancelled values, or mark the field unchanged. Escalate ambiguity for human review. Save the reviewed test and keep it separate from the captured extraction.

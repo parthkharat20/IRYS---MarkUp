@@ -1,5 +1,11 @@
 # Current handoff
 
+## Submission video and URL baselines
+
+- In fresh chats with the same prompt and two issuer URLs, Irys Thorough, ChatGPT, Claude and Gemini each returned 3/3 reviewed values. The provider-side bytes could not be independently verified. The results are filed under **url** in the [scoreboard](benchmarks/hosted-suite/scoreboard.json). A fresh Quick URL retry hit another client-side exception. The earlier Quick attachment run remains a separate condition.
+- The five-tester X invitation had zero replies when checked, and the public repository had no trial issues.
+- The [70-second narrated submission video](docs/HOSTED-VIDEO.md) follows a bid coordinator through the source, the missed date, the replay, and the saved-state check.
+
 ## Recruitment and Thorough follow-up
 
 - Published a [new X invitation for five testers](https://x.com/ParthK70372/status/2135735719629123936). No completed outside trials were verified at publication.
