@@ -18,15 +18,15 @@ The owner manually uploaded the public Ministry original and addendum. Both file
 
 ### Sequential attachment run
 
-In a separate fresh Quick chat, the owner manually attached only `notice.pdf`. The same prompt produced these values before delivery of the amendment.
+In a separate fresh Quick chat, the owner first attached only `notice.pdf`. After Irys answered, the owner attached only `addendum.pdf` in the same chat, adding it alongside the earlier source. The same prompt was sent at every stage. For the final turn we repeated the question with the existing chat context and added no new file. The UI listed two sources for each post-amendment answer. [Transcribed results](../benchmarks/comparison/hosted-sequence-mhi.json)
 
-| Deadline | Hosted answer · IST | Compared with original key |
-|---|---|---|
-| Bid submission | 2026-10-13 16:00 | Match |
-| Technical opening | 2026-10-14 16:30 | Match |
-| Internal check | 2026-10-06 16:00 | Match |
+| Stage | Bid submission · IST | Technical opening · IST | Internal check · IST | Answer grade |
+|---|---|---|---|---|
+| Original attachment | 2026-10-13 16:00 | 2026-10-14 16:30 | 2026-10-06 16:00 | 3/3 · PASS |
+| Addendum attached to the same chat | 2026-11-11 16:00 | REVIEW | 2026-11-04 16:00 | 0/3 · FAIL |
+| Identical question repeated in the same chat | 2026-11-11 16:00 | REVIEW | 2026-11-04 16:00 | 0/3 · FAIL |
 
-The original-only stage passed 3/3. The response cited page 1 for submission and opening and used the seven-day rule for internal review. The same-chat amendment and repeat await manual attachment. The browser extension again rejected automated file selection, and the files from the earlier fresh chat were unavailable through Library and Recents. No task state was observed.
+The addendum explicitly moves submission to 10 November and technical opening to 11 November in rows 5 and 6 of page 1. The hosted answer attributed the opening date to the bid and said the opening replacement was absent or unclear. The seven-day calculation was consistent with the incorrect bid date. The same failed values persisted on the repeated question. The terms of this test distinguish a same-chat append and repeated question from document replacement, file redelivery, or a fresh session. No independent task export was captured. The observed symptoms do not identify an internal retrieval, parsing, or reasoning cause.
 
 ### Public-URL diagnostic
 
