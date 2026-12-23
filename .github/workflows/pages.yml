@@ -12,6 +12,11 @@ on:
       - examples/blackboard/**
       - examples/comparison/**
       - scripts/judge_kit.py
+      - scripts/package_downloads.py
+      - apps/extension/**
+      - pyproject.toml
+      - uv.lock
+      - packages/core/**
       - Makefile
   workflow_dispatch:
 
@@ -39,6 +44,12 @@ jobs:
         run: |
           npm --prefix apps/web ci
           npm --prefix apps/web run probe:build
+      - name: Package the Python SDK and Chrome extension
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-tools"
+          "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
+          "$RUNNER_TEMP/uv-tools/bin/uv" build --wheel --out-dir "$RUNNER_TEMP/markflip-wheel"
+          python3 scripts/package_downloads.py --wheel "$RUNNER_TEMP/markflip-wheel/markflip-0.1.0-py3-none-any.whl"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: apps/web/probe/dist

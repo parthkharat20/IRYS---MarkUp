@@ -92,6 +92,14 @@ jobs:
           node --test apps/web/probe/tests/*.test.mjs
           node examples/field/reproduce.mjs
           npm --prefix apps/web run probe:browser
+      - name: Verify the downloadable Chrome extension
+        run: |
+          "$RUNNER_TEMP/uv-tools/bin/uv" build --wheel --out-dir "$RUNNER_TEMP/markflip-wheel"
+          python3 scripts/package_downloads.py --wheel "$RUNNER_TEMP/markflip-wheel/markflip-0.1.0-py3-none-any.whl"
+          python3 -m zipfile -e apps/web/probe/dist/markflip-extension.zip "$RUNNER_TEMP/markflip-extension"
+          MARKFLIP_EXTENSION_DIR="$RUNNER_TEMP/markflip-extension/markflip-extension" \
+            MARKFLIP_PUBLIC_PDFS="$GITHUB_WORKSPACE/benchmarks/field" \
+            MARKFLIP_EXTENSION_SYNTHETIC=1 node apps/extension/test.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: markflip-pdf-inspector

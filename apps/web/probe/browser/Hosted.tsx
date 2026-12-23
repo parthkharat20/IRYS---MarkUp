@@ -75,5 +75,14 @@ export function Hosted() {
         <a href="#evidence">Run the separate memory replay</a>
       </div>
     </section>
+    <section className="panel replay" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">Use MarkFlip in your workflow</h2>
+      <p>The Chrome extension opens the on-device PDF inspector. The Python SDK checks separate reviewed deadlines, assistant answers and task snapshots.</p>
+      <div className="row">
+        <a href="./markflip-extension.zip" download>Download Chrome extension</a>
+        <a href="./markflip-0.1.0-py3-none-any.whl" download>Download Python SDK</a>
+        <a href={root + 'docs/INSTALL.md'}>Installation and examples</a>
+      </div>
+    </section>
   </article>
 }

@@ -152,6 +152,8 @@ test('hosted result opens first and exposes actual answers and rerun inputs', as
   await page.setViewportSize({width:375,height:810})
   await page.goto('./')
   await expect(page.getByRole('heading', {name:/bid was due 10 November/})).toBeVisible()
+  await expect(page.getByRole('link', {name:'Download Chrome extension'})).toHaveAttribute('href', './markflip-extension.zip')
+  await expect(page.getByRole('link', {name:'Download Python SDK'})).toHaveAttribute('href', './markflip-0.1.0-py3-none-any.whl')
   await expect(page.getByRole('link', {name:'Watch the narrated demo'})).toHaveAttribute('href','./markflip-demo.mp4')
   await expect(page.getByRole('status')).toContainText('0/3')
   const bid = page.getByRole('row').filter({hasText:'Bid submission'})

@@ -1,0 +1,7 @@
+body { margin: 0; width: 320px; color: #192337; font: 14px/1.5 system-ui, sans-serif; }
+main { padding: 20px; }
+.brand { color: #344dd4; font-size: 12px; font-weight: 750; letter-spacing: .1em; }
+h1 { font-size: 21px; line-height: 1.2; }
+button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #344dd4; color: white; font-weight: 700; cursor: pointer; }
+button:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+.note { color: #505e70; font-size: 12px; }

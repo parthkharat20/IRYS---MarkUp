@@ -4,6 +4,8 @@
 
 **The bid was due 10 November. Hosted Irys answered 11 November.** The original notice passed all three deadline checks. The amendment and repeated question each scored 0/3 in the same Workbench Quick chat. The two issuer PDFs, prompt, reviewed dates and raw answer values are available for reruns. [Hosted findings](docs/HOSTED-IRYS.md)
 
+Download the [Chrome PDF inspector](https://parthkharat20.github.io/IRYS---MarkUp/markflip-extension.zip) or the [Python SDK and CLI](https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl). The [installation guide](docs/INSTALL.md) includes a runnable SDK example and Chrome setup.
+
 **We’re recruiting bid coordinators and document automation engineers for a short pilot.** Try one public tender amendment, then share how long the check took and what you found. [Start the pilot](docs/PILOT.md)
 
 MarkFlip helps teams building document agents check a revision at three points. Inspect the PDF conversion, grade the answer, then read back saved deadlines separately. The browser works without an account. A team can check its own deadline-only Blackboard export locally.
