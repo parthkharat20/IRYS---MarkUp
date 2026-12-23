@@ -1,5 +1,9 @@
 # Current handoff
 
+## New hosted attempt
+
+- A fresh Irys Workbench Quick chat with two user-attached PDFs and the suite prompt returned 0/3 after removing the displayed IST suffix. The attachment bytes were not independently hashed. [Verbatim response and method](benchmarks/comparison/hosted-same-prompt-quick.json). An attempted Thorough follow-up encountered a client-side exception before submission. No new external trials were verified.
+
 ## Public evidence runner
 
 - The hosted page now runs all eight public development cases locally, verifies selected PDFs against the manifest, compares two runs for the same case, and exports opt-in redacted receipts. The inspector and Blackboard snapshot check use the same receipt flow.

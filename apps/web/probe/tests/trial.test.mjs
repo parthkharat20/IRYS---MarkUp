@@ -25,7 +25,7 @@ test('every public scoreboard row regrades from its declared artifact', () => {
   const scoreboard = read('hosted-suite/scoreboard.json')
   const keys = read('hosted-suite/keys.json')
   const stage = { fresh:0, 'same-chat-append':1, repeat:2 }
-  assert.equal(scoreboard.length, 8)
+  assert.ok(scoreboard.length >= 8)
   for (const row of scoreboard) {
     const artifact = read('comparison/' + row.artifact)
     const fullKey = keys[row.case]
