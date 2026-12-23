@@ -35,6 +35,9 @@ The public browser app requires JavaScript and workers. It needs no account, and
 
 ## Workflow
 
+![Illustration of the MarkFlip workflow, from a revised PDF through reviewed evidence, an AI answer and saved state.](assets/readme/workflow.png)
+
+
 1. **Pin the source.** Record the issuer, revision, SHA-256, page and relevant field or row. Keep the reviewed key out of the system under test.
 2. **Review the field.** Record the current and cancelled values, or mark the field unchanged. Escalate ambiguity for human review. Save the reviewed test and keep it separate from the captured extraction.
 3. **Observe the pipeline.** Capture the isolated field and its stage before grading. Ask the assistant to answer the case, then save its reply with the delivery condition, model or mode, and source hashes.
@@ -46,6 +49,12 @@ The public browser app requires JavaScript and workers. It needs no account, and
 ![Live MarkFlip PDF inspector showing page 1 of the Ministry’s actual addendum beside extracted dates and a possible lost-strikethrough warning.](assets/readme/pdf-inspector.png)
 
 The warning is a heuristic. Confirm it on the source page before saving the test. [Inspector and field capture guide](docs/PROBE.md) · [Field input contract](contracts/field/README.md)
+
+### See the hosted answer
+
+![Cropped response from the recorded Irys Workbench Quick run, showing the bid due date, technical opening review and internal check.](assets/readme/irys-answer.jpg)
+
+This cropped Irys response is from the earlier sequential attachment run. The full conditions and transcript are in the [hosted findings](docs/HOSTED-IRYS.md).
 
 ### Check what stayed active
 
