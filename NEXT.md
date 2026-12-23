@@ -3,7 +3,8 @@
 ## Hosted access and pilot recruitment · 23 December 2026
 
 - After trial activation, [hosted Irys Workbench](docs/HOSTED-IRYS.md#observed-hosted-result) returned 12/12 correct deadline values across four public-URL prompts. The questions share one known development case. Chrome blocked PDF attachment. There was no in-place document replacement or independent task export.
-- Published a [self-serve pilot guide](docs/PILOT.md) with a known control and a path for an outside case. X required sign-in. Discord returned “Invite Invalid” for the link on the signed-in Hack2skill dashboard. No recruitment post was published in either channel. External completions, independent task exports and repeat use have no verified reports yet. MF-02 remains open.
+- Published the [X pilot invitation](https://x.com/ParthK70372/status/2135591495097098302) with #ProveItWithIRYS and a link to the [self-serve pilot](docs/PILOT.md). Discord accepted the Hack2skill invite after sign-in. The server requires membership screening and staff permission for self-promotion. No Discord post was sent. External completions, independent task exports and repeat use have no verified reports yet. MF-02 remains open.
+- Retried actual PDF attachment after the owner enabled file access. Chrome still returned its extension file-access error, and neither PDF reached Workbench. The prior public-URL results stand.
 
 ## Current release · 23 December 2026 · Deadline changes across two matters
 
