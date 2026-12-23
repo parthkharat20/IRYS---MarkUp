@@ -1,5 +1,13 @@
 # Current handoff
 
+## Public evidence runner
+
+- The hosted page now runs all eight public development cases locally, verifies selected PDFs against the manifest, compares two runs for the same case, and exports opt-in redacted receipts. The inspector and Blackboard snapshot check use the same receipt flow.
+- The public scoreboard contains four owner-transcribed hosted Quick stages and four verified local model stages. Denominators stay separate. Other combinations show **Not yet run**. The [trial ledger](docs/TRIALS.md) contains **zero verified external runs**. It changes only after maintainer review of a consented GitHub issue.
+- The updated [64-second narrated demo](docs/HOSTED-VIDEO.md) opens with the observed one-day mismatch, shows the issuer rows, then uses real runner captures and the separately labelled local state control. The original recorded artifacts are unchanged.
+- Release verification passed 100 Python tests, 19 Node tests and 20 local Chromium tests, including the 375px runner, field and state receipts, and issuer hash checks. Scoped Ruff and mypy, both replay commands, the static build and the foundation check passed.
+- The submission still needs new same-prompt hosted comparisons, signed-in deliverable confirmation and outside use. The [submission checklist](docs/SUBMISSION.md#owner-run-sheet) lists the next attempts.
+
 ## Hosted evaluation and external trial readiness
 
 - The [hosted suite](benchmarks/hosted-suite/README.md) provides eight development cases from nine issuer PDFs. The public inspector grades answers locally. CLI and browser use the same strict answer comparison. New hosted comparisons and independent task exports remain unobserved.
@@ -14,7 +22,7 @@
 
 ## Hosted access and pilot recruitment · 23 December 2026
 
-- The [78-second narrated MP4](docs/markflip-demo.mp4) uses cropped Workbench captures, the actual issuer rows and animated highlights. The [transcript and credits](docs/HOSTED-VIDEO.md) identify the Brag workflow, narration and licensed music. The previous silent recording remains available.
+- The [Original 78-second narrated MP4](https://github.com/parthkharat20/IRYS---MarkUp/blob/561965b/docs/markflip-demo.mp4) uses cropped Workbench captures, the actual issuer rows and animated highlights. The [transcript and credits](docs/HOSTED-VIDEO.md) identify the Brag workflow, narration and licensed music. The previous silent recording remains available.
 - [GitHub Pages](https://parthkharat20.github.io/IRYS---MarkUp/) published successfully through the [deployment workflow](https://github.com/parthkharat20/IRYS---MarkUp/actions/runs/51289122222). All 16 local and 12 signed-out browser checks passed. The deployed MP4 matched the reviewed 1080p H.264/AAC export byte for byte. The original Sites URL still returned HTTP 200. No custom domain was configured.
 - The judge walkthrough now opens with the observed hosted deadline mismatch. The [judge guide](docs/HOSTED-DEMO.md) gives the issuer PDFs, exact prompt, frozen key and offline regrading command. The mobile and desktop browser suite passed all 16 tests, including the hosted stages and evidence download.
 - Published the [hosted results on X](https://x.com/ParthK70372/status/2135596236447355317). The [captioned 50-second video](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) starts with the hosted result and closes with the separate scripted memory control.

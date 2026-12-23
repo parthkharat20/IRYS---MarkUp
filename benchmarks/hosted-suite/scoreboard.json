@@ -1,0 +1,82 @@
+[
+  {
+    "case": "mhi-original",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Hosted PDF · original · suite fields",
+    "artifact": "hosted-sequence-mhi.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Quick",
+    "delivery": "same-chat-append",
+    "correct": 0,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Hosted PDF · amendment · suite fields",
+    "artifact": "hosted-sequence-mhi.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Quick",
+    "delivery": "repeat",
+    "correct": 0,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Hosted PDF · repeat question · suite fields",
+    "artifact": "hosted-sequence-mhi.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 0,
+    "total": 3,
+    "provenance": "Owner-transcribed",
+    "scope": "Hosted PDF · fresh pair · suite fields",
+    "artifact": "hosted-attachments-mhi.json"
+  },
+  {
+    "case": "mhi-original",
+    "tool": "gpt-6.2-sol",
+    "delivery": "fresh",
+    "correct": 2,
+    "total": 2,
+    "provenance": "Verified artifact",
+    "scope": "Local mixed-matter page images · original · submission and opening only",
+    "artifact": "stream-sol.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "gpt-6.2-sol",
+    "delivery": "same-chat-append",
+    "correct": 2,
+    "total": 2,
+    "provenance": "Verified artifact",
+    "scope": "Local mixed-matter page images · amendment · submission and opening only",
+    "artifact": "stream-sol.json"
+  },
+  {
+    "case": "mhi-original",
+    "tool": "gpt-6.1-terra",
+    "delivery": "fresh",
+    "correct": 2,
+    "total": 2,
+    "provenance": "Verified artifact",
+    "scope": "Local mixed-matter page images · original · submission and opening only",
+    "artifact": "stream-terra.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "gpt-6.1-terra",
+    "delivery": "same-chat-append",
+    "correct": 2,
+    "total": 2,
+    "provenance": "Verified artifact",
+    "scope": "Local mixed-matter page images · amendment · submission and opening only",
+    "artifact": "stream-terra.json"
+  }
+]

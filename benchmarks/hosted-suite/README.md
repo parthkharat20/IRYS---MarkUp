@@ -8,6 +8,12 @@ Eight development cases cover nine issuer PDFs across procurement and US rulemak
 4. Paste or load the JSON in the grader. Every field must match. A correct REVIEW is a pass for a field marked ambiguous. Grades report answer evidence only. Use an independent destination export for any claim about task state.
 5. Report the denominator per condition, including how many runs were attempted, graded or blocked. Record fresh, same-chat append, repeat question, file redelivery and confirmed replacement as distinct conditions.
 
+## Local run and public scoreboard
+
+Use **Copy exact prompt** to keep wording stable across providers and delivery modes. Choose **Verify PDF locally** to check a downloaded file against the pinned SHA-256. The tool reads bytes only in the tab. Within a case, **Compare two runs** pins the first grade while you test a second reply. Grade normalized raw JSON without repairing values. Put the complete original screenshot and verbatim reply in your private run folder.
+
+The [scoreboard](scoreboard.json) records the Ministry Workbench attachment runs as **Owner-transcribed** and the two local document-agent runs as **Verified artifact**. Local entries grade only submission and opening from the mixed-matter rendered-page experiment. Hosted entries grade three fields. Local and hosted inputs and prompts differ. Missing case, tool and delivery combinations display **Not yet run**. The separate historical URL diagnostic used different prompting, so it stays in the [hosted report](../../docs/HOSTED-IRYS.md). The [external ledger](../../docs/TRIALS.md) counts consented outside reports separately.
+
 Compile the project with `npm --prefix apps/web run probe:compile`. Then run `node scripts/grade-hosted.mjs mhi-amended answer.json` from the repo root. Exit 0 means all fields matched, 1 means a mismatch and 2 means invalid input.
 
 The existing [blind visual challenge](https://parthkharat20.github.io/IRYS---MarkUp/#challenge) supplies a separate fictional benign-edit control. Independent document labelling and a real downstream export remain part of [MF-02](../../docs/ROADMAP.md).

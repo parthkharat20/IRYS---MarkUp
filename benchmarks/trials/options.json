@@ -1,0 +1,21 @@
+{
+  "tools": [
+    "Irys Quick",
+    "Irys Deep/Research",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Other"
+  ],
+  "deliveries": [
+    "fresh",
+    "same-chat-append",
+    "repeat",
+    "url",
+    "in-place-replace",
+    "manual",
+    "unspecified"
+  ],
+  "caseFallback": "own-public-pdf",
+  "schema": "markflip-trial-receipt/v1"
+}

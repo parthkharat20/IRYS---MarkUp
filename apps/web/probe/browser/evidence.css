@@ -78,3 +78,77 @@
   .proof .steps { gap: 3px; }
   .proof .verdict { font-size: 13px; }
 }
+
+.trial-counter, .copy-action, .trial-share .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.trial-counter small { flex-basis: 100%; }
+.suite-badges { margin: 14px 0; }
+.suite-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  color: #253b67;
+  background: #edf2fc;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.suite-sources {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.suite-source, .suite-compare {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.suite-source code { display: block; margin: 6px 0; overflow-wrap: anywhere; }
+.suite-source .suite-badge { margin-top: 6px; }
+.run-fields {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px 0;
+}
+.run-fields label, .suite-file { display: grid; gap: 4px; min-width: 0; }
+.run-fields select, .run-fields input, #suite-input { width: 100%; min-width: 0; }
+#suite-case, .suite-file input { max-width: 100%; }
+#suite-input { display: block; margin: 5px 0 12px; }
+.trial-consent { display: flex; align-items: baseline; gap: 6px; margin: 12px 0; }
+.trial-share {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.trial-share pre { overflow: auto; max-width: 100%; }
+.scoreboard td > div { display: grid; justify-items: start; gap: 4px; }
+.scoreboard td a { max-width: 220px; white-space: normal; font-size: 13px; }
+.inspector-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  gap: 8px;
+  list-style: none;
+  counter-reset: inspector;
+}
+.inspector-steps li {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.inspector-steps li::before { counter-increment: inspector; content: counter(inspector) ". "; color: var(--blue); }
+@media (max-width: 640px) {
+  .run-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inspector-steps { grid-template-columns: 1fr; }
+}

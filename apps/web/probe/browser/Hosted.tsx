@@ -4,6 +4,8 @@ import sequence from '../../../../benchmarks/comparison/hosted-sequence-mhi.json
 import {original, revised} from '../../../../benchmarks/comparison/results.json'
 import {serialize} from '../core/index'
 import {download} from './files'
+import { TrialCounter } from './Trial'
+import { Scoreboard } from './Scoreboard'
 import {SuiteGrader} from './SuiteGrader'
 
 const root = 'https://github.com/parthkharat20/IRYS---MarkUp/blob/main/'
@@ -76,7 +78,9 @@ export function Hosted() {
         <a href="#evidence">Run the separate memory replay</a>
       </div>
     </section>
+    <TrialCounter hosted />
     <SuiteGrader />
+    <Scoreboard />
     <section className="panel replay" aria-labelledby="downloads-heading">
       <h2 id="downloads-heading">Use MarkFlip in your workflow</h2>
       <p>The Chrome extension opens the on-device PDF inspector. The Python SDK checks separate reviewed deadlines, assistant answers and task snapshots.</p>

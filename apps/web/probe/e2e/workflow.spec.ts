@@ -84,6 +84,10 @@ test('recorded extractions fail then pass on one frozen sample test', async ({ p
   const field = JSON.parse(readFileSync(await save(page, 'Save field trace'), 'utf8'))
   expect(field.kind).toBe('field')
   expect(field.result).toEqual(JSON.parse(readFileSync(report, 'utf8')))
+  await page.getByRole('checkbox',{name:/I consent/}).check()
+  const receipt = JSON.parse(readFileSync(await save(page,'Download JSON receipt'),'utf8'))
+  expect(receipt).toMatchObject({boundary:'field', status:'PASS', origin:'Simulated'})
+  expect(JSON.stringify(receipt)).not.toMatch(/extractor|sha256/)
   const cli = fileURLToPath(new URL('../build/cli/main.js', import.meta.url))
   const result = spawnSync(process.execPath, [
     cli,
@@ -280,6 +284,10 @@ test('checks local files, clears old verdict and rejects duplicate keys without 
   expect(trace.disk[0].content).toBe('2030-08-01 10:00')
   expect(trace.result.pass).toBe(false)
   expect(trace.model).toBeNull()
+  await form.getByRole('checkbox',{name:/I consent/}).check()
+  const receipt = JSON.parse(readFileSync(await save(page,'Download JSON receipt'),'utf8'))
+  expect(receipt).toMatchObject({boundary:'state', correct:0, total:1, caseId:'own-public-pdf'})
+  expect(JSON.stringify(receipt)).not.toMatch(/hearing|2030-08/)
   await file('board','{"entries":[{"id":"e2","label":"hearing","content":"2030-08-02 10:00","status":"active"}]}')
   await file('previous','{"entries":[{"id":"e1","label":"hearing","content":"2030-08-02 10:00","status":"active"}]}')
   await form.getByText('Check files').click()
@@ -383,5 +391,68 @@ if (process.env.MARKFLIP_PUBLIC_PDFS) {
     await expect(page.locator('.paper canvas')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Confirm dates' })).toHaveCount(0)
     expect(unexpected).toEqual([])
+  })
+}
+
+for (const width of [1320, 375]) {
+  test(`trial runner compares and shares only allowlisted fields at ${width}px`, async ({ page, context }) => {
+    const outbound: string[] = []
+    page.on('request', request => {
+      if (request.method() !== 'GET') outbound.push(request.url())
+    })
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.setViewportSize({width,height:850})
+    await page.goto('./#hosted')
+    const runner = page.getByRole('region', {name:'Grade your own assistant run'})
+    const selector = runner.getByLabel('Case', {exact:true})
+    await expect(selector.locator('option')).toHaveCount(8)
+    await expect(page.getByText(/^\d+ verified external runs?( yet)?$/)).toBeVisible()
+    await expect(page.getByText('Verified artifact', {exact:true}).first()).toBeVisible()
+    await expect(page.getByText('Owner-transcribed', {exact:true}).first()).toBeVisible()
+    await expect(page.getByText('Not yet run', {exact:true}).first()).toBeVisible()
+    await selector.selectOption('embassy')
+    await runner.getByRole('button',{name:'Copy exact prompt'}).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('exactly these keys: online_bid')
+    await runner.getByLabel('Compare two runs').check()
+    const privateValue = 'https://private.example/secret'
+    await runner.getByLabel('Paste the answer JSON').fill(JSON.stringify({online_bid: privateValue}))
+    await runner.getByRole('button',{name:'Grade answers'}).click()
+    await expect(runner.getByText('Wrong value', {exact:true})).toBeVisible()
+    await runner.getByRole('button',{name:'Pin as Run A'}).click()
+    await runner.getByLabel('Tool / model').selectOption('Claude')
+    await runner.getByLabel('Or import JSON').setInputFiles({
+      name:'private-name.json', mimeType:'application/json', buffer:Buffer.from('{"online_bid":"REVIEW"}'),
+    })
+    await expect(runner.getByText('Correct review', {exact:true})).toBeVisible()
+    await expect(runner.getByText(/Run A:/)).toBeVisible()
+    await expect(runner.getByText('Run B · PASS', {exact:true})).toBeVisible()
+    const github = runner.getByRole('link',{name:'Open pre-filled GitHub issue'})
+    await expect(github).toHaveCount(0)
+    await runner.getByRole('checkbox',{name:/I consent/}).check()
+    const target = new URL((await github.getAttribute('href'))!)
+    const body = target.searchParams.get('body')!
+    expect(target.origin).toBe('https://github.com')
+    expect(target.searchParams.get('template')).toBe('trial.md')
+    expect(body).toContain('"tool": "Claude"')
+    expect(body).toContain('"reviewCount": 1')
+    expect(body).not.toMatch(/private|secret|online_bid|REVIEW/)
+    const receipt = JSON.parse(readFileSync(await save(page,'Download JSON receipt'),'utf8'))
+    expect(receipt).toEqual(JSON.parse(body.split('\n```')[1].slice(5)))
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    expect(outbound).toEqual([])
+    await page.goto('./#evidence')
+    await expect(page.getByText(/^\d+ verified external runs?( yet)?$/)).toBeVisible()
+  })
+}
+
+if (process.env.MARKFLIP_PUBLIC_PDFS) {
+  test('verifies exact issuer bytes and rejects a different PDF locally', async ({page}) => {
+    await page.goto('./#hosted')
+    const file = page.getByLabel('Verify PDF 2 locally')
+    const dir = process.env.MARKFLIP_PUBLIC_PDFS
+    await file.setInputFiles(dir + '/addendum.pdf')
+    await expect(page.getByText('SHA-256 verified', {exact:true})).toBeVisible()
+    await file.setInputFiles(dir + '/notice.pdf')
+    await expect(page.getByText('SHA-256 mismatch', {exact:true})).toBeVisible()
   })
 }

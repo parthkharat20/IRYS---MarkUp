@@ -2,7 +2,7 @@
 
 **Audit deadline changes across PDFs, AI answers, and saved state.**
 
-[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the 78-second demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
+[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the narrated demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
 
 [![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -28,6 +28,8 @@ Bid coordinators and document automation teams can use MarkFlip to check a revis
 1. **Explore the recorded result.** Open **Hosted result**, switch between **Original**, **Amendment** and **Repeat question**, then expand **Show exact prompt**. [Open hosted result](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 2. **Inspect a public PDF.** Download the issuer’s addendum from Hosted result, choose **Open PDF** in the inspector and inspect page 1, rows 5 and 6. Use **Try sample** and **Use the sample’s reviewed test** to compare the built-in plain and strike-preserving captures. [Open inspector](https://parthkharat20.github.io/IRYS---MarkUp/#inspector)
 3. **See why read-back matters.** In **Evidence**, choose **Amendment → Scripted append control**. All three answers are correct while six entries remain active. **Repeat** shows nine. The scripted fault is separate from the recorded local agent run. [Open evidence replay](https://parthkharat20.github.io/IRYS---MarkUp/#evidence)
+
+To grade your own run, choose one of the eight public cases, verify the issuer PDF locally, copy the exact prompt, then paste the answer JSON. Pin a grade to compare another run on the same case. An opt-in receipt carries selected categories and counts to a GitHub issue draft. [Test protocol](benchmarks/hosted-suite/README.md) · [External trial ledger](docs/TRIALS.md)
 
 The public browser app requires JavaScript and workers. It needs no account, and selected files are processed on the device.
 

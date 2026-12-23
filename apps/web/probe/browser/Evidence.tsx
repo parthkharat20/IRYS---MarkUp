@@ -12,6 +12,7 @@ import fields from '../../../../benchmarks/comparison/fields.json'
 import documentAudit from '../../../../benchmarks/comparison/addendum-audit.json'
 import roadAudit from '../../../../benchmarks/comparison/rsha-audit.json'
 import { boardTrace, checkSnapshot } from '../core/trace'
+import { ShareTrial, TrialCounter } from './Trial'
 import { Stream } from './Stream'
 import { auditBoard } from '../core/blackboard'
 import { serialize } from '../core/index'
@@ -90,7 +91,11 @@ function LocalBoard() {
     {error && <p role="alert">{error}</p>}
     {result && trace && <><Findings result={result} />
       <button className="secondary" onClick={() => download(trace, 'board-audit.json')}>
-        Save local audit with dates</button></>}
+        Save local audit with dates</button>
+      <ShareTrial result={{boundary:'state', caseId:'own-public-pdf', status:result.pass?'PASS':'FAIL',
+        correct:result.tasks.filter(task => !task.findings.length).length,
+        total:result.tasks.length, reviewCount:result.tasks.filter(task => task.answer === 'REVIEW').length}} />
+    </>}
   </details>
 }
 
@@ -213,6 +218,7 @@ export function Evidence() {
         <a href="./walkthrough.mp4">Watch the walkthrough</a>
       </div>
     </section>
+    <TrialCounter />
     <section className="panel replay">
       <h2>Try this with your team</h2>
       <p>Test a public amendment, then try it again after changing your workflow. Share only the outcome

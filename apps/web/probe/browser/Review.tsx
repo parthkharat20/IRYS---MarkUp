@@ -24,6 +24,7 @@ import {
   type Result,
 } from '../core/index'
 import { download, example, readFile, type Source } from './files'
+import { ShareTrial } from './Trial'
 import { traceBytes } from '../core/trace'
 import type { DateCandidate } from './reader'
 import { DocumentPane } from './DocumentPane'
@@ -509,6 +510,9 @@ function Results({ source, saved, edit }: { source: Source; saved: Saved; edit: 
                   key: saved.key, observation: latest.observed, result: latest.result,
                 }), 'field-trace.json')}>Save field trace</button>
               </div>
+              <ShareTrial key={latest.result.observationSha256 + ':' + history.length}
+                simulated={source.demo} result={{boundary:'field',caseId:'own-public-pdf',status:latest.result.status,
+                  correct:latest.result.status === 'PASS' ? 1 : 0,total:1,reviewCount:latest.result.status === 'REVIEW' ? 1 : 0}} />
             </div>
           )}
         </div>

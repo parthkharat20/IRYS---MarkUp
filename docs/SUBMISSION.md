@@ -16,13 +16,15 @@ The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging s
 |---|---|---|
 | Product sense | A release check for teams turning bid amendments into tasks. One reviewed value, one agent answer and every active entry can be inspected together. | No observed customer workflow or willingness to pay. Count eligible revisions per team and time per check before sizing the opportunity. |
 | Engineering | Eight model sessions across two models. Both passed the five-step Indian tender and US filing sequence. The browser and CLI check separate exports, including repeat deliveries. The scripted client failed twice. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
-| Distribution | Public GitHub repository, direct trial and case links in the app, no-login demo, captioned recording and one-command replay. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
+| Distribution | Public GitHub repository, a no-login test runner, a captioned demo and consent-based receipts. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
 
 **Defensible difference.** Existing tools already detect strike marks, alert on tenders or measure extraction coverage. The useful check is whether a specific obsolete value survives conversion or still competes with its replacement in memory, even when the final answer looks right. See the [market review](strategy/PRODUCT_BET.md) and [pdfmux comparison](COMPARISON.md). Avoid a novelty claim about PDF parsing alone.
 
+The project fits Challenge 02 on product and engineering evidence. It exercises hosted Irys on an actual revision and the open-source Blackboard on local read-backs. The highest-value result to add before submission is independent use of this workflow by bid coordinators or document automation teams. A controlled comparison with matching prompts and PDFs strengthens the empirical story.
+
 ## Judge walkthrough
 
-Open with the actual late bid date in the [hosted result](https://markflip.suregiraffe512.chatgpt.site/#hosted). Show the source row, switch from Original to Amendment and Repeat question, then give judges the exact prompt and both PDFs. Close with the separate local saved-state control. Use the [90-second walkthrough](HOSTED-DEMO.md#walkthrough--about-90-seconds) for the on-screen steps and narration.
+Open with the actual late bid date in the [hosted result](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Show the source row, switch from Original to Amendment and Repeat question, then give judges the exact prompt and both PDFs. Close with the separate local saved-state control. Use the [90-second walkthrough](HOSTED-DEMO.md#walkthrough--about-90-seconds) for the on-screen steps and narration.
 
 ## Distribution test
 
@@ -49,3 +51,13 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 - [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run scored 0/3. In the separate sequential chat, the original passed 3/3 and the amendment and identical repeat question each scored 0/3. These runs cannot diagnose the cause. File redelivery, in-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
 - The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
+
+## Owner run sheet
+
+1. On MHI, run Quick and Deep/Research if available. Start fresh private chats and use the same prompt for PDF and URL delivery. Run three independent repeats per mode and delivery condition.
+2. In each available mode, also run original-only, same-chat addendum and identical follow-up. Log confirmed file replacement separately if supported.
+3. Run BARC, BMC, West Bengal, the Rajasthan highways scan, FCC and the embassy PDF. Record unsupported modes and blocked attempts.
+4. Use the identical prompts and pinned documents in ChatGPT, Claude and Gemini. Compare within the same case and delivery condition.
+5. Save full screenshots and verbatim answers privately, with provider mode, timestamp, source hashes and elapsed seconds when observed. Paste normalized values into the strict grader.
+6. Ask at least five external testers for consented GitHub issues before 31 December. Ingest verified completions and separately labelled repeats using the [ledger workflow](TRIALS.md).
+7. Confirm signed-in event deliverables, upload the [64-second demo](markflip-demo.mp4) to YouTube or LinkedIn as appropriate, and share it with **#ProveItWithIRYS**.

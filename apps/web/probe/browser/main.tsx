@@ -231,10 +231,18 @@ function App() {
             select(e.dataTransfer.files[0])
           }}
         >
+          <ol className="inspector-steps" aria-label="PDF review steps">
+            <li>Pick PDF &amp; review field</li>
+            <li>Compare extraction or paste the date field</li>
+            <li>Export &amp; report result</li>
+          </ol>
           <div className="headline">
             <div>
               <h1>PDF inspector</h1>
               <p>Check what gets lost when a deadline changes. <a href="#challenge">Try the blind test</a> or <a href="./walkthrough.mp4">watch the walkthrough</a>.</p>
+              <p>For clocks or date formats outside the numeric day-month-year field check,{' '}
+                <a href="https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=breaking-doc.yml"
+                  target="_blank" rel="noreferrer">report a public document format</a>.</p>
             </div>
             <div className="row">
               {!source?.demo && (

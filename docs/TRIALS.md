@@ -1,9 +1,23 @@
 # External trial ledger
 
-Verified external reports available at preparation: **0**. This ledger counts consented reports from people outside the development team. Site visits, developer checks and social post views are separate signals.
+The [public ledger](../benchmarks/trials/ledger.json) starts with **zero verified external runs**. It counts completed, consented receipts from real outside testers after maintainer review. It does not count site visits, developer runs, demonstrations, distinct people or social views. A reviewed report remains **Community self-reported** unless separately corroborated. The counter measures admitted reports and does not certify reproduction of a vendor result.
 
-| Distinct testers | Completed runs | Own-document runs | Confirmed regressions | Confirmed false alarms | Repeat runs |
-|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 | 0 | 0 |
+## Share a result
 
-Record only aggregate or opt-in public details. Keep contact information and private evidence outside the repository. Each report should include a repeatable trial alias, acquisition channel, completion stage, public fixture identity, result, comparison time if measured and explicit publication consent. Count each tester once and each confirmed run separately. [Trial instructions](PILOT.md)
+Run a case on the public website, inspect a public PDF, or check your own sandbox Blackboard export. After the local grade, select **Share anonymized result**, review the receipt and opt in. Copy it, save the JSON, or open the pre-filled issue. Only submitting the GitHub draft publishes a report. The receipt uses fixed categories and counts. It carries no PDF, filename, document hash, raw answer, task ID, source link or credentials. A simulated sample is labelled **Simulated** and is excluded from the ledger.
+
+GitHub shows the account that submits a public issue. Keep full screenshots and verbatim answers private unless you have permission to share them. [Public test workflow](PILOT.md)
+
+## Admit a report
+
+1. Confirm the issue came from an outside tester and the workflow was completed. Check that the tester consented, the receipt matches the report, and the issue does not duplicate an earlier run. A repeat should have its own issue and run number.
+2. Save the issue export locally and run the validation command. The flag records the maintainer's review. The script cannot verify a submitter's identity or whether they actually performed a run. It rejects duplicate issue IDs, missing consent, simulated trials, unknown fields, invalid counts and non-project URLs.
+3. Review the ledger diff, commit it and let Pages publish. Counts are compiled from the committed ledger when the site builds.
+
+```sh
+gh issue view 42 --repo parthkharat20/IRYS---MarkUp --json number,body,url > /tmp/markflip-issue-42.json
+python3 scripts/ingest_trial.py /tmp/markflip-issue-42.json --confirmed-external
+git diff -- benchmarks/trials/ledger.json
+```
+
+The script retains only the issue number, provenance and the exact consented receipt. Issue text, usernames and contact details stay out of the ledger. Keep raw evidence and tester identities outside the repository.
