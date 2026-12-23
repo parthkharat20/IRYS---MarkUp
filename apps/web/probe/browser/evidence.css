@@ -53,6 +53,8 @@
 .proof th, .proof td { border-bottom: 1px solid var(--line); padding: 11px 10px; white-space: nowrap; }
 .proof thead { font-size: 12px; color: #4d5b71; }
 .proof .row + p { margin: 12px 0; }
+.proof details + .row { margin-top: 16px; }
+.proof ol { margin: 10px 0 18px; }
 .proof .bring summary { padding: 0; color: var(--blue); font-size: 17px; }
 .proof fieldset { border: 0; margin: 14px 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .proof fieldset .row { grid-column: 1 / -1; }

@@ -11,6 +11,7 @@ import { sha256 } from '../core/index'
 import { Review } from './Review'
 import { PageCanvas } from './DocumentPane'
 import { TenderDemo } from './TenderDemo'
+import { Hosted } from './Hosted'
 import './evidence.css'
 
 const Evidence = lazy(async () => ({default: (await import('./Evidence')).Evidence}))
@@ -21,7 +22,7 @@ function route() {
     case '#evidence': return 'evidence'
     case '#tender-audit': return 'tender'
     case '#inspector': return 'inspector'
-    default: return 'challenge'
+    default: return 'hosted'
   }
 }
 
@@ -180,6 +181,9 @@ function App() {
             MarkFlip
           </div>
           <nav aria-label="Workspace">
+            <button className={workspace === 'hosted' ? 'on' : ''} onClick={() => location.hash = 'hosted'}>
+              Hosted result
+            </button>
             <button className={workspace === 'inspector' ? 'on' : ''} onClick={inspector}>
               Inspector
             </button>
@@ -289,6 +293,7 @@ function App() {
           </footer>
         </div>
         {workspace === 'challenge' && <Challenge />}
+        {workspace === 'hosted' && <Hosted />}
         {workspace === 'evidence' && <Suspense fallback={<p>Loading recorded runs…</p>}><Evidence /></Suspense>}
         {workspace === 'tender' && <TenderDemo openInspector={inspector} />}
       </main>

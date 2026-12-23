@@ -1,8 +1,8 @@
 # MarkFlip
 
-**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Two-page results brief](docs/MarkFlip-evidence.pdf) · [Download the standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
+**[Replay the hosted Irys result](https://markflip.suregiraffe512.chatgpt.site/#hosted)** · [Reproduce it](docs/HOSTED-DEMO.md) · [Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Watch the local replay](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Download the local replay kit](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
 
-**When a deadline moves, did the old one stay active?**
+**The bid was due 10 November. Hosted Irys answered 11 November.** The original notice passed all three deadline checks. The amendment and repeated question each scored 0/3 in the same Workbench Quick chat. The two issuer PDFs, prompt, reviewed dates and raw answer values are available for reruns. [Hosted findings](docs/HOSTED-IRYS.md)
 
 **We’re recruiting bid coordinators and document automation engineers for a short pilot.** Try one public tender amendment, then share how long the check took and what you found. [Start the pilot](docs/PILOT.md)
 
@@ -14,7 +14,7 @@ On a public Ministry amendment, two plain table cells lost their cancellation ma
 
 Run **`make evidence`** to regrade the saved responses offline or **`make blackboard`** to replay the tool calls on new local boards with Node 24, npm, Make and Python 3.12. [Method, results, limitations and input files](docs/COMPARISON.md) · [Raw outputs](benchmarks/comparison/) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md)
 
-These are single-operator development cases. Hosted Irys Workbench, independent task exports and customer adoption remain unverified.
+These are single-operator development cases. The hosted run measures answer accuracy. Independent task exports and customer adoption remain unverified.
 
 ## Check a workflow before releasing it
 

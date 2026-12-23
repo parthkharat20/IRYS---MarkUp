@@ -133,7 +133,7 @@ test('keyboard review, download, reload, paste, mismatch and clear', async ({ pa
 
 test('mobile layout and computed blind challenge', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 810 })
-  await page.goto('/')
+  await page.goto('/#challenge')
   await expect(page.getByText('Which number is still in effect?')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await expect(page.locator('.trio')).toHaveCount(0)
@@ -146,6 +146,24 @@ test('mobile layout and computed blind challenge', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await page.goBack()
   await expect(page.getByText('Which number is still in effect?')).toBeVisible()
+})
+
+test('hosted result opens first and exposes actual answers and rerun inputs', async ({page}) => {
+  await page.setViewportSize({width:375,height:810})
+  await page.goto('/')
+  await expect(page.getByRole('heading', {name:/bid was due 10 November/})).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('0/3')
+  const bid = page.getByRole('row').filter({hasText:'Bid submission'})
+  await expect(bid).toContainText('2026-11-10 16:00')
+  await expect(bid).toContainText('2026-11-11 16:00')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.getByRole('button',{name:'Original · 3/3'}).click()
+  await expect(page.getByRole('status')).toContainText('PASS')
+  await page.getByRole('button',{name:'Repeat question · 0/3'}).click()
+  await expect(page.getByRole('row').filter({hasText:'Technical opening'})).toContainText('REVIEW')
+  await page.getByText('Show exact prompt').click()
+  await expect(page.getByText(/Use only the PDF attachments/)).toBeVisible()
+  expect(JSON.parse(readFileSync(await save(page,'Download recorded answers'),'utf8')).sequence.stages).toHaveLength(3)
 })
 
 test('replays real MCP read-backs separately from scripted append and exports trace', async ({page}) => {

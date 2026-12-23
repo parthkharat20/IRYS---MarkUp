@@ -1,12 +1,12 @@
 # IRYS Prove & Build · Challenge 02
 
-[Blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Two-page empirical brief](MarkFlip-evidence.pdf) · [Source](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction guide](COMPARISON.md)
+[Hosted demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Supplementary local video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
 
 ## Submission pitch
 
-**MarkFlip checks whether a document agent retired the old deadline.** A bid coordinator reviews the amendment once. An engineer can then catch lost strike marks, grade the answer and check saved memory separately before a workflow change reaches the team.
+**The bid was due 10 November. Hosted Irys Workbench answered 11 November.** On a public Ministry amendment, the original-only chat passed 3/3, then the amendment and identical follow-up each scored 0/3. A separate fresh chat with both files attached also scored 0/3. MarkFlip compares the agent’s dates with a reviewed key and can audit saved state when an independent export is available.
 
-On a real Ministry amendment the plain table output retained both cancelled dates without their strike marks. Both AI readers still answered correctly. In the local Irys Blackboard trial, the agent replaced three entries and avoided duplicates on replay. A deliberately faulty client reused the same answers and left six active entries, then nine. MarkFlip caught both conflicts. Try the blind test, download the recorded traces or check your own board locally.
+The hosted case shows an answer failure on a real amendment. A separate local Irys Blackboard control shows the complementary risk. A deliberately faulty client reused correct answers and left six active entries, then nine. MarkFlip caught both conflicts in the saved state.
 
 ## Where we stand
 
@@ -22,11 +22,7 @@ The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging s
 
 ## Judge walkthrough
 
-1. In the first 15 seconds, choose **Can’t tell**. Three fictional pages have identical text. Moving a strike changes the answer. A cosmetic edit leaves it unchanged.
-2. Open **Evidence**. Compare Original and Amendment. The November bid and the separate team review moved together. Switch to **Scripted append control**. Three answers are still correct but six entries remain active.
-3. Choose **Repeat**. Compare nine active entries with three under **Recorded agent**. Save the trace. Explain that this checks memory on a local open-source package. A calendar write would need an independent task export.
-4. Show the older India notice arriving after the US extension. Both models kept four active entries. Switch models and save the delivery trace.
-5. Show the public PDF checks. The Ministry text answer passed despite lost marks. The scan had zero text. Run `make blackboard` from the clone or follow the [method](COMPARISON.md). The [BARC example](TENDER-AUDIT.md) is a separate simulated register.
+Open with the actual late bid date in the [hosted result](https://markflip.suregiraffe512.chatgpt.site/#hosted). Show the source row, switch from Original to Amendment and Repeat question, then give judges the exact prompt and both PDFs. Close with the separate local saved-state control. Use the [90-second walkthrough](HOSTED-DEMO.md#walkthrough--about-90-seconds) for the on-screen steps and narration.
 
 ## Distribution test
 
