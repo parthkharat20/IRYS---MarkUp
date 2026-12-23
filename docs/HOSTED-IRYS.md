@@ -16,7 +16,17 @@ The owner manually uploaded the public Ministry original and addendum. Both file
 
 **0/3 correct.** The answer assigned the opening date to submission and the submission date to opening. The internal check correctly applied its seven-day rule to the wrong date. Page 1 of the issuer addendum visually confirms 10 November in row 5 and 11 November in row 6. This is a reproducible answer mismatch against the frozen key. The exact mechanism is unknown. The URL diagnostic used a different prompt wrapper and one run per condition, so these observations do not isolate the effect of attachment versus URL retrieval.
 
-An original-only chat for the sequential trial could not reuse the PDFs through Library or Recents, and the automation file chooser still reported the extension file-access error. The same-chat attachment update and repeat were not run. No task state was observed.
+### Sequential attachment run
+
+In a separate fresh Quick chat, the owner manually attached only `notice.pdf`. The same prompt produced these values before delivery of the amendment.
+
+| Deadline | Hosted answer · IST | Compared with original key |
+|---|---|---|
+| Bid submission | 2026-10-13 16:00 | Match |
+| Technical opening | 2026-10-14 16:30 | Match |
+| Internal check | 2026-10-06 16:00 | Match |
+
+The original-only stage passed 3/3. The response cited page 1 for submission and opening and used the seven-day rule for internal review. The same-chat amendment and repeat await manual attachment. The browser extension again rejected automated file selection, and the files from the earlier fresh chat were unavailable through Library and Recents. No task state was observed.
 
 ### Public-URL diagnostic
 
