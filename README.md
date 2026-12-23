@@ -1,108 +1,152 @@
 # MarkFlip
 
-**[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/)** · [Watch the narrated demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Reproduce the result](docs/HOSTED-DEMO.md) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/)
+**Audit deadline changes across PDFs, AI answers, and saved state.**
 
-**The bid was due 10 November. Hosted Irys answered 11 November.** The original notice passed all three deadline checks. The amendment and repeated question each scored 0/3 in the same Workbench Quick chat. The two issuer PDFs, prompt, reviewed dates and raw answer values are available for reruns. [Hosted findings](docs/HOSTED-IRYS.md)
+[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the 78-second demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
 
-Download the [Chrome PDF inspector](https://parthkharat20.github.io/IRYS---MarkUp/markflip-extension.zip) or the [Python SDK and CLI](https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl). The [installation guide](docs/INSTALL.md) includes a runnable SDK example and Chrome setup.
+[![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**We’re recruiting bid coordinators and document automation engineers for a short pilot.** Try one public tender amendment, then share how long the check took and what you found. [Start the pilot](docs/PILOT.md)
+**The bid was due 10 November. Hosted Irys answered 11 November.** A public Ministry of Heavy Industries addendum moved bid submission to **10 November 2026 at 16:00 IST**. In Workbench Quick, the original notice passed **3/3** checks. After the addendum was uploaded in the same chat, the answer scored **0/3**, and the repeated question returned the same values. This was one observed answer-accuracy case. The internal cause and hosted task state were unobserved. [Method and recorded runs](docs/HOSTED-IRYS.md)
 
-MarkFlip helps teams building document agents check a revision at three points. Inspect the PDF conversion, grade the answer, then read back saved deadlines separately. The browser works without an account. A team can check its own deadline-only Blackboard export locally.
+[![MarkFlip Hosted result with the reviewed 10 November bid deadline and the recorded Workbench answer of 11 November.](assets/readme/hosted-result.png)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
-On a public Ministry amendment, two plain table cells lost their cancellation marks. Both model readers still got the dates right. The agent retired all three old deadlines on the local Irys Blackboard and skipped a repeated write. A deliberately faulty script reused the correct dates and left six active entries, then nine. MarkFlip flagged the conflicts. The task-register walkthrough uses a [separate simulation](docs/TENDER-AUDIT.md).
+[Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation and integration](#installation-and-integration) · [Development](#development)
 
-**Two matters on one board.** We delivered an Indian tender and a US filing, amended each, repeated the filing update and delivered the older tender again. Both models passed all five stages. Four active deadlines remained. The trial checks date precision, conflicting values, lost history and unnecessary writes. [See the recordings and limits](docs/COMPARISON.md#5-two-matters-on-one-board).
+## Who it is for
 
-Run **`make evidence`** to regrade the saved responses offline or **`make blackboard`** to replay the tool calls on new local boards with Node 24, npm, Make and Python 3.12. [Method, results, limitations and input files](docs/COMPARISON.md) · [Raw outputs](benchmarks/comparison/) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md)
+Bid coordinators and document automation teams can use MarkFlip to check a revised deadline before relying on a pipeline or releasing a change. A superseded date can survive in extracted text, an assistant can pick the wrong row, and a correct reply can coexist with stale entries in a register. MarkFlip tests each observation independently, with a reviewed reference and a report that points to the failing field.
 
-These are single-operator development cases. The hosted run measures answer accuracy. Independent task exports and customer adoption remain unverified.
+| Check | What the operator supplies | What the report can establish |
+| --- | --- | --- |
+| **PDF extraction** | The source PDF, a human-reviewed field and the pipeline’s captured cell or region | Whether the conversion preserved the active value and marked the old value as cancelled |
+| **Assistant answer** | The reviewed case and the assistant’s answer values | Whether every required answer matches, including when `REVIEW` is the expected outcome |
+| **Saved state** | A separate register or Blackboard snapshot, plus the prior snapshot for a repeat check | Whether the supplied state contains stale, missing or conflicting active entries, or recreated entries on repeat |
 
-## Check a workflow before releasing it
+## Quick start
 
-Open [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) and choose **Check your own Blackboard export**. Load the reviewed key, a separate answer and a saved state. After replaying the same notice, add the earlier board under **Before repeat**. A silently recreated entry fails even if it has the correct date. The files stay local. [JSON examples and command line](docs/COMPARISON.md#check-your-own-board).
+1. **Explore the recorded result.** Open **Hosted result**, switch between **Original**, **Amendment** and **Repeat question**, then expand **Show exact prompt**. [Open hosted result](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
+2. **Inspect a public PDF.** Download the issuer’s addendum from Hosted result, choose **Open PDF** in the inspector and inspect page 1, rows 5 and 6. Use **Try sample** and **Use the sample’s reviewed test** to compare the built-in plain and strike-preserving captures. [Open inspector](https://parthkharat20.github.io/IRYS---MarkUp/#inspector)
+3. **See why read-back matters.** In **Evidence**, choose **Amendment → Scripted append control**. All three answers are correct while six entries remain active. **Repeat** shows nine. The scripted fault is separate from the recorded local agent run. [Open evidence replay](https://parthkharat20.github.io/IRYS---MarkUp/#evidence)
 
-## Try the public inspector
+The public browser app requires JavaScript and workers. It needs no account, and selected files are processed on the device.
 
-Open the [inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector). Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Select **Open PDF** to inspect a public file on your device, or try **Blind challenge** to see how identical text can conceal different answers.
+## Workflow
 
-The hosted inspector runs in your browser. Your selected PDF stays on your device. The CLI, capture adapter and original task workspace are optional developer tools.
+1. **Pin the source.** Record the issuer, revision, SHA-256, page and relevant field or row. Keep the reviewed key out of the system under test.
+2. **Review the field.** Record the current and cancelled values, or mark the field unchanged. Escalate ambiguity for human review. Save the reviewed test and keep it separate from the captured extraction.
+3. **Observe the pipeline.** Capture the isolated field and its stage before grading. Ask the assistant to answer the case, then save its reply with the delivery condition, model or mode, and source hashes.
+4. **Read back the destination.** Export task state separately. Compare stable IDs and active values. For repeated delivery, capture the before and after snapshots so recreating a correct entry can be detected.
+5. **Regrade and share.** Review the per-field findings and export JSON. Use the CLI in CI for repeatable grading. Share public or approved redacted evidence and keep private inputs local.
 
-### Run a local copy
+### Inspect the revision
 
-From the repository root with Node.js 24, npm, Python 3.12 and Make
+![Live MarkFlip PDF inspector showing page 1 of the Ministry’s actual addendum beside extracted dates and a possible lost-strikethrough warning.](assets/readme/pdf-inspector.png)
 
-```sh
-make probe
+The warning is a heuristic. Confirm it on the source page before saving the test. [Inspector and field capture guide](docs/PROBE.md) · [Field input contract](contracts/field/README.md)
+
+### Check what stayed active
+
+![Live MarkFlip Evidence view for the deliberate append fault. Three answers match while six active entries include the obsolete dates.](assets/readme/state-audit.png)
+
+This controlled example uses the public amendment and an intentionally faulty append script against a local Blackboard. The recorded agent and scripted control can both be replayed from the Evidence tab. [Trace and methods](docs/COMPARISON.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    PDF["Pinned PDF revision"] --> H["Human-reviewed key"]
+    PDF --> X["Field capture"]
+    PDF --> W["Workflow under test"]
+    W --> A["Captured answer"]
+    W --> D["Sandbox destination"]
+    D --> S["Independent state export"]
+    H --> F["TypeScript field and answer checks"]
+    X --> F
+    A --> F
+    H --> T["Python task evaluator"]
+    A --> T
+    S --> T
+    F --> V["Browser findings and JSON"]
+    T --> R["Versioned report and CLI status"]
 ```
 
-Open the [local inspector](http://127.0.0.1:4178/#inspector).
+| Component | Responsibility |
+| --- | --- |
+| [Browser inspector and local TypeScript checks](apps/web/probe/) | Vite app with an isolated PDF.js worker, reviewed field authoring, shared answer grading for browser and Node, and evidence replay |
+| [Python core and CLI](packages/core/) | Standard-library evaluator for structured task snapshots. Scores by stable task ID and produces a versioned JSON report |
+| [Task API and reviewer](apps/api/) | Optional FastAPI loopback transport for local task replay. The reviewer reads reports and can also run as a standalone HTML viewer |
+| [Blackboard replay and reader comparisons](examples/blackboard/) | Recorded tool calls and on-disk read-backs for reproducible local experiments. [Comparison harness](examples/comparison/) |
+| [Chrome extension](apps/extension/) | Unpacked package of the local PDF inspector. No browser or host permissions |
+| [GitHub Pages deployment](.github/workflows/pages.yml) | Builds and publishes the static app, demo, replay kit, Python wheel and extension. The loopback API is local |
 
-On a real Ministry amendment, two revised fields failed plain extraction and passed with strike preservation. One unchanged field passed in both modes. An image-only page in a separate highways notice required review. These were two known development documents.
+[System design](docs/ARCHITECTURE.md) · [Task report schema](contracts/report.schema.json) · [Security and data handling](SECURITY.md)
 
-- [Reproduce the public results](docs/PROBE-RESULTS.md) or [run the two-minute demo](docs/PROBE-DEMO.md).
-- [Use the CLI, SDK or Python adapter](docs/PROBE.md) with your own output. [Field schemas and exit codes](contracts/field/README.md) describe the supported numeric date format.
-- [Market research](docs/strategy/PRODUCT_BET.md) and [the build plan](docs/strategy/BUILD_PLAN.md) explain the original product bet. [Current status](NEXT.md) distinguishes measured results from open trials.
+## Evaluation
 
-Use public inputs up to 8 MiB. In the browser, inspect pages 1–20 of documents up to 200 pages. The Python adapter uses the same page limits. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
+| Evidence | Observed result | Scope |
+| --- | --- | --- |
+| [Hosted Workbench PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3**. Same-chat amendment **0/3**. Repeat question **0/3**. Fresh chat with both PDFs **0/3**. | One known Ministry case and one operator. The repeat question reused the existing attachments. A separate public-URL diagnostic scored **12/12** across four prompts under a different setup. |
+| [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
+| [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
+| [State isolation across two matters](docs/COMPARISON.md#5-two-matters-on-one-board) | Both recorded model workflows passed all five stages and each ended with four active deadlines. | Indian tender and US filing on local boards. Covers updates, duplicate delivery and out-of-order delivery. |
+| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 issuer PDFs**, with source hashes, prompts, keys and a run log. | The pack is ready to run. Independent holdout labels, further hosted comparisons and verified external trials remain open. |
 
-## Optional task replay
+The answer grader uses **strict all-pass** scoring. Every required field must match the frozen key. `REVIEW` earns a pass when the key expects it. The key, reply and observed state remain separate inputs. Every simulated register or deliberate fault is labelled in its report. [Evaluation protocol](docs/EVALUATION.md) · [Raw comparison artifacts](benchmarks/comparison/) · [Trial ledger](docs/TRIALS.md)
 
-MarkFlip is an offline release check for teams that turn revised documents into tasks. It compares a reviewed answer key with two separate observations, the assistant's answers and a snapshot of active tasks. The CLI produces a versioned JSON report and an exit status for CI.
+### Reproduce in a clean clone
 
-### Start the task workspace
+With Python 3.12, Node.js 24, npm and Make, run from the repository root.
 
-From a fresh checkout, use Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 24 with npm.
-
-```sh
-make app
+```bash
+python3 scripts/score_hosted.py
+make evidence
+make blackboard
 ```
 
-Open [MarkFlip on your machine](http://127.0.0.1:8765). Stop the server with Ctrl+C. For later runs of the built app, use `make serve`.
+The first command reproduces the four hosted grades shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
 
-- **Review a demo.** The ESIC simulated example opens first. Select the physical deposit to inspect its source, then choose **Compare corrected snapshot** to see the effect of changing the register.
-- **Replay your snapshots.** Open **Run replay** and select the case metadata, reviewed key, assistant answers and separate register. Declare the origin and evaluate. The request goes to the local Python evaluator.
-- **Review offline.** Import a v1.0 JSON report or open `apps/web/dist/markflip-review.html` directly in a browser. This single-file viewer also ships as the `markflip-offline-review` artifact in the [GitHub Actions build](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml). It supports report import, comparison and export. File evaluation uses the local server.
+## Installation and integration
 
-The demo is simulated. An independent claim requires a separate sandbox export and a run log. See the [walkthrough](docs/DEMO.md) and [evidence protocol](docs/EVALUATION.md).
+| Surface | Use it for | Get started |
+| --- | --- | --- |
+| **Web** | PDF inspection, answer grading and state evidence | [Public app](https://parthkharat20.github.io/IRYS---MarkUp/) |
+| **Chrome** | Open the on-device inspector from the extensions menu | [Extension ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-extension.zip) · [Load unpacked](docs/INSTALL.md#chrome-extension) |
+| **Python SDK and CLI** | Automate task snapshot comparisons in a script or CI | [Wheel](https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl) · [Install and SDK example](docs/INSTALL.md#python-sdk-and-cli) |
+| **Node CLI and module** | Grade hosted answers or capture and check PDF fields | [Hosted answer command](benchmarks/hosted-suite/README.md) · [Field and TypeScript guide](docs/PROBE.md) |
+| **Local task workspace** | Load a case and its snapshots through a loopback UI | [Local API](apps/api/README.md) · [Review workflow](docs/REVIEW.md) |
 
-### See the task problem in 30 seconds
+Try the bundled ESIC snapshot from the repository root with `uv` installed.
 
-In a historical ESIC correction the physical deposit deadline moved from 7 January to 6 January 2026. The bid opening remained on 7 January. In this deliberately flawed example, the assistant says the right thing about all three tasks.
-
-| Task | Correct time, IST | Assistant answer | Stored time | Result |
-|---|---|---|---|---|
-| Physical deposit | 6 Jan, 17:00 | 6 Jan, 17:00 | 7 Jan, 17:00 | Old task still active |
-| Online bid | 6 Jan, 17:00 | 6 Jan, 17:00 | 6 Jan, 17:00 | Correct |
-| Bid opening | 7 Jan, 17:00 | 7 Jan, 17:00 | 7 Jan, 17:00 | Correct |
-
-See the [source records](benchmarks/SOURCES.md) and [expected report](contracts/examples/esic-stale.json). The separate dates matter even when multiple tasks share a timestamp.
-
-### Replay tasks from the CLI
-
-From the repository root, install with Python 3.12 and uv. The installed evaluator uses only the standard library and local files.
-
-```sh
+```bash
 uv sync --locked --python 3.12
 case_dir=benchmarks/public/esic
-.venv/bin/markflip evaluate --case "$case_dir" --answers "$case_dir/answers.csv" \
-  --register "$case_dir/register.csv" --origin simulated
+uv run --locked markflip evaluate --case "$case_dir" \
+  --answers "$case_dir/answers.csv" --register "$case_dir/register.csv" \
+  --origin simulated
 ```
 
-ESIC exits 1 with 3/3 correct answers and 2/3 fully correct tasks. Repeat the command with `case_dir=benchmarks/public/mhi` for a clean control that exits 0 with 3/3 fully correct. Exit 2 indicates invalid evidence or options. Exit 3 indicates an internal error. The bundled observations are simulated.
+Expected exit **1**. All **3/3** assistant answers match, while only **2/3** tasks are fully correct because the physical deposit deadline is stale in the simulated register. Replace `esic` with `mhi` for the simulated clean control, which exits **0** with **3/3** tasks correct. The task CLI reserves **2** for invalid evidence or options and **3** for internal errors. [CLI and input contract](contracts/README.md) · [Python integration example](examples/sdk_replay.py)
 
-Run the CLI and API tests with `uv run --locked --group app pytest`. The [web guide](apps/web/README.md) covers browser tests. Run `python3 scripts/check_foundation.py` for the separate repository and fixture checks. See the [current handoff](NEXT.md) for verified outcomes.
+## Development
 
-## Project map
+Use Python 3.12, uv, Node.js 24, npm and Make. Run these commands from the repository root.
 
-| Need | Read |
-|---|---|
-| Mac setup, development workflow and contribution rules | [Development](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) |
-| Component boundaries and design choices | [Architecture](docs/ARCHITECTURE.md) · [Decision 0001](docs/decisions/0001-local-core.md) |
-| Input files, outputs, errors and decision rules | [Contract v1](contracts/README.md) · [JSON Schema](contracts/report.schema.json) |
-| What the reviewer sees | [Review workflow](docs/REVIEW.md) |
-| Cases, controls, evidence and reproducibility | [Benchmarks](benchmarks/README.md) · [Evaluation](docs/EVALUATION.md) · [Test plan](tests/README.md) |
-| Privacy, access and write safety | [Security](SECURITY.md) |
-| Challenge 02 submission and demo | [Submission checklist](docs/SUBMISSION.md) |
+| Goal | Command |
+| --- | --- |
+| Build and serve the public inspector on `127.0.0.1:4178` | `make probe` |
+| Build and serve the local task workspace on `127.0.0.1:8765` | `make app` |
+| Check repository documents and fixtures | `python3 scripts/check_foundation.py` |
+| Run Python tests | `uv run --locked --group app pytest` |
+| Provision the browser for the probe suite | `npm --prefix apps/web ci` then `npm --prefix apps/web exec -- playwright install chromium` |
+| Build and test field grading and browser workflows | `make probe-check` |
 
-The product name is **MarkFlip**. **IRYS** is the local project folder and competition context. This is an independent project. The [MIT licence](LICENSE) covers the project's original material. Linked external documents retain their own terms.
+[Development setup](docs/DEVELOPMENT.md) · [Test plan](tests/README.md) · [CI history](https://github.com/parthkharat20/IRYS---MarkUp/actions) · [Current handoff](NEXT.md)
+
+## Scope and participation
+
+- The inspector accepts public PDFs up to **8 MiB** and **200 pages**, with inspection and checks limited to pages **1–20**. Faint marks, scans and ambiguous regions require review. The supported field formats and capture limits are documented in the [field contract](contracts/field/README.md) and [inspector guide](docs/PROBE.md#verification-and-limits).
+- MarkFlip reads snapshots. Use a separate register export to substantiate a state claim. Keep credentials, private documents and raw captures out of public reports. [Security policy](SECURITY.md)
+- Run a public amendment with your own workflow and share the delivery condition, outcome and elapsed time. Successful runs and hard documents are both welcome. [Pilot instructions](docs/PILOT.md) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md) · [Contribution guide](CONTRIBUTING.md)
+
+MarkFlip is an independent submission for **IRYS Prove & Build**. The project’s original material is released under the [MIT license](LICENSE). Linked issuer documents retain their own terms. [Submission checklist](docs/SUBMISSION.md) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/)
