@@ -1,8 +1,10 @@
 # The deadline moved. The answer moved to the wrong day.
 
-[Open the interactive demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Watch the 50-second demo](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
+[Open the interactive demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the narrated demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
 
 India’s Ministry of Heavy Industries moved a bid deadline to **10 November 2026, 16:00 IST**. In a hosted Irys Workbench Quick chat, the original notice passed **3/3**. After the addendum was attached, Irys answered **11 November at 16:00** for the bid, requested review for technical opening and put internal review one day late. The same question in that chat produced the same values. Both post-amendment answers scored **0/3**.
+
+The narrated film uses cropped captures of the saved Workbench chat, page 1 of the issuer addendum, and the MarkFlip browser app. Animated outlines identify the relevant dates. The dashboard captures show the actual responses and exclude account details. [Video transcript and credits](HOSTED-VIDEO.md)
 
 ## Walkthrough · about 90 seconds
 

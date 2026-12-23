@@ -1,6 +1,6 @@
 # IRYS Prove & Build · Challenge 02
 
-[Hosted demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [50-second video](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
+[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Narrated MP4](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
 
 ## Submission pitch
 
@@ -43,7 +43,7 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 ## Before filing
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
-- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
+- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The narrated MP4 is on the project site. Confirm the required video platform before filing.
 - [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run scored 0/3. In the separate sequential chat, the original passed 3/3 and the amendment and identical repeat question each scored 0/3. These runs cannot diagnose the cause. File redelivery, in-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
 - The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.

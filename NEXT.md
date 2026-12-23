@@ -2,6 +2,7 @@
 
 ## Hosted access and pilot recruitment · 23 December 2026
 
+- The [78-second narrated MP4](docs/markflip-demo.mp4) uses cropped Workbench captures, the actual issuer rows and animated highlights. The [transcript and credits](docs/HOSTED-VIDEO.md) identify the Brag workflow, narration and licensed music. The previous silent recording remains available.
 - The judge walkthrough now opens with the observed hosted deadline mismatch. The [judge guide](docs/HOSTED-DEMO.md) gives the issuer PDFs, exact prompt, frozen key and offline regrading command. The mobile and desktop browser suite passed all 16 tests, including the hosted stages and evidence download.
 - Published the [hosted results on X](https://x.com/ParthK70372/status/2135596236447355317). The [captioned 50-second video](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) starts with the hosted result and closes with the separate scripted memory control.
 - After trial activation, [hosted Irys Workbench](docs/HOSTED-IRYS.md#observed-hosted-result) returned 12/12 correct deadline values across four public-URL prompts. The questions share one known development case. Chrome blocked PDF attachment. There was no in-place document replacement or independent task export.

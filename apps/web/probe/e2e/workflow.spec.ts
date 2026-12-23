@@ -18,7 +18,7 @@ async function save(page: Page, name: string) {
 
 test('tender demo compares and exports reports from separate simulated registers', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 810 })
-  await page.goto('/#tender-audit')
+  await page.goto('./#tender-audit')
   await expect(page.getByRole('heading', { name: 'Deadline reconciliation' })).toBeVisible()
   await expect(page.getByText(/Simulated task register/)).toBeVisible()
   await expect(page.getByRole('status')).toContainText('2/3 tasks match')
@@ -46,7 +46,7 @@ test('tender demo compares and exports reports from separate simulated registers
 
 if (process.env.MARKFLIP_TENDER_PDFS) {
   test('inspects four issuer notices including the first page of a long PDF', async ({ page }) => {
-    await page.goto('/#inspector')
+    await page.goto('./#inspector')
     const deadlines = { barc: '27-02-2026', bmc: '01.01.2026', wb: '16/11/2018' }
     for (const [name, source] of Object.entries(tenderSources)) {
       const path = process.env.MARKFLIP_TENDER_PDFS + '/' + name + '.pdf'
@@ -69,7 +69,7 @@ if (process.env.MARKFLIP_TENDER_PDFS) {
 }
 
 test('recorded extractions fail then pass on one frozen sample test', async ({ page }) => {
-  await page.goto('/#inspector')
+  await page.goto('./#inspector')
   await expect(page.locator('.paper .strike')).toHaveCount(1)
   await page.getByText(/Use the sample/).click()
   await page.getByRole('button', { name: /Plain text/ }).click()
@@ -100,7 +100,7 @@ test('recorded extractions fail then pass on one frozen sample test', async ({ p
 })
 
 test('keyboard review, download, reload, paste, mismatch and clear', async ({ page }) => {
-  await page.goto('/#inspector')
+  await page.goto('./#inspector')
   const label = page.getByLabel('Field name')
   await label.focus()
   await page.keyboard.type('Delivery date')
@@ -133,7 +133,7 @@ test('keyboard review, download, reload, paste, mismatch and clear', async ({ pa
 
 test('mobile layout and computed blind challenge', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 810 })
-  await page.goto('/#challenge')
+  await page.goto('./#challenge')
   await expect(page.getByText('Which number is still in effect?')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await expect(page.locator('.trio')).toHaveCount(0)
@@ -150,8 +150,9 @@ test('mobile layout and computed blind challenge', async ({ page }) => {
 
 test('hosted result opens first and exposes actual answers and rerun inputs', async ({page}) => {
   await page.setViewportSize({width:375,height:810})
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByRole('heading', {name:/bid was due 10 November/})).toBeVisible()
+  await expect(page.getByRole('link', {name:'Watch the narrated demo'})).toHaveAttribute('href','./markflip-demo.mp4')
   await expect(page.getByRole('status')).toContainText('0/3')
   const bid = page.getByRole('row').filter({hasText:'Bid submission'})
   await expect(bid).toContainText('2026-11-10 16:00')
@@ -167,7 +168,7 @@ test('hosted result opens first and exposes actual answers and rerun inputs', as
 })
 
 test('replays real MCP read-backs separately from scripted append and exports trace', async ({page}) => {
-  await page.goto('/#evidence')
+  await page.goto('./#evidence')
   const status = page.getByRole('status')
   await expect(status).toContainText('PASS')
   await page.getByRole('button', {name:'Fresh', exact:true}).click()
@@ -206,7 +207,7 @@ test('replays real MCP read-backs separately from scripted append and exports tr
 })
 
 test('two matters retain distinct date precision on both boards and preserve prior history', async ({page}) => {
-  await page.goto('/#evidence')
+  await page.goto('./#evidence')
   await expect(page.getByText(/unsegmented_extraction/).first()).toBeVisible()
   await expect(page.getByText(/blank_page/).first()).toBeVisible()
   await expect(page.getByText('Report a trial on GitHub')).toHaveAttribute('href', /issues\/new\?template=trial.md$/)
@@ -228,7 +229,7 @@ test('two matters retain distinct date precision on both boards and preserve pri
 
 if (process.env.MARKFLIP_FILING_PDFS) {
   test('US Federal Register notices render on the public inspector', async ({page}) => {
-    await page.goto('/#inspector')
+    await page.goto('./#inspector')
     for (const [name, hash, pages] of [
       ['1', 'bf146680d176d029138cb749da8095c306c48a152097be76c0bf4a910b8d775e', '44'],
       ['2', 'd0c8f22801d3de7ff2ab1a9ba0881a9cc2f225d6d335eafa146ea91fc882b4ad', '1'],
@@ -244,7 +245,7 @@ if (process.env.MARKFLIP_FILING_PDFS) {
 }
 
 test('checks local files, clears old verdict and rejects duplicate keys without upload', async ({page, context}) => {
-  await page.goto('/#evidence')
+  await page.goto('./#evidence')
   await page.getByText('Check your own Blackboard export').click()
   const calls: string[] = []
   await context.route('**/*', async route => {
@@ -278,7 +279,7 @@ test('checks local files, clears old verdict and rejects duplicate keys without 
 })
 
 test('an uncertain region never approves itself', async ({ page }) => {
-  await page.goto('/#inspector')
+  await page.goto('./#inspector')
   await page.getByText('Mark a region').click()
   await page.getByPlaceholder('DD-MM-YYYY').fill('39-04-2027')
   await expect(page.getByText('Add date')).toBeDisabled()

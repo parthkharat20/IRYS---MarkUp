@@ -14,6 +14,8 @@ Open the [public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspec
 
 ## Local and hosted builds
 
+The production app uses GitHub Pages with the [publish workflow](../.github/workflows/pages.yml). Repository Settings → Pages uses **GitHub Actions** as its source. The workflow builds the same static Vite output under the project path. The existing Sites link stays available. A custom domain can be connected after its owner supplies the domain and configures DNS. Use the [GitHub Pages address](https://parthkharat20.github.io/IRYS---MarkUp/) for the latest public build.
+
 For an optional local copy use Node 24, npm, Python 3.12 and Make. Run `make probe` and open [the local inspector](http://127.0.0.1:4178/#inspector). After the first build, use `npm --prefix apps/web run probe:serve`. The PDF worker needs an HTTP origin. The build uses the Python standard library to assemble a public, allowlisted replay archive.
 
 The public deployment is a static snapshot of `apps/web/probe/dist/` from `make probe-build`. GitHub Actions tests and packages the artifact. A push alone does not update the public site. For a release, publish the contents of that directory to the existing MarkFlip site, including its worker, fonts, CMaps, decoder assets, fictional controls and notices. Do not publish the checkout, raw captures or local API. The build embeds a document content security policy and a no-referrer policy. Apply the [full headers](../apps/web/probe/vite.config.ts) where the host supports them. The browser cannot enforce frame-ancestor restrictions from a meta element.
