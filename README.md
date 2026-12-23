@@ -1,6 +1,6 @@
 # MarkFlip
 
-**[Replay the hosted Irys result](https://markflip.suregiraffe512.chatgpt.site/#hosted)** · [Reproduce it](docs/HOSTED-DEMO.md) · [Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Watch the local replay](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Download the local replay kit](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
+**[Replay the hosted Irys result](https://markflip.suregiraffe512.chatgpt.site/#hosted)** · [Watch the 50-second demo](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) · [Reproduce it](docs/HOSTED-DEMO.md) · [Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Download the local replay kit](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
 
 **The bid was due 10 November. Hosted Irys answered 11 November.** The original notice passed all three deadline checks. The amendment and repeated question each scored 0/3 in the same Workbench Quick chat. The two issuer PDFs, prompt, reviewed dates and raw answer values are available for reruns. [Hosted findings](docs/HOSTED-IRYS.md)
 

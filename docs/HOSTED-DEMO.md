@@ -1,6 +1,6 @@
 # The deadline moved. The answer moved to the wrong day.
 
-[Open the interactive demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
+[Open the interactive demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Watch the 50-second demo](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
 
 India’s Ministry of Heavy Industries moved a bid deadline to **10 November 2026, 16:00 IST**. In a hosted Irys Workbench Quick chat, the original notice passed **3/3**. After the addendum was attached, Irys answered **11 November at 16:00** for the bid, requested review for technical opening and put internal review one day late. The same question in that chat produced the same values. Both post-amendment answers scored **0/3**.
 

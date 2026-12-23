@@ -33,6 +33,7 @@ export function Hosted() {
           event.preventDefault()
           document.getElementById('hosted-reproduce')?.scrollIntoView()
         }}>Reproduce the test</a>
+        <a href="./hosted-walkthrough.webm">Watch the 50-second demo</a>
         <a href={root + 'docs/HOSTED-IRYS.md#observed-hosted-result'}>Read the evidence</a>
       </div>
     </div>

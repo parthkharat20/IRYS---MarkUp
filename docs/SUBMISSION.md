@@ -1,6 +1,6 @@
 # IRYS Prove & Build · Challenge 02
 
-[Hosted demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Supplementary local video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
+[Hosted demo](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [50-second video](https://markflip.suregiraffe512.chatgpt.site/hosted-walkthrough.webm) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
 
 ## Submission pitch
 
@@ -31,6 +31,8 @@ Invite a bid-automation engineer and a coordinator to use a public revision with
 **[Published X recruitment post](https://x.com/ParthK70372/status/2135591495097098302)**
 
 The post opens with “3 correct answers. 6 active deadlines.” It identifies the deliberate fault in the local replay and invites readers to try the three-minute pilot. A post view does not count as a trial.
+
+The [hosted results post](https://x.com/ParthK70372/status/2135596236447355317) reports the original, amendment and repeat grades and links to the judge rerun.
 
 **Hack2skill community invitation draft**
 

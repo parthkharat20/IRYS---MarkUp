@@ -54,6 +54,8 @@ export default defineConfig({
         }
         this.emitFile({type:'asset', fileName:'walkthrough.mp4',
           source:readFileSync(new URL('../../../docs/walkthrough.mp4', import.meta.url))})
+        this.emitFile({type:'asset', fileName:'hosted-walkthrough.webm',
+          source:readFileSync(new URL('../../../docs/hosted-walkthrough.webm', import.meta.url))})
         const licenses = ['react', 'react-dom', 'scheduler', 'ajv', 'lucide-react',
           '@fontsource-variable/inter', '@fontsource-variable/space-grotesk',
           'pdfjs-dist', 'pdfjs-dist/cmaps'].map(name => name + '/LICENSE')
