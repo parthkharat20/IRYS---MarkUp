@@ -1,6 +1,6 @@
 # IRYS Prove & Build · Challenge 02
 
-[Blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Source](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction guide](COMPARISON.md)
+[Blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Video](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Two-page empirical brief](MarkFlip-evidence.pdf) · [Source](https://github.com/parthkharat20/IRYS---MarkUp) · [Reproduction guide](COMPARISON.md)
 
 ## Submission pitch
 

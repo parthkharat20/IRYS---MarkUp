@@ -1,6 +1,6 @@
 # MarkFlip
 
-**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Download the standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
+**[Take the blind test](https://markflip.suregiraffe512.chatgpt.site/#challenge)** · [Replay the agent’s memory](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Watch the walkthrough](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Two-page results brief](docs/MarkFlip-evidence.pdf) · [Download the standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip)
 
 **When a deadline moves, did the old one stay active?**
 
