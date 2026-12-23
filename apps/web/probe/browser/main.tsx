@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CircleHelp, FileUp, Fingerprint, LockKeyhole, ShieldCheck, Upload, X } from 'lucide-react'
 import '@fontsource-variable/inter'
@@ -11,14 +11,17 @@ import { sha256 } from '../core/index'
 import { Review } from './Review'
 import { PageCanvas } from './DocumentPane'
 import { TenderDemo } from './TenderDemo'
-import { Evidence } from './Evidence'
+import './evidence.css'
+
+const Evidence = lazy(async () => ({default: (await import('./Evidence')).Evidence}))
 
 function route() {
   switch (location.hash) {
     case '#challenge': return 'challenge'
     case '#evidence': return 'evidence'
     case '#tender-audit': return 'tender'
-    default: return 'inspector'
+    case '#inspector': return 'inspector'
+    default: return 'challenge'
   }
 }
 
@@ -43,11 +46,22 @@ function Challenge() {
   if (!pages.length) return <p role="status">Reading three fictional pages…</p>
   const same = pages.every((page) => page.text === pages[0].text)
   return (
+    <article className="proof landing">
+    <div className="proof-intro">
+      <span>MARKFLIP · DOCUMENT AGENT TESTING</span>
+      <h1>Did your agent retire the old deadline?</h1>
+      <p>Try a 15-second reading test. Then check what an agent saved after a real amendment.</p>
+      <div className="row">
+        <a href="#evidence">See the recorded runs</a>
+        <a href="#inspector">Check a PDF</a>
+        <a href="./walkthrough.mp4">Watch demo</a>
+      </div>
+    </div>
     <section className="challenge panel">
       <span className="tag">Fictional control · Case 07</span>
       <h2>Which number is still in effect?</h2>
       <p>
-        Here’s what PDF.js extracted from the first page. Make a choice before looking at the original.
+        Choose from the extracted text, then see the original pages.
       </p>
       <pre>{pages[0].text}</pre>
       <div className="row">
@@ -65,6 +79,8 @@ function Challenge() {
         <div aria-live="polite">
           <h3>{same ? 'Identical text, different answers' : 'These extractions differ'}</h3>
           <p>
+            {same && (choice === 'Can’t tell' ? 'Right. The text alone cannot tell you. ' :
+              'The text alone cannot establish that. ')}
             The first document keeps 72. Moving the strike changes the second answer to 24. A cosmetic
             edit on the third page leaves 72 in effect.
           </p>
@@ -88,6 +104,7 @@ function Challenge() {
         </div>
       )}
     </section>
+    </article>
   )
 }
 
@@ -272,7 +289,7 @@ function App() {
           </footer>
         </div>
         {workspace === 'challenge' && <Challenge />}
-        {workspace === 'evidence' && <Evidence />}
+        {workspace === 'evidence' && <Suspense fallback={<p>Loading recorded runs…</p>}><Evidence /></Suspense>}
         {workspace === 'tender' && <TenderDemo openInspector={inspector} />}
       </main>
       <dialog ref={help}>

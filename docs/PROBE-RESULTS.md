@@ -1,6 +1,6 @@
 # PDF inspector · measured results
 
-22 December 2026 · [Public inspector](https://markflip.suregiraffe512.chatgpt.site/) · [Reproduction guide](PROBE.md)
+22 December 2026 · [Public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) · [Reproduction guide](PROBE.md)
 
 ## Public deployment check
 

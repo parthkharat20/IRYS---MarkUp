@@ -57,8 +57,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv[2] === 'new') {
     console.log(await sandbox())
   } else {
+    const start = performance.now()
     const result = await call(root, batch && JSON.parse(batch))
-    const log = {write: batch ? JSON.parse(batch) : null, ...result}
+    const durationMs = Math.round(performance.now() - start)
+    const state = JSON.parse(await readFile(join(root, '.blackboard', result.id, 'state.json'), 'utf8'))
+    const log = {write: batch ? JSON.parse(batch) : null, ...result, durationMs,
+      disk: state.entries, updated: state.updated_at}
     await writeFile(join(root, Date.now() + '.json'), JSON.stringify(log) + '\n', {flag: 'wx'})
     console.log(JSON.stringify(result))
   }

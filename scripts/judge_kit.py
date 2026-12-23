@@ -12,6 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "LICENSE",
     "apps/web/probe/core/blackboard.ts",
+    "contracts/trace.schema.json",
+    "contracts/report.schema.json",
+    "contracts/field/assertion.schema.json",
+    "contracts/field/observation.schema.json",
+    "contracts/field/result.schema.json",
     "benchmarks/public/mhi/key.csv",
     "benchmarks/visual/SHA256SUMS",
     "examples/comparison/score.py",
@@ -27,7 +32,8 @@ FILES = [
 EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
 fcc-text.json fields.json fresh-events.json fresh.json manifest.json observations.json
 pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json
-text.json""".split()
+stream-brief.txt stream-images.json stream-plan.json stream-keys.json stream-sol-events.json stream-sol.json
+stream-terra-events.json stream-terra.json text.json""".split()
 
 
 def read(name: str) -> bytes:

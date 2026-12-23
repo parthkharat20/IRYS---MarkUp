@@ -4,7 +4,7 @@
 
 ## First minute
 
-Open the [public inspector](https://markflip.suregiraffe512.chatgpt.site/) in a modern browser with JavaScript and workers enabled. No account or installation is needed. Start with the fictional example or choose a public PDF. Your selected document and imported observations are read inside the browser.
+Open the [public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) in a modern browser with JavaScript and workers enabled. No account or installation is needed. Start with the fictional example or choose a public PDF. Your selected document and imported observations are read inside the browser.
 
 1. Compare the crossed-out April date on the fictional notice with PDF.js plain text. The amber highlight is a visual suggestion.
 2. Pick **Use the sample’s reviewed test**. Check the crops. Click **1 · Plain text**, then **2 · Preserve marks**. Both observations were produced locally by the Python adapter on the same file. The review is synthetic. The inspector computes the results on demand.
@@ -14,7 +14,7 @@ Open the [public inspector](https://markflip.suregiraffe512.chatgpt.site/) in a 
 
 ## Local and hosted builds
 
-For an optional local copy use Node 24, npm, Python 3.12 and Make. Run `make probe` and open [the local inspector](http://127.0.0.1:4178/). After the first build, use `npm --prefix apps/web run probe:serve`. The PDF worker needs an HTTP origin. The build uses the Python standard library to assemble a public, allowlisted replay archive.
+For an optional local copy use Node 24, npm, Python 3.12 and Make. Run `make probe` and open [the local inspector](http://127.0.0.1:4178/#inspector). After the first build, use `npm --prefix apps/web run probe:serve`. The PDF worker needs an HTTP origin. The build uses the Python standard library to assemble a public, allowlisted replay archive.
 
 The public deployment is a static snapshot of `apps/web/probe/dist/` from `make probe-build`. GitHub Actions tests and packages the artifact. A push alone does not update the public site. For a release, publish the contents of that directory to the existing MarkFlip site, including its worker, fonts, CMaps, decoder assets, fictional controls and notices. Do not publish the checkout, raw captures or local API. The build embeds a document content security policy and a no-referrer policy. Apply the [full headers](../apps/web/probe/vite.config.ts) where the host supports them. The browser cannot enforce frame-ancestor restrictions from a meta element.
 
@@ -40,7 +40,7 @@ node apps/web/probe/build/cli/main.js check --pdf source.pdf \
   --assertion reviewed.json --observation observed.json --ci
 ```
 
-For an alternative extraction, add `--preserve-strikes` and direct stdout to a fresh file. Or run both commands together with a new private output directory
+Use `--fold-whitespace` to compare complete row labels with runs of whitespace collapsed. Duplicate matches require review. For an alternative extraction, add `--preserve-strikes` and direct stdout to a fresh file. Or run both commands together with a new private output directory
 
 ```sh
 mkdir -p .local/runs
@@ -76,4 +76,4 @@ make probe-check
 
 The production build serves static assets, including an isolated module worker. Use the [preview headers](../apps/web/probe/vite.config.ts) on any deployment and keep resource paths and worker MIME types intact. No page content is interpreted as HTML, no interactive annotation layer is attached and files stay in memory unless the user explicitly copies or exports data. The help link opens GitHub only on request.
 
-Use public test material. The browser accepts PDFs up to 8 MiB and 200 pages, with individual checks limited to pages 1–20. Rendering is capped at 4 million pixels, 10 seconds per page, 4,000 text items, 64 KiB per text preview or JSON input and a 16,384-character field. The Python adapter still accepts documents up to 20 pages and has additional process and complexity limits. A browser worker cannot guarantee a hard memory cap. Ink hints are heuristic. They can miss faint, rotated, scanned, annotated or fragmented dates. The adapter covers upright words crossed by short horizontal lines or filled rectangles. Text alone cannot demonstrate a downstream model error. Image-only pages need manual review or a separately evaluated OCR pipeline.
+Use public test material. The browser accepts PDFs up to 8 MiB and 200 pages, with individual checks limited to pages 1–20. Rendering is capped at 4 million pixels, 10 seconds per page, 4,000 text items, 64 KiB per text preview or JSON input and a 16,384-character field. The Python adapter accepts documents up to 200 pages with selection restricted to pages 1–20 and has additional process and complexity limits. A browser worker cannot guarantee a hard memory cap. Ink hints are heuristic. They can miss faint, rotated, scanned, annotated or fragmented dates. The adapter covers upright words crossed by short horizontal lines or filled rectangles. Text alone cannot demonstrate a downstream model error. Image-only pages need manual review or a separately evaluated OCR pipeline.

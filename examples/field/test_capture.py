@@ -109,6 +109,16 @@ def test_neutral_mapping_preserves_both_values_and_declines_duplicates(schedule:
     assert outside_column["mapping"] == "missing"
 
 
+def test_wrapped_labels_are_opt_in_and_require_unique_matches(schedule: Path) -> None:
+    assert observe(schedule, "Permit\n Deadline")["mapping"] == "missing"
+    folded = observe(schedule, "Permit\n Deadline", "--fold-whitespace")
+    exact = observe(schedule, "Permit Deadline")
+    assert folded["mapping"] == "unique" and folded["text"] == exact["text"]
+    assert folded["configSha256"] != exact["configSha256"]
+    assert observe(schedule, "Repeated\nLabel", "--fold-whitespace")["mapping"] == "ambiguous"
+    assert observe(schedule, "Permit", "--fold-whitespace")["mapping"] == "missing"
+
+
 def test_only_short_stroke_crossing_text_marks_deletion(schedule: Path) -> None:
     changed = observe(schedule, "Permit Deadline", "--preserve-strikes")
     assert (changed["mapping"], changed["text"]) == ("unique", "~~21-04-2027~~\n14-04-2027")
@@ -145,7 +155,10 @@ def test_page_and_resource_errors_emit_no_observation(tmp_path: Path, schedule: 
     with oversized.open("wb") as handle:
         handle.truncate(8 * 1024 * 1024 + 1)
     many_pages = tmp_path / "long.pdf"
-    write_pdf(many_pages, "", pages=21)
+    write_pdf(many_pages, "", pages=200)
+    assert observe(many_pages, "Deposit", "--page", "20")["mapping"] == "no-text"
+    assert invoke(many_pages, "Deposit", "--page", "21").returncode == 2
+    write_pdf(many_pages, "", pages=201)
     corrupt = tmp_path / "broken.pdf"
     corrupt.write_bytes(b"%PDF-1.4\nprivate-looking data")
     for pdf, options in [

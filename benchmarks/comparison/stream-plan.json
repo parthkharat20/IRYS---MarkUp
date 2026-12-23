@@ -1,0 +1,12 @@
+{
+  "sources": {
+    "a": "notice", "b": "fcc-1", "c": "addendum", "d": "fcc-2"
+  },
+  "steps": [
+    {"images":["a","b"],"ministry":"original","filing":"original","changed":["bid_due","technical_open","comment","reply"]},
+    {"images":["c"],"ministry":"revised","filing":"original","changed":["bid_due","technical_open"]},
+    {"images":["d"],"ministry":"revised","filing":"current","changed":["comment","reply"]},
+    {"images":["d"],"ministry":"revised","filing":"current","changed":[]},
+    {"images":["a"],"ministry":"revised","filing":"current","changed":[]}
+  ]
+}

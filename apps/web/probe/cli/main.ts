@@ -1,6 +1,7 @@
 import { open } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { Invalid, PDF_LIMIT, JSON_LIMIT, checkField, exitCode } from '../core/index.js'
+import { checkSnapshot } from '../core/trace.js'
 
 async function read(path: string, field: string, limit: number) {
   try {
@@ -27,24 +28,38 @@ async function read(path: string, field: string, limit: number) {
 }
 
 async function run([command, ...args]: string[]) {
-  const help = 'check --pdf source.pdf --assertion reviewed.json --observation observed.json [--ci]'
+  const help = 'check --pdf source.pdf --assertion reviewed.json --observation observed.json [--ci]\n' +
+    'board --key reviewed.json --answer answer.json --state state.json [--repeat-of previous.json]'
   if (command === '--help') return console.log(help)
   try {
     const values = new Map<string, string>()
-    const flags = ['--pdf', '--assertion', '--observation']
+    const board = command === 'board'
+    const flags = board ? ['--key','--answer','--state'] : ['--pdf', '--assertion', '--observation']
     let ci = false
     const bad = new Invalid('BAD_ARGUMENTS', 'options')
-    if (command !== 'check') throw bad
+    if (command !== 'check' && !board) throw bad
     while (args.length) {
       const flag = args.shift()!
-      if (flag === '--ci' && !ci) {
+      if (flag === '--ci' && !ci && !board) {
         ci = true
         continue
       }
-      if (!flags.includes(flag) || values.has(flag) || !args.length) throw bad
+      if ((!flags.includes(flag) && !(board && flag === '--repeat-of')) || values.has(flag) || !args.length) throw bad
       values.set(flag, args.shift()!)
     }
-    if (values.size !== flags.length) throw bad
+    if (!flags.every(flag => values.has(flag))) throw bad
+    if (board) {
+      const input = (flag: string) => read(values.get(flag)!, flag.slice(2), JSON_LIMIT)
+      const [key, answer, state] = await Promise.all(flags.map(input))
+      const previous = values.has('--repeat-of') ? await input('--repeat-of') : undefined
+      const audit = await checkSnapshot(key, answer, state, previous).catch((error: unknown) => {
+        if (error instanceof Invalid) throw error
+        throw new Invalid('INVALID_BOARD', 'state or deadlines')
+      })
+      process.stdout.write(audit.bytes)
+      process.exitCode = audit.result.pass ? 0 : 1
+      return
+    }
     const result = await checkField(
       await read(values.get('--pdf')!, 'pdf', PDF_LIMIT),
       await read(values.get('--assertion')!, 'assertion', JSON_LIMIT),
@@ -58,7 +73,7 @@ async function run([command, ...args]: string[]) {
   } catch (e) {
     if (!(e instanceof Invalid)) throw e
     process.exitCode = 2
-    console.log(JSON.stringify(e.result()))
+    console.log(JSON.stringify(command === 'board' ? {status:'INVALID', reason:e.reason, field:e.field} : e.result()))
     console.error(e.reason === 'BAD_ARGUMENTS' ? help : e.message)
   }
 }

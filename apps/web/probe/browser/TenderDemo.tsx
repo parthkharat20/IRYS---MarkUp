@@ -4,6 +4,8 @@ import reviewed from '../../../../benchmarks/tender-audit/barc-register-reviewed
 import initialFile from '../../../../benchmarks/tender-audit/barc-register.json?url'
 import reviewedFile from '../../../../benchmarks/tender-audit/barc-register-reviewed.json?url'
 import sources from '../../../../benchmarks/tender-audit/sources.json'
+import {traceBytes} from '../core/trace'
+import {download} from './files'
 
 const guide = './tender-guide.txt'
 const labels: Record<string, string> = {
@@ -71,6 +73,8 @@ export function TenderDemo({ openInspector }: { openInspector: () => void }) {
             : 'The physical deposit still says 20 February. The notice moved it to 27 February at 14:00. The online bid and technical opening already match.'}
         </p>
         <a href={after ? reviewedFile : initialFile} download>Download this audit report</a>
+        <button className="secondary" onClick={() => download(
+          traceBytes('register', {result:report}), 'register-trace.json')}>Save register trace</button>
       </section>
       <div className="tender-next">
         <section className="panel">

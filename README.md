@@ -8,13 +8,19 @@ MarkFlip helps teams building document agents check a revision at three points. 
 
 On a public Ministry amendment, two plain table cells lost their cancellation marks. Both model readers still got the dates right. The agent retired all three old deadlines on the local Irys Blackboard and skipped a repeated write. A deliberately faulty script reused the correct dates and left six active entries, then nine. MarkFlip flagged the conflicts. The task-register walkthrough uses a [separate simulation](docs/TENDER-AUDIT.md).
 
+**Two matters on one board.** We delivered an Indian tender and a US filing, amended each, repeated the filing update and delivered the older tender again. Both models passed all five stages. Four active deadlines remained. The trial checks date precision, conflicting values, lost history and unnecessary writes. [See the recordings and limits](docs/COMPARISON.md#5-two-matters-on-one-board).
+
 Run **`make evidence`** to regrade the saved responses offline or **`make blackboard`** to replay the tool calls on new local boards with Node 24, npm, Make and Python 3.12. [Method, results, limitations and input files](docs/COMPARISON.md) · [Raw outputs](benchmarks/comparison/) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md)
 
 These are single-operator development cases. Hosted Irys Workbench, independent task exports and customer adoption remain unverified.
 
+## Check a workflow before releasing it
+
+Open [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence) and choose **Check your own Blackboard export**. Load the reviewed key, a separate answer and a saved state. After replaying the same notice, add the earlier board under **Before repeat**. A silently recreated entry fails even if it has the correct date. The files stay local. [JSON examples and command line](docs/COMPARISON.md#check-your-own-board).
+
 ## Try the public inspector
 
-Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Select **Open PDF** to inspect a public file on your device, or try **Blind challenge** to see how identical text can conceal different answers.
+Open the [inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector). Choose **Use the sample’s reviewed test**, then **1 · Plain text** and **2 · Preserve marks**. These are actual local extractions of a fictional notice. Select **Open PDF** to inspect a public file on your device, or try **Blind challenge** to see how identical text can conceal different answers.
 
 The hosted inspector runs in your browser. Your selected PDF stays on your device. The CLI, capture adapter and original task workspace are optional developer tools.
 
@@ -26,7 +32,7 @@ From the repository root with Node.js 24, npm, Python 3.12 and Make
 make probe
 ```
 
-Open [MarkFlip on your machine](http://127.0.0.1:4178/).
+Open the [local inspector](http://127.0.0.1:4178/#inspector).
 
 On a real Ministry amendment, two revised fields failed plain extraction and passed with strike preservation. One unchanged field passed in both modes. An image-only page in a separate highways notice required review. These were two known development documents.
 
@@ -34,7 +40,7 @@ On a real Ministry amendment, two revised fields failed plain extraction and pas
 - [Use the CLI, SDK or Python adapter](docs/PROBE.md) with your own output. [Field schemas and exit codes](contracts/field/README.md) describe the supported numeric date format.
 - [Market research](docs/strategy/PRODUCT_BET.md) and [the build plan](docs/strategy/BUILD_PLAN.md) explain the original product bet. [Current status](NEXT.md) distinguishes measured results from open trials.
 
-Use public inputs up to 8 MiB. In the browser, inspect pages 1–20 of documents up to 200 pages. The Python capture adapter accepts documents up to 20 pages. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
+Use public inputs up to 8 MiB. In the browser, inspect pages 1–20 of documents up to 200 pages. The Python adapter uses the same page limits. Automatic suggestions need human confirmation. A field check cannot prove that an AI answered correctly or updated a task.
 
 ## Optional task replay
 

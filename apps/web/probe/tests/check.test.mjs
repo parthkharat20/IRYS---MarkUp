@@ -226,3 +226,28 @@ test('CLI reports real process exit codes and JSON', () => {
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('board CLI checks an independent export and detects a rewrite after repeat delivery', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'board-check-'))
+  try {
+    const cli = fileURLToPath(new URL('../build/cli/main.js', import.meta.url))
+    const run = (...options) => spawnSync(process.execPath, [cli, 'board', '--key', 'key.json',
+      '--answer', 'answer.json', '--state', 'state.json', ...options], {cwd:dir, encoding:'utf8'})
+    const date = '2027-03-15'
+    for (const name of ['key.json','answer.json']) writeFileSync(join(dir,name),serialize({reply:date}))
+    const board = id => serialize({entries:[{id, label:'reply', status:'active', content:date,
+      source:{evidence:'do not export this note'}}]})
+    writeFileSync(join(dir,'state.json'),board('e2'))
+    writeFileSync(join(dir,'prior.json'),board('e1'))
+    const single = run()
+    assert.equal(single.status,0,single.stderr)
+    assert.equal(single.stdout.includes('do not export'),false)
+    const repeat = run('--repeat-of','prior.json')
+    assert.equal(repeat.status,1,repeat.stderr)
+    assert.ok(JSON.parse(repeat.stdout).result.tasks[0].findings.includes('UNEXPECTED_WRITE'))
+    writeFileSync(join(dir,'answer.json'),'{"reply":"REVIEW","reply":"2027-03-15"}')
+    assert.equal(run().status,2)
+  } finally {
+    rmSync(dir, {recursive:true, force:true})
+  }
+})

@@ -22,7 +22,8 @@ if TYPE_CHECKING:
     from pdfplumber.page import Page
 
 MAX_PDF_BYTES = 8 * 1024 * 1024
-MAX_PAGES = 20
+MAX_PAGES = 200
+MAX_SELECTED_PAGE = 20
 MAX_PAGE_POINTS = 3000
 MAX_CHARACTERS = 20_000
 MAX_EDGES = 2_000
@@ -147,6 +148,10 @@ def extract(source: bytes, config: dict[str, Any]) -> dict[str, Any]:
 
     page_number, label, column = (config[key] for key in ("page", "row", "column"))
     strikes = config["preserveStrikes"]
+    fold = config.get("foldWhitespace", False)
+    selector = "whitespace-cell-label/v1" if fold else SELECTOR_VERSION
+    if fold:
+        label = " ".join(label.split())
     raw = None
     text = ""
     mapping: Mapping = "no-text"
@@ -154,7 +159,7 @@ def extract(source: bytes, config: dict[str, Any]) -> dict[str, Any]:
         if pdf.doc.encryption is not None:
             raise CaptureError("encrypted PDFs are unsupported")
         if len(pdf.pages) > MAX_PAGES:
-            raise CaptureError("PDF exceeds the 20 page limit")
+            raise CaptureError("PDF exceeds the 200 page limit")
         if page_number > len(pdf.pages):
             raise CaptureError("requested page is outside the PDF")
         page = pdf.pages[page_number - 1]
@@ -176,7 +181,8 @@ def extract(source: bytes, config: dict[str, Any]) -> dict[str, Any]:
                 rows = table.extract()
                 tables.append(rows)
                 for row_index, (row, geometry) in enumerate(zip(rows, table.rows, strict=True)):
-                    if label in row:
+                    cells = [" ".join((cell or "").split()) for cell in row] if fold else row
+                    if label in cells:
                         box = geometry.cells[column - 1] if column <= len(row) else None
                         value = row[column - 1] if column <= len(row) else None
                         matches.append((table_index, row_index, box, value))
@@ -195,7 +201,7 @@ def extract(source: bytes, config: dict[str, Any]) -> dict[str, Any]:
 
         if config["keepRaw"]:
             raw = {
-                "selectorVersion": SELECTOR_VERSION,
+                "selectorVersion": selector,
                 "pageText": page.extract_text(),
                 "tables": tables,
                 "matches": matches,
@@ -207,7 +213,7 @@ def extract(source: bytes, config: dict[str, Any]) -> dict[str, Any]:
         raise CaptureError("selected field exceeds the observation text limit")
     parser_version = version("pdfplumber")
     settings = {
-        "selectorVersion": SELECTOR_VERSION,
+        "selectorVersion": selector,
         "engine": {"pdfplumber": parser_version, "pdfminer.six": version("pdfminer.six")},
         "page": page_number,
         "row": label,
@@ -280,6 +286,7 @@ def main() -> int:
     parser.add_argument("--column", type=int, required=True, help="1-based structural table column")
     parser.add_argument("--field-id", required=True)
     parser.add_argument("--preserve-strikes", action="store_true")
+    parser.add_argument("--fold-whitespace", action="store_true", help="fold row label spacing")
     parser.add_argument("--raw-output", type=Path, help="create a private capture at a new path")
     args = parser.parse_args()
 
@@ -289,7 +296,7 @@ def main() -> int:
                 "field ID must be 1–64 ASCII letters, digits, underscores or hyphens"
                 " and begin with a letter or digit"
             )
-        if not 1 <= args.page <= MAX_PAGES:
+        if not 1 <= args.page <= MAX_SELECTED_PAGE:
             raise CaptureError("page must be between 1 and 20")
         if not 1 <= args.column <= MAX_CELLS:
             raise CaptureError("column must be between 1 and 2000")
@@ -302,6 +309,7 @@ def main() -> int:
             "column": args.column,
             "fieldId": args.field_id,
             "preserveStrikes": args.preserve_strikes,
+            "foldWhitespace": args.fold_whitespace,
             "keepRaw": args.raw_output is not None,
         }
         completed = subprocess.run(

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceTrace",
+  "description": "One observed boundary per trace. A memory check cannot verify a task action.",
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "kind", "result"],
+      "properties": {
+        "version": {"const": "markflip-trace/v1"}, "kind": {"const": "register"},
+        "result": {"$ref": "report.schema.json"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "kind", "key", "observation", "result"],
+      "properties": {
+        "version": {"const": "markflip-trace/v1"}, "kind": {"const": "field"},
+        "key": {"$ref": "field/assertion.schema.json"},
+        "observation": {"$ref": "field/observation.schema.json"},
+        "result": {"$ref": "field/result.schema.json"}
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "kind", "stage", "origin", "provider", "model", "answerModel",
+        "ingestion", "retrieval", "reasoning", "key", "answer", "event", "result"],
+      "properties": {
+        "version": {"const": "markflip-trace/v1"}, "kind": {"const": "memory"},
+        "stage": {"type": "string", "minLength": 1},
+        "origin": {"enum": ["recorded model run", "scripted append control, recorded answer reused", "user-supplied, unverified"]},
+        "model": {"$ref": "#/$defs/actor"}, "answerModel": {"$ref": "#/$defs/actor"},
+        "provider": {"enum": ["local @iqidis/blackboard-mcp 0.2.4", "unverified"]},
+        "ingestion": {"type": "array", "items": {
+          "type": "object", "required": ["sha256", "page"],
+          "properties": {"sha256": {"$ref": "#/$defs/hash"}, "page": {"type":"integer","minimum":1}}
+        }},
+        "retrieval": {"enum": ["rendered pages supplied directly", "unobserved", "recorded answer reused"]},
+        "reasoning": {"const": "unobserved"},
+        "key": {"$ref": "#/$defs/dates"}, "answer": {"$ref": "#/$defs/dates"},
+        "event": {"oneOf": [{"type":"null"}, {
+          "type": "object", "required": ["at", "tools", "write", "entries"],
+          "properties": {
+            "at": {"type": "string", "minLength": 1},
+            "tools": {"type": "array", "items": {"type":"string"}, "minItems": 1},
+            "write": {"oneOf": [{"type": "null"}, {"type": "array", "minItems": 1, "items": {
+              "type": "object", "required": ["label","content","source"],
+              "properties": {"label":{"type":"string"}, "content":{"type":"string"}, "source":{"type":"object"}}
+            }}]},
+            "entries": {"$ref": "#/$defs/entries"},
+            "durationMs": {"type":"integer","minimum":0}
+          }
+        }]},
+        "disk": {"$ref": "#/$defs/entries"},
+        "transition": {
+          "type":"object", "additionalProperties":false, "required":["previous","changed"],
+          "properties":{"previous":{"$ref":"#/$defs/entries"},"changed":{"type":"array","items":{"type":"string"},"uniqueItems":true}}
+        },
+        "sha256": {"type":"object","additionalProperties":false,"required":["key","answer","state"],
+          "properties":{"key":{"$ref":"#/$defs/hash"},"answer":{"$ref":"#/$defs/hash"},"state":{"$ref":"#/$defs/hash"},"previous":{"$ref":"#/$defs/hash"}}},
+        "separateExtractionControls": {
+          "type": "object", "additionalProperties":false, "required": ["fields", "documentAudit"],
+          "properties": {
+            "fields": {"type":"array", "minItems":1, "items":{
+              "type":"object","additionalProperties":false,"required":["mode","observation","result"],
+              "properties":{"mode":{"enum":["plain","strike"]},"observation":{"$ref":"field/observation.schema.json"},"result":{"$ref":"field/result.schema.json"}}
+            }},
+            "documentAudit": {"type":"object", "required":["verdict","pages"],"properties":{"verdict":{"type":"string"},"pages":{"type":"array"}}}
+          }
+        },
+        "result": {
+          "type":"object", "additionalProperties":false, "required":["pass","answersCorrect","activeCount","tasks","action"],
+          "properties":{
+            "pass":{"type":"boolean"},"answersCorrect":{"type":"integer","minimum":0},
+            "activeCount":{"type":"integer","minimum":0},"action":{"const":"unobserved"},
+            "tasks":{"type":"array","minItems":1,"items":{
+              "type":"object","additionalProperties":false,"required":["id","expected","answer","active","history","findings"],
+              "properties":{
+                "id":{"type":"string"},"expected":{"type":"string"},"answer":{"type":"string"},
+                "active":{"type":"array","items":{"type":"string"}},"history":{"$ref":"#/$defs/entries"},
+                "findings":{"type":"array","items":{"type":"string"}}
+              }
+            }}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "actor": {"oneOf":[{"type":"string","minLength":1},{"type":"null"}]},
+    "hash": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "dates": {"type":"object","minProperties":1,"additionalProperties":{"type":"string"}},
+    "entries": {"type":"array","maxItems":256,"items":{
+      "type":"object","required":["id","label","content","status"],
+      "properties":{
+        "id":{"type":"string","pattern":"^e[1-9][0-9]{0,8}$"},"label":{"type":"string"},
+        "content":{"type":"string"},"status":{"enum":["active","superseded","retracted","disputed"]}
+      }
+    }}
+  }
+}

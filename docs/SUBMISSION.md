@@ -15,8 +15,8 @@ The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging s
 | Criterion | Evidence today | Remaining risk |
 |---|---|---|
 | Product sense | A release check for teams turning bid amendments into tasks. One reviewed value, one agent answer and every active entry can be inspected together. | No observed customer workflow or willingness to pay. Count eligible revisions per team and time per check before sizing the opportunity. |
-| Engineering | Six isolated model sessions, two real local agent workflows, a deliberately faulty client and reproducible disk read-back. The browser verifies a separate user export locally. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
-| Distribution | A no-login judge link, captioned recording, one-command replay and opt-in GitHub trial form. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
+| Engineering | Eight model sessions across two models. Both passed the five-step Indian tender and US filing sequence. The browser and CLI check separate exports, including repeat deliveries. The scripted client failed twice. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
+| Distribution | Public GitHub repository, direct trial and case links in the app, no-login demo, captioned recording and one-command replay. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
 
 **Defensible difference.** Existing tools already detect strike marks, alert on tenders or measure extraction coverage. The useful check is whether a specific obsolete value survives conversion or still competes with its replacement in memory, even when the final answer looks right. See the [market review](strategy/PRODUCT_BET.md) and [pdfmux comparison](COMPARISON.md). Avoid a novelty claim about PDF parsing alone.
 
@@ -25,7 +25,8 @@ The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging s
 1. In the first 15 seconds, choose **Can’t tell**. Three fictional pages have identical text. Moving a strike changes the answer. A cosmetic edit leaves it unchanged.
 2. Open **Evidence**. Compare Original and Amendment. The November bid and the separate team review moved together. Switch to **Scripted append control**. Three answers are still correct but six entries remain active.
 3. Choose **Repeat**. Compare nine active entries with three under **Recorded agent**. Save the trace. Explain that this checks memory on a local open-source package. A calendar write would need an independent task export.
-4. Show the public PDF checks. The Ministry text answer passed despite lost marks. The scan had zero text. Run `make blackboard` from the clone or follow the [method](COMPARISON.md). The [BARC example](TENDER-AUDIT.md) is a separate simulated register.
+4. Show the older India notice arriving after the US extension. Both models kept four active entries. Switch models and save the delivery trace.
+5. Show the public PDF checks. The Ministry text answer passed despite lost marks. The scan had zero text. Run `make blackboard` from the clone or follow the [method](COMPARISON.md). The [BARC example](TENDER-AUDIT.md) is a separate simulated register.
 
 ## Distribution test
 
@@ -38,7 +39,7 @@ Can a document agent give three correct answers while six deadlines stay active?
 ## Before filing
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
-- The GitHub checkout has an MIT licence. Confirm public visibility before filing. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
+- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. Verify the required video platform. The site-hosted MP4 has not been posted to YouTube or LinkedIn.
 - Hosted Workbench requires an authorised login. Label unsupported conditions honestly. Never claim customer adoption from developer runs.
 - Review the public copy and obtain permission before external outreach, an upstream contribution or submission. Record the entry URL, commit and confirmation privately. No social post or submission has been sent.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.

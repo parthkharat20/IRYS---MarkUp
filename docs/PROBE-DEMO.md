@@ -2,7 +2,7 @@
 
 **Pitch** — MarkFlip helps document AI developers catch deadlines that lose their deletion marks during PDF conversion. Review a field once, then rerun the test every time the pipeline changes.
 
-Open the [live inspector](https://markflip.suregiraffe512.chatgpt.site/) and have the two [public document controls](PROBE-RESULTS.md) ready. Use the built-in sample for a no-setup demo. For the developer walkthrough below, run a fresh local comparison before recording. Use only approved public material. Keep the fictional badges in frame.
+Open the [live inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) and have the two [public document controls](PROBE-RESULTS.md) ready. Use the built-in sample for a no-setup demo. For the developer walkthrough below, run a fresh local comparison before recording. Use only approved public material. Keep the fictional badges in frame.
 
 | Time | Show and say |
 |---|---|

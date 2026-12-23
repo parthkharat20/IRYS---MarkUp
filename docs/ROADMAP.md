@@ -4,7 +4,7 @@ Read [NEXT.md](../NEXT.md) for the active ticket. The order below protects the f
 
 ## PDF inspector · Public release live, outside trial open
 
-The [public inspector](https://markflip.suregiraffe512.chatgpt.site/) covers browser inspection, test authoring and replay. The [developer build](PROBE.md) includes the CLI, SDK, two extraction modes and automated controls. See [field results](PROBE-RESULTS.md) and [recorded model and local Irys trials](COMPARISON.md). T9 still needs independent labels and external use. T10 has a [captioned walkthrough](walkthrough.mp4). Outreach, event video platform publication and submission remain open. These field tests do not complete MF-02.
+The [public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) covers browser inspection, test authoring and replay. The [developer build](PROBE.md) includes the CLI, SDK, two extraction modes and automated controls. See [field results](PROBE-RESULTS.md) and [recorded model and local Irys trials](COMPARISON.md). T9 still needs independent labels and external use. T10 has a [captioned walkthrough](walkthrough.mp4). Outreach, event video platform publication and submission remain open. These field tests do not complete MF-02.
 
 ## MF-01 · Offline replay | 22–23 December | Implemented
 

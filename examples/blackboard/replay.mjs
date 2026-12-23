@@ -28,8 +28,9 @@ async function replay(name, batches, reference) {
     verifyDisk(entries, disk.entries)
     const event = { write, tools, entries }
     if (reference) {
-      const { at, ...expected } = reference.events[i]
-      assert.deepStrictEqual(event, expected)
+      const expected = reference.events[i]
+      assert.deepStrictEqual(event, {write: expected.write, tools: expected.tools, entries: expected.entries})
+      if (expected.disk) assert.deepStrictEqual(disk.entries, expected.disk)
     }
     events.push({...event, at: new Date().toISOString()})
     console.log(name, i + 1, entries.filter(e => e.status === 'active').length, 'active,', ms, 'ms')
@@ -43,6 +44,10 @@ async function replay(name, batches, reference) {
 
 await replay('fresh', fresh.events.map(e => e.write), fresh)
 await replay('sequence', sequence.events.map(e => e.write), sequence)
+for (const name of ['stream-sol', 'stream-terra']) {
+  const reference = await load(name)
+  await replay(name, reference.events.map(e => e.write), reference)
+}
 
 // A deliberately unsafe client. Append without invalidation, even on redelivery.
 // Only writes to an isolated board created by sandbox() above.

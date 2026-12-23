@@ -10,12 +10,15 @@ import manifest from '../../../../benchmarks/comparison/manifest.json'
 import observations from '../../../../benchmarks/comparison/observations.json'
 import fields from '../../../../benchmarks/comparison/fields.json'
 import documentAudit from '../../../../benchmarks/comparison/addendum-audit.json'
+import roadAudit from '../../../../benchmarks/comparison/rsha-audit.json'
+import { boardTrace, checkSnapshot } from '../core/trace'
+import { Stream } from './Stream'
 import { auditBoard } from '../core/blackboard'
-import { decode, serialize, sha256 } from '../core/index'
+import { serialize } from '../core/index'
 import { readFile, download } from './files'
-import './evidence.css'
 
 const guide = './methods.txt'
+const repo = 'https://github.com/parthkharat20/IRYS---MarkUp'
 const stages = ['Fresh', 'Original', 'Amendment', 'Repeat'] as const
 const labels: Record<string, string> = {
   bid_due: 'Bid submission', internal_check: 'Team review', technical_open: 'Technical opening',
@@ -30,7 +33,7 @@ function Findings({ result, demo = false }: { result: Result; demo?: boolean }) 
     </div>
     <div className="tender-scroll" role="region" tabIndex={0} aria-label="Memory comparison">
       <table>
-        <thead><tr><th>Deadline · IST</th><th>Reviewed</th><th>Answer</th><th>Active in memory</th><th>Finding</th></tr></thead>
+        <thead><tr><th>{demo ? 'Deadline · IST' : 'Deadline'}</th><th>Reviewed</th><th>Answer</th><th>Active in memory</th><th>Finding</th></tr></thead>
         <tbody>{result.tasks.map(row => <tr key={row.id}>
           <th scope="row">{demo ? labels[row.id] : row.id}</th>
           <td>{row.expected}</td><td>{row.answer}</td>
@@ -42,18 +45,12 @@ function Findings({ result, demo = false }: { result: Result; demo?: boolean }) 
   </>
 }
 
-function dateMap(value: unknown): Record<string, string> {
-  if (!value || typeof value !== 'object' || Array.isArray(value) ||
-      Object.values(value).some(v => typeof v !== 'string')) throw Error('Use an object of task IDs and times.')
-  return value as Record<string, string>
-}
-
 function LocalBoard() {
   const [result, setResult] = useState<Result>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [digests, setDigests] = useState<string[]>([])
-  function clear() { setResult(undefined); setError('') }
+  const [trace, setTrace] = useState<Uint8Array>()
+  function clear() { setResult(undefined); setTrace(undefined); setError('') }
   async function verify(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     clear()
@@ -63,35 +60,37 @@ function LocalBoard() {
       const files = await Promise.all(['reviewed', 'answer', 'board'].map(async key => {
         const file = data.get(key)
         if (!(file instanceof File) || !file.size) throw Error('Select three JSON files.')
-        const bytes = await readFile(file)
-        return { value: decode(bytes, key), hash: await sha256(bytes) }
+        return readFile(file)
       }))
-      const [key, answer, board] = files.map(f => f.value)
-      if (!board || typeof board !== 'object' || !('entries' in board)) throw Error('Expected a state.json with entries.')
-      setDigests(files.map(f => f.hash))
-      setResult(auditBoard(dateMap(key), dateMap(answer), board.entries))
+      const previous = data.get('previous')
+      const audit = await checkSnapshot(files[0], files[1], files[2],
+        previous instanceof File && previous.size ? await readFile(previous) : undefined)
+      setTrace(audit.bytes)
+      setResult(audit.result)
     } catch (e) {
       setError((e as Error).message)
     } finally { setBusy(false) }
   }
   return <details className="panel bring">
     <summary>Check your own Blackboard export</summary>
-    <p>Use a public test case and a deadline-only board. All three JSON files stay in this tab.
-      Up to 64 KiB each. <a href={guide} target="_blank" rel="noreferrer">File examples</a></p>
+    <p>Use a public test case and a deadline-only board. All files stay in this tab.
+      Use YYYY-MM-DD for a date or YYYY-MM-DD HH:MM for a time in IST. Up to 64 KiB each.{' '}
+      <a href={guide} target="_blank" rel="noreferrer">File examples</a></p>
     <form onSubmit={verify} onChange={clear} onReset={clear}>
       <fieldset disabled={busy}>
         <label>Reviewed deadlines<input required type="file" name="reviewed" accept=".json" /></label>
         <label>Separate answers<input required type="file" name="answer" accept=".json" /></label>
         <label>Blackboard state.json<input required type="file" name="board" accept=".json" /></label>
+        <label>Before repeat (optional)<input type="file" name="previous" accept=".json" /></label>
+        <p>For a repeated delivery, add the prior state.json. Every entry ID, label, value and status must stay the same.</p>
         <div className="row"><button className="primary">Check files</button>
           <button type="reset" className="secondary">Clear</button></div>
       </fieldset>
     </form>
     {error && <p role="alert">{error}</p>}
-    {result && <><Findings result={result} />
-      <button className="secondary" onClick={() => download(serialize({
-        origin: 'user-supplied, unverified', sha256: {key: digests[0], answer: digests[1], state: digests[2]}, result,
-      }), 'board-audit.json')}>Save local audit with dates</button></>}
+    {result && trace && <><Findings result={result} />
+      <button className="secondary" onClick={() => download(trace, 'board-audit.json')}>
+        Save local audit with dates</button></>}
   </details>
 }
 
@@ -107,11 +106,9 @@ export function Evidence() {
   const final = index === 0 || index === 3
   const result = auditBoard(key, answer, final ? run.disk : event.entries)
   const trace = {
-    stage, origin: scripted ? 'scripted append control, recorded answer reused' : 'recorded model run',
-    provider: 'local @iqidis/blackboard-mcp 0.2.4', model: 'gpt-6.2-sol',
+    stage, key,
     ingestion: index === 1 ? [manifest.notice] : [manifest.notice, manifest.addendum],
     separateExtractionControls: index === 1 ? undefined : {fields, documentAudit},
-    retrieval: 'rendered pages supplied directly', reasoning: 'internal reasoning unobserved',
     answer, event, disk: final ? run.disk : undefined, result,
   }
   return <article className="proof">
@@ -150,11 +147,13 @@ export function Evidence() {
         : 'Three deadlines were saved on a new local board.'}</p>
       <Findings result={result} demo />
       <div className="row">
-        <button className="secondary" onClick={() => download(serialize(trace), 'markflip-' + stage + '.json')}>
+        <button className="secondary" onClick={() => download(boardTrace(trace,
+          scripted ? null : 'gpt-6.2-sol', 'gpt-6.2-sol'), 'markflip-' + stage + '.json')}>
           <Download size={16} /> Save trace
         </button>
         <a href="./markflip-replay.zip" download>Download replay kit</a>
         <a href={guide} target="_blank" rel="noreferrer">Read the method</a>
+        <a href={repo + '/tree/main/benchmarks/comparison'} target="_blank" rel="noreferrer">Raw runs on GitHub</a>
       </div>
       <p>Unzip the kit. Run <code>make blackboard</code> in the MarkFlip folder with Node 24,
         npm, Python 3.12 and Make. No API key required.</p>
@@ -162,10 +161,12 @@ export function Evidence() {
         {final ? ' Scored from the final file on disk.' : ' Scored from the MCP read-back.'}</p>
     </section>
     <LocalBoard />
+    <Stream />
     <section className="panel replay">
       <h2>What survived extraction?</h2>
       <p>On the same Ministry amendment, pdfmux gave the full plain-text extraction a
-        <strong> {documentAudit.verdict}</strong>. MarkFlip checked three specific table cells.
+        <strong> {documentAudit.verdict}</strong>. Its page-one record flags <code>{documentAudit.pages[0].flags[0]}</code> and
+        reports {documentAudit.pages[0].extracted_chars} extracted characters for that page. MarkFlip checked three specific table cells.
         Two kept the cancelled date without a strike. Both checks used pdfplumber, with different outputs and rules.</p>
       <div className="tender-scroll" role="region" tabIndex={0} aria-label="Field comparison">
         <table>
@@ -181,6 +182,9 @@ export function Evidence() {
         </table>
       </div>
       <p>The agent above saw page images. These separate parser checks show what a text pipeline might lose.</p>
+      <p>The roads scan received an overall <b>{roadAudit.verdict}</b>. Page 4 alone received
+        a {roadAudit.pages[3].verdict} with <code>{roadAudit.pages[3].flags[0]}</code>. Its image contains
+        deadlines, so the absence of text needs human review.</p>
       <a href="#inspector">Inspect your own PDF</a>
     </section>
     <section className="panel replay">
@@ -214,6 +218,8 @@ export function Evidence() {
       <p>Test a public amendment, then try it again after changing your workflow. Share only the outcome
         and what you would change. Nothing is sent automatically.</p>
       <div className="row">
+        <a href={repo + '/issues/new?template=trial.md'} target="_blank" rel="noreferrer">Report a trial on GitHub</a>
+        <a href={repo + '/issues/new?template=case.md'} target="_blank" rel="noreferrer">Suggest a public case</a>
         <a href="./trial.txt" download>Download trial form</a>
         <a href="./case.txt" download>Download case template</a>
         <a href="#tender-audit">See the simulated task register</a>

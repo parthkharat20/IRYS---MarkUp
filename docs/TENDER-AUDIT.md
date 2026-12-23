@@ -12,7 +12,7 @@ The [current lead demo](COMPARISON.md) checks recorded agent memory. This supple
 | 0:20–0:45 | Show the original snapshot. Three dates are correct in the extraction. Point to the two dates in the physical deposit row. | “The extraction got the answer right. The simulated task list still has 20 February. MarkFlip checks the date the team is working from.” |
 | 0:45–1:00 | Choose **Corrected snapshot**. Download the new audit report. | “The same PDF and extraction now match three out of three tasks. Only the physical-deposit entry changed in this replay.” |
 | 1:00–1:20 | Open the PDF inspector and use the fictional reviewed test. Select **Plain text**, then **Preserve marks**. | “There is also an upstream failure. The old date survives plain-text conversion as ordinary text. The same reviewed test passes when the cancellation survives.” |
-| 1:20–1:30 | Open the reproduction guide. | “You can rerun the checks on the issuer files, including a merged cell that requires review and a document beyond the current page limit.” |
+| 1:20–1:30 | Open the reproduction guide. | “You can rerun the checks on the issuer files, including a merged cell that requires review and a 31-page document with an ambiguous clock.” |
 
 ## Results from new sources
 
@@ -23,9 +23,9 @@ The four files were new to the repository’s development suite. The same operat
 | [BARC, Corrigendum 3, p. 1](https://www.barc.gov.in/tenders/tender396c.pdf#page=1), separate prior and revised dates | 3/3 extraction answers correct. 2/3 tasks matched with the stale simulated register. 3/3 matched with the corrected register. Bid submission and technical opening already matched. |
 | [Brihanmumbai Municipal Corporation, Corrigendum II, p. 1](https://mcgm.gov.in/irj/go/km/docs/documents/Tenders/HE/HE_8000102640_Corri_8000101362_311225.pdf#page=1), dotted dates and clocks | 4/4 extraction answers and simulated tasks matched. Two dates crossed the year boundary. |
 | [West Bengal Directorate of Industrial Training, p. 1](https://tetsd.wb.gov.in/tetsd/uploads/1540814564.pdf#page=1), row-level clocks and a merged “No Change” cell | 3/4 extraction answers and simulated tasks matched. The unchanged query cutoff was visible to a human and the merged row could not be mapped automatically. The tool reported `ANSWER_REVIEW` and the simulated register stayed unchanged. |
-| [IIT (ISM) Dhanbad notice, p. 1](https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf#page=1), struck dates, 31 pages | The vector capture refused the file at its 20-page limit. No fields were scored. The revised row displays a date without a new clock. Confirm the relevant governing terms before assigning a time. |
+| [IIT (ISM) Dhanbad notice, p. 1](https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf#page=1), struck dates, 31 pages | The [captured cell](../benchmarks/tender-audit/embassy-observation.json) reads `14.02.2023 ~~30.01.2023~~ at 1:00 P.M.`. The earlier 20-page limit blocked the first run. The new run found one row and preserved the strike. REVIEW because the clock may belong to the cancelled date. No reviewed timestamp or task score. |
 
-Ten of the 11 attempted fields matched the operator’s extraction key, with one explicit review. The BARC snapshot comparison reuses the same three extractions. The historical Ministry strike-through test remains a separate [development control](PROBE-RESULTS.md). The West Bengal notice also changes an HR evidence requirement, outside the date audit’s current scope.
+Ten of the 11 fields with reviewed timestamps matched the operator’s extraction key, with one explicit review. The BARC snapshot comparison reuses the same three extractions. The historical Ministry strike-through test remains a separate [development control](PROBE-RESULTS.md). The West Bengal notice also changes an HR evidence requirement, outside the date audit’s current scope.
 
 A fifth candidate, the Ministry of Rural Development’s EOI, returned HTTP 404 from the issuer and was excluded before capture. BARC’s indexed preview showed an older revision than the downloaded PDF. The replay deliberately scores Corrigendum 3 and rejects changed bytes.
 
@@ -38,7 +38,7 @@ uv sync --locked --group field --python 3.12
 .venv/bin/python examples/reproduce_tender_audit.py .local/tender-pdfs .local/tender-audit-run
 ```
 
-Use a new directory for each run. The reproducer validates document hashes before extracting dates, then runs the same evaluator used by the CLI. It checks each task finding and exit code. It writes fresh answers and JSON reports to the run directory. `barc-register.json` and `barc-register-reviewed.json` match the judge demo’s downloadable reports. The source PDFs stay with their issuers.
+Use a new directory for each run. The reproducer validates document hashes before extracting dates, then runs the same evaluator used by the CLI. It checks each task finding and exit code. It folds whitespace in whole row labels, preserves supported strike marks and saves individual observations, fresh answers and JSON reports to the run directory. `barc-register.json` and `barc-register-reviewed.json` match the judge demo’s downloadable reports. The source PDFs stay with their issuers.
 
 For a signed-out browser rerun against the public app, install the [locked browser dependencies](PROBE.md#verification-and-limits), then run
 

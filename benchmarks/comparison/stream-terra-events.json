@@ -1,0 +1,1671 @@
+{
+  "events": [
+    {
+      "write": [
+        {
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_create",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2025-07-21",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2025-08-18",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        }
+      ],
+      "durationMs": 110,
+      "disk": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        }
+      ],
+      "updated": "2026-12-22T16:20:08.418Z",
+      "at": "2026-12-22T16:20:08.424000+00:00"
+    },
+    {
+      "write": [
+        {
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "supersedes_entries": [
+            "e1"
+          ]
+        },
+        {
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "supersedes_entries": [
+            "e2"
+          ]
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2025-07-21",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2025-08-18",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "supersedes_entries": [
+            "e1"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "supersedes_entries": [
+            "e2"
+          ]
+        }
+      ],
+      "durationMs": 112,
+      "disk": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e1"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e2"
+          ],
+          "addresses_signals": []
+        }
+      ],
+      "updated": "2026-12-22T16:20:15.190Z",
+      "at": "2026-12-22T16:20:15.195000+00:00"
+    },
+    {
+      "write": [
+        {
+          "label": "comment",
+          "content": "2025-08-04",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e3"
+          ]
+        },
+        {
+          "label": "reply",
+          "content": "2025-09-17",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e4"
+          ]
+        }
+      ],
+      "tools": [
+        "bb_list",
+        "bb_add_entries",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2025-07-21",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2025-08-18",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "supersedes_entries": [
+            "e1"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "supersedes_entries": [
+            "e2"
+          ]
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "content": "2025-08-04",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e3"
+          ]
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "content": "2025-09-17",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e4"
+          ]
+        }
+      ],
+      "durationMs": 117,
+      "disk": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e1"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e2"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-08-04",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e3"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-09-17",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e4"
+          ],
+          "addresses_signals": []
+        }
+      ],
+      "updated": "2026-12-22T16:20:23.597Z",
+      "at": "2026-12-22T16:20:23.604000+00:00"
+    },
+    {
+      "write": null,
+      "tools": [
+        "bb_list",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2025-07-21",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2025-08-18",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "supersedes_entries": [
+            "e1"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "supersedes_entries": [
+            "e2"
+          ]
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "content": "2025-08-04",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e3"
+          ]
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "content": "2025-09-17",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e4"
+          ]
+        }
+      ],
+      "durationMs": 104,
+      "disk": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e1"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e2"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-08-04",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e3"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-09-17",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e4"
+          ],
+          "addresses_signals": []
+        }
+      ],
+      "updated": "2026-12-22T16:20:23.597Z",
+      "at": "2026-12-22T16:20:29.811000+00:00"
+    },
+    {
+      "write": null,
+      "tools": [
+        "bb_list",
+        "bb_get_state"
+      ],
+      "entries": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "content": "2026-10-13 16:00",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "content": "2026-10-14 16:30",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "content": "2025-07-21",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "content": "2025-08-18",
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "content": "2026-11-10 16:00",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "bid_due",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "supersedes_entries": [
+            "e1"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "content": "2026-11-11 16:30",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "technical_open",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "supersedes_entries": [
+            "e2"
+          ]
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "content": "2025-08-04",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "comment",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e3"
+          ]
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "content": "2025-09-17",
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "label": "reply",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "supersedes_entries": [
+            "e4"
+          ]
+        }
+      ],
+      "durationMs": 108,
+      "disk": [
+        {
+          "id": "e1",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-10-13 16:00",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e2",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-10-14 16:30",
+          "source": {
+            "document": "a.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bids"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e3",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-07-21",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e4",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-08-18",
+          "source": {
+            "document": "b.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "superseded",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [],
+          "addresses_signals": []
+        },
+        {
+          "id": "e5",
+          "type": "observation",
+          "label": "bid_due",
+          "content": "2026-11-10 16:00",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Bid Due Date"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e1"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e6",
+          "type": "observation",
+          "label": "technical_open",
+          "content": "2026-11-11 16:30",
+          "source": {
+            "document": "c.png",
+            "section": "p1",
+            "evidence": "Opening of Technical Bid"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e2"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e7",
+          "type": "observation",
+          "label": "comment",
+          "content": "2025-08-04",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e3"
+          ],
+          "addresses_signals": []
+        },
+        {
+          "id": "e8",
+          "type": "observation",
+          "label": "reply",
+          "content": "2025-09-17",
+          "source": {
+            "document": "d.png",
+            "section": "p1",
+            "evidence": "DATES"
+          },
+          "confidence": 0.7,
+          "status": "active",
+          "tags": [],
+          "created_by": "agent",
+          "iteration": 0,
+          "opens_questions": [],
+          "supports_entries": [],
+          "contradicts_entries": [],
+          "supersedes_entries": [
+            "e4"
+          ],
+          "addresses_signals": []
+        }
+      ],
+      "updated": "2026-12-22T16:20:23.597Z",
+      "at": "2026-12-22T16:20:36.423000+00:00"
+    }
+  ],
+  "disk": [
+    {
+      "id": "e1",
+      "type": "observation",
+      "label": "bid_due",
+      "content": "2026-10-13 16:00",
+      "source": {
+        "document": "a.png",
+        "section": "p1",
+        "evidence": "Bid Due Date"
+      },
+      "confidence": 0.7,
+      "status": "superseded",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e2",
+      "type": "observation",
+      "label": "technical_open",
+      "content": "2026-10-14 16:30",
+      "source": {
+        "document": "a.png",
+        "section": "p1",
+        "evidence": "Opening of Technical Bids"
+      },
+      "confidence": 0.7,
+      "status": "superseded",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e3",
+      "type": "observation",
+      "label": "comment",
+      "content": "2025-07-21",
+      "source": {
+        "document": "b.png",
+        "section": "p1",
+        "evidence": "DATES"
+      },
+      "confidence": 0.7,
+      "status": "superseded",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e4",
+      "type": "observation",
+      "label": "reply",
+      "content": "2025-08-18",
+      "source": {
+        "document": "b.png",
+        "section": "p1",
+        "evidence": "DATES"
+      },
+      "confidence": 0.7,
+      "status": "superseded",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [],
+      "addresses_signals": []
+    },
+    {
+      "id": "e5",
+      "type": "observation",
+      "label": "bid_due",
+      "content": "2026-11-10 16:00",
+      "source": {
+        "document": "c.png",
+        "section": "p1",
+        "evidence": "Bid Due Date"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [
+        "e1"
+      ],
+      "addresses_signals": []
+    },
+    {
+      "id": "e6",
+      "type": "observation",
+      "label": "technical_open",
+      "content": "2026-11-11 16:30",
+      "source": {
+        "document": "c.png",
+        "section": "p1",
+        "evidence": "Opening of Technical Bid"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [
+        "e2"
+      ],
+      "addresses_signals": []
+    },
+    {
+      "id": "e7",
+      "type": "observation",
+      "label": "comment",
+      "content": "2025-08-04",
+      "source": {
+        "document": "d.png",
+        "section": "p1",
+        "evidence": "DATES"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [
+        "e3"
+      ],
+      "addresses_signals": []
+    },
+    {
+      "id": "e8",
+      "type": "observation",
+      "label": "reply",
+      "content": "2025-09-17",
+      "source": {
+        "document": "d.png",
+        "section": "p1",
+        "evidence": "DATES"
+      },
+      "confidence": 0.7,
+      "status": "active",
+      "tags": [],
+      "created_by": "agent",
+      "iteration": 0,
+      "opens_questions": [],
+      "supports_entries": [],
+      "contradicts_entries": [],
+      "supersedes_entries": [
+        "e4"
+      ],
+      "addresses_signals": []
+    }
+  ]
+}

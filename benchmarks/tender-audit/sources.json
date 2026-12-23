@@ -7,17 +7,17 @@
     "selectors": [
       {
         "task": "online_bid",
-        "row": "Bid Submission End Date &\nEnd Date of Download of\nBid Documents",
+        "row": "Bid Submission End Date & End Date of Download of Bid Documents",
         "column": 4
       },
       {
         "task": "physical_deposit",
-        "row": "Submission of EMD in\nphysical form",
+        "row": "Submission of EMD in physical form",
         "column": 4
       },
       {
         "task": "cover_opening",
-        "row": "Bid opening Date /Date and\ntime\nof online opening of Cover-1",
+        "row": "Bid opening Date /Date and time of online opening of Cover-1",
         "column": 4
       }
     ]
@@ -30,12 +30,12 @@
     "selectors": [
       {
         "task": "sale",
-        "row": "Last date & time for\nsale of tender",
+        "row": "Last date & time for sale of tender",
         "column": 5
       },
       {
         "task": "online_bid",
-        "row": "Submission of packet\nA& B (Online &\nReceipt of Bid\nsecurity deposit)",
+        "row": "Submission of packet A& B (Online & Receipt of Bid security deposit)",
         "column": 5
       },
       {
@@ -58,12 +58,12 @@
     "selectors": [
       {
         "task": "online_bid",
-        "row": "Last date for online Proposal Submission\n(uploading of documents by 5.30 pm.)",
+        "row": "Last date for online Proposal Submission (uploading of documents by 5.30 pm.)",
         "column": 6
       },
       {
         "task": "hard_copy",
-        "row": "Last date for Proposal Submission (Hard copy\ndocuments as indicated by 4 pm.)",
+        "row": "Last date for Proposal Submission (Hard copy documents as indicated by 4 pm.)",
         "column": 6
       },
       {
@@ -73,7 +73,7 @@
       },
       {
         "task": "question_cutoff",
-        "row": "Last date for receiving queries on RFP (through e-\nmails) by 2pm.",
+        "row": "Last date for receiving queries on RFP (through e- mails) by 2pm.",
         "column": 6
       }
     ]
@@ -82,7 +82,7 @@
     "url": "https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf",
     "sha256": "be7357f756bfbfa5d40da6255bfff954e4b3c9884ca237e8a4ce08c1998f7ed3",
     "page": 1,
-    "layout": "unsupported",
+    "layout": "dot-at",
     "selectors": [
       {
         "task": "online_bid",

@@ -46,7 +46,7 @@ test('strike hints exclude underlines and long borders, and page rotation stays 
       await route.abort()
     }
   })
-  await page.goto('/')
+  await page.goto('/#inspector')
   await page
     .locator('#pdf-file')
     .setInputFiles(
@@ -84,7 +84,7 @@ test('strike hints exclude underlines and long borders, and page rotation stays 
 })
 
 test('malformed and oversized PDFs show recoverable errors', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#inspector')
   const file = page.locator('#pdf-file')
   await file.setInputFiles({
     name: 'malformed.pdf',
@@ -105,7 +105,7 @@ test('malformed and oversized PDFs show recoverable errors', async ({ page }) =>
 })
 
 test('cancel and timeout stop a pending worker and permit another read', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('/#inspector')
   await expect(page.locator('.paper canvas')).toBeVisible()
   let pending = 0
   const releases: (() => void)[] = []

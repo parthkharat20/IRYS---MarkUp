@@ -23,7 +23,7 @@ EXPECTED_FINDINGS = {
     ("wb", "register"): {"question_cutoff": ["ANSWER_REVIEW"]},
 }
 
-Layout = Literal["dash", "dot", "row-clock", "unsupported"]
+Layout = Literal["dash", "dot", "row-clock", "dot-at"]
 
 
 class Selector(TypedDict):
@@ -41,12 +41,17 @@ class Source(TypedDict):
 
 def format_time(text: str, layout: Layout, row_label: str) -> str:
     """Convert the extracted cell and, where printed there, the row's clock."""
+    if "~~" in text:
+        # Do not assume a neighbouring clock survived a cancellation.
+        return "REVIEW"
     if layout == "dash":
         time = datetime.strptime(text, "%d-%m-%Y, %H:%M:%S")
         if time.second:
             return "REVIEW"
     elif layout == "dot":
         time = datetime.strptime(" ".join(text.lower().split()), "%d.%m.%Y upto %H.%M hrs")
+    elif layout == "dot-at":
+        time = datetime.strptime(" ".join(text.split()), "%d.%m.%Y at %I:%M %p")
     elif layout == "row-clock":
         clocks = re.findall(r"(\d{1,2})(?:\.(\d{2}))?\s*([ap]m)\b", row_label.lower())
         if len(clocks) != 1:
@@ -69,23 +74,22 @@ def capture_answers(source: Path, config: Source, output: Path) -> None:
                     sys.executable, str(CAPTURE), "--pdf", str(source),
                     "--page", str(config["page"]), "--row", label,
                     "--column", str(column), "--field-id", task,
+                    "--preserve-strikes", "--fold-whitespace",
                 ],
                 capture_output=True, text=True, check=False,
             )
-            if config["layout"] == "unsupported":
-                if run.returncode != 2 or "exceeds the 20 page limit" not in run.stderr:
-                    raise RuntimeError("expected documented 20-page limit")
-                print(f"{source.stem}: unsupported — 20-page capture limit")
-                continue
             if run.returncode != 0:
                 raise RuntimeError(f"{source.stem}/{task}: {run.stderr.strip()}")
             observed = json.loads(run.stdout)
+            (output.parent / f"{source.stem}-{task}.json").write_text(run.stdout)
             answer = "REVIEW"
             if observed["mapping"] == "unique":
                 try:
                     answer = format_time(observed["text"], config["layout"], label)
                 except ValueError:
                     pass
+            if answer == "REVIEW":
+                print(source.stem, task, observed["mapping"], "REVIEW")
             writer.writerow((task, answer))
 
 

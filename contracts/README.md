@@ -2,6 +2,18 @@
 
 **Status** — implemented by the MF-01 offline evaluator. See the [setup and replay commands](../README.md).
 
+## Evidence exports
+
+The [trace schema](trace.schema.json) adds an optional envelope for the browser and board CLI. Existing raw formats remain unchanged. The discriminator is `version: markflip-trace/v1` plus one of the following kinds.
+
+| Kind | Inputs and checks |
+|---|---|
+| `field` | A reviewed assertion, observation and field result. Uses the [field contracts](field/README.md). Rechecks identity, page, decision and match spans. The original source is required to verify byte digests. |
+| `memory` | Key, separate answer, MCP read-back and/or saved entries. Recomputes the verdict from every supplied observation. A transition carries previous entries and the IDs allowed to change. External action is always unobserved. Separate parser checks are diagnostic, outside the memory verdict. |
+| `register` | The original v1 report including its origin. Checks the schema, unique IDs and summary counts. Use the Python evaluator with the original three inputs to reproduce findings. |
+
+In memory exports `model` identifies the writer and `answerModel` identifies the answer source. A script has a null writer. An unverified import has both null and retains file hashes plus the four evaluated entry properties. A date without a clock is distinct from an IST timestamp. This precision rule applies to memory only. Internal reasoning is unobserved. Structural consistency cannot establish authenticity. See [replay instructions and example inputs](../docs/COMPARISON.md#check-your-own-board) and [positive and negative tests](../apps/web/probe/tests/trace.test.mjs).
+
 ## Inputs
 
 Each evaluation concerns one case revision and one complete, fixed set of active tasks. [The ESIC case](../benchmarks/public/esic/case.json) is the reference. A case directory contains the following files.

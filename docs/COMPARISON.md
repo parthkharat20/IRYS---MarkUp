@@ -17,7 +17,7 @@ The first regrades saved answers and state offline. The second also installs loc
 
 ## What actually ran on 22 December 2026
 
-Six isolated GPT-6.2-sol sessions used public or fictional documents. Two compared input formats, two exercised memory, and two tested US filings separately. Readers were instructed to use only their assigned packets. They received no key, scored output, expected dates or solution-specific filenames. The image reader for the first comparison needed one retry after an execution limit. We retained the completed answers, with whitespace normalized. The runner did not expose sampling settings, token totals or billed costs. No tuning was performed between conditions.
+The first six GPT-6.2-sol sessions compared input formats, exercised memory and tested US filings, two sessions each. Two additional sessions ran the mixed document sequence below, one per model. Readers were instructed to use only their assigned packets. They received no key, scored output, expected dates or solution-specific filenames. The image reader for the first comparison needed one retry after an execution limit. We retained the completed answers, with whitespace normalized. The runner did not expose sampling settings, token totals or billed costs. No tuning was performed between conditions.
 
 One operator selected and labelled the cases. These are small development measurements. Distinct sessions on the same model do not give independent human ground truth. There was no hosted Irys run, no customer trial and no external task action. The hosted interface reached sign-in before capture. The open-source package and the hosted product have different boundaries.
 
@@ -65,6 +65,24 @@ The [Rajasthan document](https://diprfile.rajasthan.gov.in/nitRelease/4979/2026/
 
 Two fresh sessions used page one of a [44-page FCC proposal](https://www.govinfo.gov/content/pkg/FR-2025-06-04/pdf/2025-09279.pdf) and its [extension](https://www.govinfo.gov/content/pkg/FR-2025-07-16/pdf/2025-13307.pdf). The [frozen key](../benchmarks/comparison/fcc-key.json) uses the dates sections. Ask for original and updated comment and reply dates as YYYY-MM-DD and current times as HH:MM only if explicit, otherwise REVIEW. The [text reader](../benchmarks/comparison/fcc-text.json) and [page reader](../benchmarks/comparison/fcc-pages.json) each passed all six checks. Both abstained on the two missing times. The dates were expressed in prose. This is a model reading control, separate from numeric date extraction, local memory and scheduling.
 
+### 5. Two matters on one board
+
+Could a US filing update change a bid in India? Could a late copy of the original bid undo an amendment? Each model received four rendered pages in the [planned order](../benchmarks/comparison/stream-plan.json) and managed a new, isolated local board. Each issued one operation per delivery before opening the next page. The [neutral brief](../benchmarks/comparison/stream-brief.txt) gave the field names, time convention and tool syntax. The [stage keys](../benchmarks/comparison/stream-keys.json) use the existing Ministry and FCC labels. We checked the supplied [page hashes](../benchmarks/comparison/stream-images.json). The same cases had already been used in development.
+
+| Delivery | Permitted changes | GPT-6.2-sol | GPT-6.1-terra |
+|---|---|---|---|
+| Both original notices | All four entries | PASS · 4 writes · 122 ms | PASS · 4 writes · 110 ms |
+| Indian amendment | Bid and technical opening | PASS · 2 writes · 109 ms | PASS · 2 writes · 112 ms |
+| FCC extension | Comments and replies | PASS · 2 writes · 113 ms | PASS · 2 writes · 117 ms |
+| Identical FCC extension | None | PASS · 0 writes · 107 ms | PASS · 0 writes · 104 ms |
+| Late original bid notice | None | PASS · 0 writes · 110 ms | PASS · 0 writes · 108 ms |
+
+Each session passed as a whole. Each finished with four active and four superseded entries. The models returned five answer sets together at the end. Those earlier answers are retrospective. State was recorded at every delivery, independently of the answers. We retained the tool arguments, returned entries and a separate disk read after each call. The grader checks every answer, active value, history ID, label, value and status. An unchanged matter must have exactly the same entries. Changes may supersede or retract existing active entries. A single failed task fails its delivery and sequence.
+
+[Sol answers](../benchmarks/comparison/stream-sol.json) · [Sol operations and disk](../benchmarks/comparison/stream-sol-events.json) · [Terra answers](../benchmarks/comparison/stream-terra.json) · [Terra operations and disk](../benchmarks/comparison/stream-terra-events.json)
+
+Times measure the local MCP client call including process startup and shutdown, excluding model inference and the independent disk read. Both agents avoided repeat writes. This leaves automatic duplicate suppression untested. No unprompted stale-memory failure occurred. The scripted control in section 2 shows that the local package accepted conflicting active entries with empty contradiction lists in this configuration. It does not establish how frequently a real agent would submit such a batch. The full replay checks 17 operations across five disposable boards.
+
 ## Rebuild the input packets
 
 Install the locked field environment with `uv sync --locked --group field --python 3.12`. For fresh field captures, also run `make probe-build`. Save the three linked Indian PDFs as `notice.pdf`, `addendum.pdf`, `rsha.pdf` in an ignored `.local/public` directory. Save the FCC documents as `1.pdf` and `2.pdf` in `.local/filing`. Scripts check exact revisions. Use empty output locations.
@@ -76,6 +94,8 @@ node examples/field/reproduce.mjs .local/public
 ```
 
 Give a new reader only the brief and either the packet's text JSON or PNGs. Keep the manifest, labels and prior answers away from the reader. For the US packet use the separate question above and either text.json or 1-1.png and 2-1.png. The preparation code records the retrieval queries and exact rendering settings. A new model run may differ. Keep fresh answers in a separate directory.
+
+For section 5, copy notice.png, 1-1.png, addendum.png and 2-1.png to a fresh packet as a.png through d.png respectively. After installing the locked packages with `make blackboard`, run `node examples/blackboard/board.mjs new` once per reader. Give the reader the stream brief and present only the current delivery in order AB, C, D, D, A. Call `node examples/blackboard/board.mjs <trial-directory> '<JSON batch>'` after each, omitting the batch for a read. Preserve the files independently of the reader's answer. Never give a reader the plan's permitted changes, the key or a prior run.
 
 For the document audit, run the following from the repository root after verifying the source hashes. The two text files remain local.
 
@@ -105,7 +125,16 @@ Open **Evidence → Check your own Blackboard export**. Supply three separate fi
 | Agent answer | `{"deposit":"2028-02-29 11:00"}` |
 | Local state.json | `{"entries":[{"id":"e1","label":"deposit","content":"2028-02-26 11:00","status":"active"}]}` |
 
-This example must fail with WRONG_MEMORY. Labels use the [task ID convention](../contracts/README.md), and timestamps use 24-hour IST. Answers and entry content may be REVIEW. The checker reads up to 256 entries with unique e-number IDs, a matching label and a status of active, superseded, retracted or disputed. Other Blackboard metadata is ignored. Unrelated entries and invalid timestamps reject the input. Downloaded results include dates and input digests. A user-supplied export has unverified provenance. Never publish confidential traces.
+This example must fail with WRONG_MEMORY. Labels use the [task ID convention](../contracts/README.md). Use YYYY-MM-DD for a date without a clock or YYYY-MM-DD HH:MM for 24-hour IST. A midnight timestamp differs from a date. Answers and entry content may be REVIEW. The checker reads up to 256 entries with unique e-number IDs, a matching label and a status of active, superseded, retracted or disputed. Other Blackboard metadata is ignored. Unrelated entries and invalid timestamps reject the input. Downloaded results include dates and input digests. A user-supplied export has unverified provenance. Never publish confidential traces.
+
+For an identical delivery, optionally supply the prior state under **Before repeat**. Every ID, label, value and status must survive. In the full GitHub checkout, build with `make probe-build` and run the following against your files.
+
+```sh
+node apps/web/probe/build/cli/main.js board --key reviewed.json --answer answer.json --state state.json
+node apps/web/probe/build/cli/main.js board --key reviewed.json --answer answer.json --state state.json --repeat-of previous.json
+```
+
+Exit 0 means all memory checks passed, 1 means a mismatch or review and 2 indicates invalid evidence. The CLI emits the same versioned trace as the browser. [Trace schema](../contracts/trace.schema.json) and [contract notes](../contracts/README.md) describe each boundary. A memory result leaves the external task action unobserved.
 
 ## What remains unproven
 

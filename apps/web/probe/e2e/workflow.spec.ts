@@ -36,6 +36,9 @@ test('tender demo compares and exports reports from separate simulated registers
     new URL('../../../../benchmarks/tender-audit/barc-register-reviewed.json', import.meta.url),
   )
   expect(readFileSync(reportPath!)).toEqual(readFileSync(fixturePath))
+  const trace = JSON.parse(readFileSync(await save(page, 'Save register trace'), 'utf8'))
+  expect(trace.kind).toBe('register')
+  expect(trace.result).toEqual(JSON.parse(readFileSync(fixturePath, 'utf8')))
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await page.getByRole('button', { name: 'Open PDF inspector' }).click()
   await expect(page.getByRole('heading', { name: 'PDF inspector', exact: true })).toBeVisible()
@@ -43,7 +46,7 @@ test('tender demo compares and exports reports from separate simulated registers
 
 if (process.env.MARKFLIP_TENDER_PDFS) {
   test('inspects four issuer notices including the first page of a long PDF', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#inspector')
     const deadlines = { barc: '27-02-2026', bmc: '01.01.2026', wb: '16/11/2018' }
     for (const [name, source] of Object.entries(tenderSources)) {
       const path = process.env.MARKFLIP_TENDER_PDFS + '/' + name + '.pdf'
@@ -66,7 +69,7 @@ if (process.env.MARKFLIP_TENDER_PDFS) {
 }
 
 test('recorded extractions fail then pass on one frozen sample test', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#inspector')
   await expect(page.locator('.paper .strike')).toHaveCount(1)
   await page.getByText(/Use the sample/).click()
   await page.getByRole('button', { name: /Plain text/ }).click()
@@ -78,6 +81,9 @@ test('recorded extractions fail then pass on one frozen sample test', async ({ p
   const saved = await save(page, 'Save test')
   expect(readFileSync(saved)).toEqual(readFileSync(fixture('amendment.json')))
   const report = await save(page, 'Save result')
+  const field = JSON.parse(readFileSync(await save(page, 'Save field trace'), 'utf8'))
+  expect(field.kind).toBe('field')
+  expect(field.result).toEqual(JSON.parse(readFileSync(report, 'utf8')))
   const cli = fileURLToPath(new URL('../build/cli/main.js', import.meta.url))
   const result = spawnSync(process.execPath, [
     cli,
@@ -94,7 +100,7 @@ test('recorded extractions fail then pass on one frozen sample test', async ({ p
 })
 
 test('keyboard review, download, reload, paste, mismatch and clear', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#inspector')
   const label = page.getByLabel('Field name')
   await label.focus()
   await page.keyboard.type('Delivery date')
@@ -128,9 +134,8 @@ test('keyboard review, download, reload, paste, mismatch and clear', async ({ pa
 test('mobile layout and computed blind challenge', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 810 })
   await page.goto('/')
-  await expect(page.locator('.paper canvas')).toBeVisible()
+  await expect(page.getByText('Which number is still in effect?')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
-  await page.getByText('Blind challenge').click()
   await expect(page.locator('.trio')).toHaveCount(0)
   await page.getByText('Can’t tell').click()
   await expect(page.locator('.trio canvas')).toHaveCount(3)
@@ -161,12 +166,15 @@ test('replays real MCP read-backs separately from scripted append and exports tr
   expect(trace.result.action).toBe('unobserved')
   expect(trace.disk).toHaveLength(9)
   expect(trace.origin).toContain('scripted')
+  expect(trace.model).toBeNull()
+  expect(trace.answerModel).toBe('gpt-6.2-sol')
   expect(trace.separateExtractionControls.fields).toHaveLength(6)
   await page.getByRole('button', {name:'Recorded agent'}).click()
   await expect(status).toContainText('PASS')
   await expect(status).toContainText('3 active')
   const record = JSON.parse(readFileSync(await save(page, 'Save trace'), 'utf8'))
   expect(record.event.write).toBeNull()
+  expect(record.model).toBe('gpt-6.2-sol')
   expect(record.disk.filter((e: {status: string}) => e.status === 'superseded')).toHaveLength(3)
   const results = JSON.parse(readFileSync(await save(page, 'Save reader results'), 'utf8'))
   expect(results.observations.rsha.retrieved).toEqual([])
@@ -179,9 +187,30 @@ test('replays real MCP read-backs separately from scripted append and exports tr
   expect(archive.includes(Buffer.from('MarkFlip/examples/blackboard/replay.mjs'))).toBe(true)
 })
 
+test('two matters retain distinct date precision on both boards and preserve prior history', async ({page}) => {
+  await page.goto('/#evidence')
+  await expect(page.getByText(/unsegmented_extraction/).first()).toBeVisible()
+  await expect(page.getByText(/blank_page/).first()).toBeVisible()
+  await expect(page.getByText('Report a trial on GitHub')).toHaveAttribute('href', /issues\/new\?template=trial.md$/)
+  for (const model of ['gpt-6.2-sol','gpt-6.1-terra']) {
+    await page.getByRole('button', {name:model+' · PASS'}).click()
+    await page.getByRole('button', {name:/Both notices/}).click()
+    await expect(page.locator('.stream table')).toContainText('2025-07-21')
+    await page.getByRole('button', {name:/Older India notice/}).click()
+    const trace = JSON.parse(readFileSync(await save(page, 'Save delivery trace'), 'utf8'))
+    expect(trace.version).toBe('markflip-trace/v1')
+    expect(trace.model).toBe(model)
+    expect(trace.key.comment).toBe('2025-08-04')
+    expect(trace.key.bid_due).toBe('2026-11-10 16:00')
+    expect(trace.event.write).toBeNull()
+    expect(trace.disk).toEqual(trace.transition.previous)
+    expect(trace.result.pass).toBe(true)
+  }
+})
+
 if (process.env.MARKFLIP_FILING_PDFS) {
   test('US Federal Register notices render on the public inspector', async ({page}) => {
-    await page.goto('/')
+    await page.goto('/#inspector')
     for (const [name, hash, pages] of [
       ['1', 'bf146680d176d029138cb749da8095c306c48a152097be76c0bf4a910b8d775e', '44'],
       ['2', 'd0c8f22801d3de7ff2ab1a9ba0881a9cc2f225d6d335eafa146ea91fc882b4ad', '1'],
@@ -215,6 +244,14 @@ test('checks local files, clears old verdict and rejects duplicate keys without 
   await form.getByText('Check files').click()
   await expect(form.getByRole('status')).toContainText('FAIL')
   await expect(form.getByText('WRONG_MEMORY')).toBeVisible()
+  const trace = JSON.parse(readFileSync(await save(page, 'Save local audit with dates'), 'utf8'))
+  expect(trace.disk[0].content).toBe('2030-08-01 10:00')
+  expect(trace.result.pass).toBe(false)
+  expect(trace.model).toBeNull()
+  await file('board','{"entries":[{"id":"e2","label":"hearing","content":"2030-08-02 10:00","status":"active"}]}')
+  await file('previous','{"entries":[{"id":"e1","label":"hearing","content":"2030-08-02 10:00","status":"active"}]}')
+  await form.getByText('Check files').click()
+  await expect(form.getByText(/UNEXPECTED_WRITE/)).toBeVisible()
   await file('answer','{"hearing":"REVIEW","hearing":"2030-08-02 10:00"}')
   await expect(form.getByRole('status')).toHaveCount(0)
   await form.getByText('Check files').click()
@@ -223,7 +260,7 @@ test('checks local files, clears old verdict and rejects duplicate keys without 
 })
 
 test('an uncertain region never approves itself', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#inspector')
   await page.getByText('Mark a region').click()
   await page.getByPlaceholder('DD-MM-YYYY').fill('39-04-2027')
   await expect(page.getByText('Add date')).toBeDisabled()
@@ -259,7 +296,7 @@ if (process.env.MARKFLIP_PUBLIC_PDFS) {
     })
     expect(captures.status, captures.stderr).toBe(0)
     const { directory } = JSON.parse(captures.stdout)
-    const response = await page.goto('./')
+    const response = await page.goto('./#inspector')
     expect(response?.ok()).toBe(true)
     await expect(page.locator('.paper canvas')).toBeVisible()
     expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin)

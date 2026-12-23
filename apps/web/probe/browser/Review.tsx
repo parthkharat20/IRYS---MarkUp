@@ -24,6 +24,7 @@ import {
   type Result,
 } from '../core/index'
 import { download, example, readFile, type Source } from './files'
+import { traceBytes } from '../core/trace'
 import type { DateCandidate } from './reader'
 import { DocumentPane } from './DocumentPane'
 import { Preview, Region } from './Inspection'
@@ -504,6 +505,9 @@ function Results({ source, saved, edit }: { source: Source; saved: Saved; edit: 
                 >
                   Save raw observation
                 </button>
+                <button className="secondary" onClick={() => download(traceBytes('field', {
+                  key: saved.key, observation: latest.observed, result: latest.result,
+                }), 'field-trace.json')}>Save field trace</button>
               </div>
             </div>
           )}
