@@ -1,6 +1,6 @@
 # IRYS Prove & Build · Challenge 02
 
-[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Narrated MP4](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
+[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [92-second YouTube walkthrough](https://youtu.be/PGDrySKGW6E) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
 
 ## Submission pitch
 
@@ -47,7 +47,7 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 ## Before filing
 
 - Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. The signed-in form lists a public repository with README and licence, and a walkthrough of up to three minutes.
-- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The narrated MP4 is on the project site. The form names YouTube or LinkedIn for the demo-video post. An X post can separately recruit testers.
+- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The [public YouTube walkthrough](https://youtu.be/PGDrySKGW6E) features the author’s introduction and narration. The [X pilot invitation](https://x.com/ParthK70372/status/2136759480755061048) asks five testers to try a public tender.
 - [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run scored 0/3. In the separate sequential chat, the original passed 3/3 and the amendment and identical repeat question each scored 0/3. These runs cannot diagnose the cause. File redelivery, in-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
 - The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
@@ -60,4 +60,4 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 4. Use the identical prompts and pinned documents in ChatGPT, Claude and Gemini. Compare within the same case and delivery condition.
 5. Save full screenshots and verbatim answers privately, with provider mode, timestamp, source hashes and elapsed seconds when observed. Paste normalized values into the strict grader.
 6. Ask at least five external testers for consented GitHub issues before 31 December. Ingest verified completions and separately labelled repeats using the [ledger workflow](TRIALS.md).
-7. Confirm signed-in event deliverables, upload the [83-second demo](markflip-demo.mp4) to YouTube or LinkedIn as appropriate, and share it with **#ProveItWithIRYS**.
+7. Use the public YouTube link in Challenge 02. Review the form and obtain the entrant’s approval before submitting.

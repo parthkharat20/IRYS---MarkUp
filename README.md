@@ -2,7 +2,7 @@
 
 **Audit deadline changes across PDFs, AI answers, and saved state.**
 
-[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the narrated demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
+[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
 
 [![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -16,6 +16,10 @@ In fresh chats using the same prompt and two public issuer links, Irys Thorough,
 [![Irys dashboard with the saved tender conversation and Thorough mode selected. Personal greeting masked.](assets/readme/irys-dashboard.jpg)](docs/HOSTED-VIDEO.md)
 
 [Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation and integration](#installation-and-integration) · [Development](#development)
+
+## Start with the tender amendment
+
+Open the hosted result and switch from **Original** to **Amendment**. Compare the November 11 answer with the issuer’s November 10 submission row, then use **Copy exact prompt** and the issuer PDFs to run the test yourself. MarkFlip grades the reply locally against three reviewed fields. [Open the hosted case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Read the reproduction guide](docs/HOSTED-DEMO.md)
 
 ## Who it is for
 

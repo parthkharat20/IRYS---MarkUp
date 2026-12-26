@@ -1,5 +1,10 @@
 # Current handoff
 
+## Challenge 02 submission
+
+- Published the [92-second walkthrough](https://youtu.be/PGDrySKGW6E) with the author’s introduction and narration. The Hack2skill entry is pending entrant approval.
+- Published the [X tester invitation](https://x.com/ParthK70372/status/2136759480755061048). External trials count only after a verified, consented receipt. The native video post is pending media attachment.
+
 ## Submission cut · 26 December
 
 The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard capture, the saved tender chat title and the Thorough mode selector. It shows the four passing URL runs alongside the separate Quick attachment sequence. The signed-in Challenge 02 form confirms equal judging weights and names YouTube or LinkedIn for the video. The public issue list still contained zero trial reports on 26 December.

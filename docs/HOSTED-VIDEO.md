@@ -1,6 +1,8 @@
 # MarkFlip submission video
 
-[Watch the 83-second narrated story](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge rerun guide](HOSTED-DEMO.md)
+[Watch the final 92-second submission walkthrough on YouTube](https://youtu.be/PGDrySKGW6E) · [Watch the earlier 83-second cut](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge rerun guide](HOSTED-DEMO.md)
+
+The submission cut opens with Parth Kharat on camera and uses his narration throughout. The transcript and credits below describe the earlier cut linked above.
 
 | Time | Narration |
 | --- | --- |
