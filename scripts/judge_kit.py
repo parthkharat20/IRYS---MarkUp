@@ -36,7 +36,8 @@ FILES = [
 ]
 EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
 fcc-text.json fields.json fresh-events.json fresh.json hosted-attachments-mhi.json
-hosted-sequence-mhi.json manifest.json observations.json
+hosted-sequence-mhi.json hosted-same-prompt-quick.json hosted-url-irys-thorough.json
+hosted-url-chatgpt.json hosted-url-claude.json hosted-url-gemini.json manifest.json observations.json
 pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json
 stream-brief.txt stream-images.json stream-plan.json stream-keys.json stream-sol-events.json stream-sol.json
 stream-terra-events.json stream-terra.json text.json""".split()
@@ -81,7 +82,7 @@ def bundle() -> bytes:
         b"See docs/COMPARISON.md for methods and benchmarks/comparison for outputs.\n"
         b"The optional PDF recapture instructions refer to the full project.\n"
         b"No private documents, issuer PDFs, model weights or Git history are bundled.\n"
-        b"Video https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4\n"
+        b"Final submission video https://youtu.be/PGDrySKGW6E\n"
     )
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w") as archive:

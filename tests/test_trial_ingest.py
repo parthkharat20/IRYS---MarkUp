@@ -54,3 +54,27 @@ def test_ingest_deduplicates_and_keeps_only_receipt(tmp_path: Path) -> None:
 def test_reject_unsupported_or_unconsented_receipts(change: dict[str, object]) -> None:
     with pytest.raises(ValueError):
         SCRIPT["from_issue"](issue({**receipt(), **change}))
+
+
+def test_crlf_with_surrounding_notes_and_repeat_receipts(tmp_path: Path) -> None:
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text('{"schema":"markflip-trial-ledger/v1","runs":[]}', encoding="utf-8")
+    first, repeat = receipt(), {**receipt(), "run": 2}
+    for number, data in [(42, first), (43, repeat)]:
+        export = issue(data, number)
+        export["body"] = (
+            "My notes before the receipt.\r\n\r\n  ~~~~JSON\r\n"
+            + json.dumps(data, indent=2).replace("\n", "\r\n")
+            + "\r\n  ~~~~\r\nMy notes after it."
+        )
+        SCRIPT["append_trial"](ledger, SCRIPT["from_issue"](export))
+    assert [entry["receipt"] for entry in json.loads(ledger.read_bytes())["runs"]] == [first, repeat]
+    assert "My notes" not in ledger.read_text(encoding="utf-8")
+
+
+def test_reject_multiple_receipts_and_duplicate_json_keys() -> None:
+    export = issue(receipt())
+    with pytest.raises(ValueError, match="exactly one"):
+        SCRIPT["from_issue"]({**export, "body": f'{export["body"]}\n{export["body"]}'})
+    with pytest.raises(ValueError, match="Duplicate JSON field"):
+        SCRIPT["from_issue"]({**export, "body": str(export["body"]).replace('"run": 1', '"run": 1, "run": 2')})

@@ -36,7 +36,11 @@ export function Hosted() {
           event.preventDefault()
           document.getElementById('hosted-reproduce')?.scrollIntoView()
         }}>Reproduce the test</a>
-        <a href="./markflip-demo.mp4">Watch the narrated demo</a>
+        <a href="https://youtu.be/PGDrySKGW6E">Watch the 92-second submission video</a>
+        <a href="#hosted-scoreboard" onClick={event => {
+          event.preventDefault()
+          document.getElementById('hosted-scoreboard')?.scrollIntoView()
+        }}>See scoreboard and caveats</a>
         <a href={root + 'docs/HOSTED-IRYS.md#observed-hosted-result'}>Read the evidence</a>
         <a href="#pdf-tests">See verified PDF tests</a>
       </div>
@@ -68,7 +72,7 @@ export function Hosted() {
     <section className="panel replay" id="hosted-reproduce">
       <h2>Run the same check in Workbench</h2>
       <ol>
-        <li>Start a new private Quick chat. Upload the <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf">original notice</a> and send the prompt below.</li>
+        <li>Verify the issuer PDFs with the hash checks in the grader below. Start a new private Quick chat. Upload the <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf">original notice</a> and send the prompt below.</li>
         <li>In the same chat, attach only the <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf">addendum</a> and send the exact prompt again.</li>
         <li>Send the same question once more with the existing attachments. Grade all three values against the reviewed table above.</li>
       </ol>

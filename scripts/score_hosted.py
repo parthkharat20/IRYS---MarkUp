@@ -20,6 +20,16 @@ def main() -> None:
     stages.append(
         ("fresh_pair", {row["task"]: row["answer_ist"] for row in fresh["answer_rows"]}, "expected_ist")
     )
+    for label, artifact in [
+        ("fresh_suite_pair", "hosted-same-prompt-quick.json"),
+        ("url_irys_thorough", "hosted-url-irys-thorough.json"),
+        ("url_chatgpt", "hosted-url-chatgpt.json"),
+        ("url_claude", "hosted-url-claude.json"),
+        ("url_gemini", "hosted-url-gemini.json"),
+    ]:
+        capture = json.loads((COMPARISON / artifact).read_text(encoding="utf-8"))
+        answers = {row["task"]: row["answer_ist"] for row in capture["answer_rows"]}
+        stages.append((label, answers, "expected_ist"))
     for name, answers, column in stages:
         expected = {row["task"]: row[column] for row in key}
         if set(answers) != set(expected):

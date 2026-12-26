@@ -129,8 +129,22 @@
   overflow-wrap: anywhere;
 }
 .trial-share pre { overflow: auto; max-width: 100%; }
-.scoreboard td > div { display: grid; justify-items: start; gap: 4px; }
-.scoreboard td a { max-width: 220px; white-space: normal; font-size: 13px; }
+.scoreboard-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+.scoreboard-groups section { min-width: 0; }
+.scoreboard-groups ul { list-style: none; margin: 0; padding: 0; }
+.scoreboard-groups li {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.scoreboard-groups li .row { gap: 4px 10px; }
 .inspector-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

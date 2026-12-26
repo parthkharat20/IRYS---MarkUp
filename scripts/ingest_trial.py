@@ -103,10 +103,15 @@ def from_issue(issue: Any) -> dict[str, Any]:
         raise ValueError("Issue must belong to the MarkFlip repository.")
     if not isinstance(body, str):
         raise ValueError("Issue body is missing.")
-    blocks = re.findall(r"(?m)^```json[ \t]*\r?\n([\s\S]*?)\r?\n```[ \t]*$", body)
-    if len(blocks) != 1 or len(blocks[0]) > 4096:
+    blocks = list(re.finditer(
+        r"^ {0,3}(?P<fence>`{3,}|~{3,})json[ \t]*\n"
+        r"(?P<body>[\s\S]*?)\n {0,3}(?P=fence)[ \t]*$",
+        body.replace("\r\n", "\n"),
+        re.MULTILINE | re.IGNORECASE,
+    ))
+    if len(blocks) != 1 or len(blocks[0]["body"]) > 4096:
         raise ValueError("Provide exactly one fenced JSON trial receipt.")
-    receipt = validate_receipt(json.loads(blocks[0], object_pairs_hook=unique_fields))
+    receipt = validate_receipt(json.loads(blocks[0]["body"], object_pairs_hook=unique_fields))
     return {"issue": number, "provenance": "Community self-reported", "receipt": receipt}
 
 

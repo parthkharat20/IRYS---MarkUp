@@ -1,3 +1,40 @@
+import { decode, encode, Invalid, JSON_LIMIT } from './index.js'
+
+/** Accept presentation-only changes before applying the exact-value grader. */
+export function gradeHostedReply(key: Record<string, string>, raw: Uint8Array, instruction: string) {
+  if (raw.byteLength > JSON_LIMIT) throw new Invalid('SIZE_LIMIT', 'answers')
+  let text: string
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(raw)
+  } catch {
+    throw new Invalid('INVALID_JSON', 'answers')
+  }
+  const normalizations: string[] = []
+  const fence = /^\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n\x60{3}$/i.exec(text.trim())
+  if (fence) {
+    text = fence[1]
+    normalizations.push('Removed an enclosing Markdown code fence')
+  }
+
+  // Match ordinary JSON strings whole so quotation marks inside values stay intact.
+  const quoted = text.replace(/"(?:[^"\\]|\\.)*"|“(?:[^”\\]|\\.)*”/g, token =>
+    token.startsWith('“') ? '"' + token.slice(1, -1) + '"' : token,
+  )
+  if (quoted !== text) normalizations.push('Converted curly JSON string delimiters')
+
+  let input = decode(encode(quoted), 'answers')
+  if (/\bIST\b/.test(instruction) && input && typeof input === 'object' && !Array.isArray(input)) {
+    let stripped = false
+    input = Object.fromEntries(Object.entries(input).map(([field, value]) => {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} IST$/.test(value)) return [field, value]
+      stripped = true
+      return [field, value.slice(0, -4)]
+    }))
+    if (stripped) normalizations.push('Removed the explicit IST suffix from timestamps')
+  }
+  return { ...gradeAnswers(key, input), normalizations }
+}
+
 export function gradeAnswers(key: Record<string, string>, input: unknown) {
   if (input === null || typeof input !== 'object' || Array.isArray(input))
     throw Error('Provide one JSON object keyed by the case’s field IDs.')

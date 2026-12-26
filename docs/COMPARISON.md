@@ -1,6 +1,6 @@
 # Did the obsolete deadline survive?
 
-[Blind challenge](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence replay](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [Walkthrough](walkthrough.mp4) · [Run files](../benchmarks/comparison/)
+[Blind challenge](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence replay](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [68-second local replay archive](walkthrough.mp4) · [Run files](../benchmarks/comparison/)
 
 A bid operations engineer needs to decide whether to release an amendment workflow. One question tests the PDF conversion. Can a reader distinguish the cancelled date? A second tests the answer. Did the agent identify the revision? A third tests persistence. Does its saved memory have exactly one correct active value per deadline? A task system needs its own export before anyone can claim the team’s calendar changed.
 

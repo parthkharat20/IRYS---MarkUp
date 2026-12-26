@@ -1,6 +1,6 @@
 # External trial ledger
 
-The [public ledger](../benchmarks/trials/ledger.json) starts with **zero verified external runs**. It counts completed, consented receipts from real outside testers after maintainer review. It does not count site visits, developer runs, demonstrations, distinct people or social views. A reviewed report remains **Community self-reported** unless separately corroborated. The counter measures admitted reports and does not certify reproduction of a vendor result.
+The [public ledger](../benchmarks/trials/ledger.json) has **zero verified external runs** as of the 26 December check. It counts completed, consented receipts from real outside testers after maintainer review. It does not count site visits, developer runs, demonstrations, distinct people or social views. A reviewed report remains **Community self-reported** unless separately corroborated. The counter measures admitted reports and does not certify reproduction of a vendor result.
 
 ## Share a result
 
@@ -19,5 +19,7 @@ gh issue view 42 --repo parthkharat20/IRYS---MarkUp --json number,body,url > /tm
 python3 scripts/ingest_trial.py /tmp/markflip-issue-42.json --confirmed-external
 git diff -- benchmarks/trials/ledger.json
 ```
+
+An issue may include prose before or after its single fenced JSON receipt. LF and CRLF are accepted. Keep repeat attempts in distinct issues with their own run numbers. The ledger deduplicates by issue number. A reviewer confirms distinct people and repeat attempts from their reports.
 
 The script retains only the issue number, provenance and the exact consented receipt. Issue text, usernames and contact details stay out of the ledger. Keep raw evidence and tester identities outside the repository.

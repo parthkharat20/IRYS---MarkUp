@@ -1,10 +1,10 @@
 # The deadline moved. The answer moved to the wrong day.
 
-[Open the interactive demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the narrated demo](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/#hosted) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
+[Open the interactive demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the final 92-second submission video](https://youtu.be/PGDrySKGW6E) · [Video archive](HOSTED-VIDEO.md) · [Hosted methods and limits](HOSTED-IRYS.md) · [Recorded answers](../benchmarks/comparison/hosted-sequence-mhi.json)
 
 India’s Ministry of Heavy Industries moved a bid deadline to **10 November 2026, 16:00 IST**. In a hosted Irys Workbench Quick chat, the original notice passed **3/3**. After the addendum was attached, Irys answered **11 November at 16:00** for the bid, requested review for technical opening and put internal review one day late. The same question in that chat produced the same values. Both post-amendment answers scored **0/3**.
 
-The narrated film uses cropped captures of the saved Workbench chat, page 1 of the issuer addendum, and the MarkFlip browser app. Animated outlines identify the relevant dates. The dashboard captures show the actual responses and exclude account details. [Video transcript and credits](HOSTED-VIDEO.md)
+The earlier narrated 83-second cut uses cropped captures of the saved Workbench chat, page 1 of the issuer addendum, and the MarkFlip browser app. Animated outlines identify the relevant dates. The dashboard captures show the actual responses and exclude account details. [Video transcript and credits](HOSTED-VIDEO.md)
 
 ## Walkthrough · about 90 seconds
 
@@ -33,4 +33,4 @@ Run this command from the repository root.
 python3 scripts/score_hosted.py
 ```
 
-Expect `original 3/3 PASS`, `amendment 0/3 FAIL`, `repeat_question 0/3 FAIL`, and `fresh_pair 0/3 FAIL`. The command reads the public evidence files and prints the exact mismatches. It makes no calls to Workbench. One known case and one operator produced the observed runs. The URL diagnostic passed 12/12 with different prompting and source delivery. We did not isolate the cause of the hosted answer errors or observe hosted task state.
+Expect `original 3/3 PASS`, then four 0/3 attachment answers named `amendment`, `repeat_question`, `fresh_pair` and `fresh_suite_pair`. The four matched URL answers each grade 3/3. This replays one tender from saved transcripts without calling providers. The older 12/12 Quick URL diagnostic used different prompting. The cause of the hosted answer errors and hosted task state were unobserved. [Recorded conditions](HOSTED-IRYS.md) · [Matched rerun plan](HOSTED-COMPARISON-PLAN.md)

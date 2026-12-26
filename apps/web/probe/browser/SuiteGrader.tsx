@@ -1,14 +1,14 @@
 import { useRef, useState, type FormEvent } from 'react'
 import cases from '../../../../benchmarks/hosted-suite/cases.json'
 import keys from '../../../../benchmarks/hosted-suite/keys.json'
-import { gradeAnswers } from '../core/hosted-suite'
-import { decode, encode, serialize, sha256 } from '../core/index'
+import { gradeHostedReply } from '../core/hosted-suite'
+import { encode, serialize, sha256 } from '../core/index'
 import { defaultRun, type TrialRun } from '../core/trial'
 import { download, readFile } from './files'
 import { CopyText, RunFields, ShareTrial, validRun } from './Trial'
 
 type CaseId = keyof typeof cases
-type SavedGrade = { grade: ReturnType<typeof gradeAnswers>; run: TrialRun }
+type SavedGrade = { grade: ReturnType<typeof gradeHostedReply>; run: TrialRun }
 const root = 'https://github.com/parthkharat20/IRYS---MarkUp/blob/main/'
 
 function SourceCheck({source, index}: {source: (typeof cases)[CaseId]['sources'][number]; index: number}) {
@@ -51,7 +51,7 @@ function CaseRun({id}: {id: CaseId}) {
   function score(bytes: Uint8Array) {
     if (!validRun(run)) return setError('Enter a valid run number and elapsed time.')
     try {
-      setCurrent({grade: gradeAnswers(keys[id], decode(bytes, 'answers')), run})
+      setCurrent({grade: gradeHostedReply(keys[id], bytes, fixture.instruction), run})
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Invalid answer file.')
     }
@@ -73,6 +73,7 @@ function CaseRun({id}: {id: CaseId}) {
     <form onSubmit={submit}>
       <RunFields value={run} hosted onChange={value => {setRun(value); reset()}} />
       <label htmlFor="suite-input">Paste the answer JSON</label>
+      <p>Paste one JSON object, with or without a code fence. MarkFlip shows any formatting changes it applies.</p>
       <textarea id="suite-input" rows={4} spellCheck={false} value={input}
         onChange={event => {setInput(event.target.value); reset()}} onPaste={event => {
           const field = event.currentTarget
@@ -123,6 +124,7 @@ function CaseRun({id}: {id: CaseId}) {
     </div>}
     {error && <p role="alert">{error}</p>}
     {grade && current && <>
+      {grade.normalizations.length > 0 && <p role="status">Formatting applied. {grade.normalizations.join('. ')}.</p>}
       <p aria-live="polite"><strong>{baseline && comparing ? 'Run B · ' : ''}{grade.pass ? 'PASS' : 'FAIL'}</strong>
         {' · '}{grade.correct}/{grade.total} fields · {current.run.tool} · {current.run.delivery} · #{current.run.run} · Answer only
         {current.run.elapsedSeconds !== null && ` · ${current.run.elapsedSeconds}s`}</p>

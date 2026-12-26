@@ -1,5 +1,13 @@
 # Current handoff
 
+## Evidence and grader audit after `ebe8cf0`
+
+- The revised scoreboard exposes every recorded condition and its provenance. The offline replay and judge ZIP now regrade all five Quick attachment answers and all four matched URL answers. The four post-amendment Quick failures occurred across three attachment chats on one tender. The archived data and published counts remain intact.
+- Browser and CLI share the same formatting rules for a single enclosing fence, curly JSON quotes and explicit IST suffixes on IST timestamps. The app reports any changes. Trial ingestion accepts CRLF and surrounding prose while requiring one consented, redacted receipt.
+- Replayed the pinned Blackboard 0.2.4 control locally and checked the unsent draft. New hosted PDF comparisons, real external adoption and an independent destination export remain open. The public issue queue and ledger each had zero entries at this audit.
+- Verified 102 Python tests, 21 Node tests and 24 local Chromium checks with public issuer PDFs. Ruff, mypy, the foundation check, and the extracted replay ZIP also passed.
+- Changes are local pending publication approval. The owner’s [matched run and cutoff checklist](docs/HOSTED-COMPARISON-PLAN.md) covers verified uploads, additional tenders, consented receipts, the final video and the filed Hack2skill entry.
+
 ## Independent pilot recruitment · 26 December
 
 - Published a [bring-your-own-PDF invitation on X](https://x.com/ParthK70372/status/2136825687931830427) for five testers and one sandbox workflow owner. Added the receipt and export instructions to the thread and sent three tailored invites to builders working on document verification, contract revisions and policy versioning.
@@ -17,7 +25,7 @@
 - Published the [92-second walkthrough](https://youtu.be/PGDrySKGW6E) with the author’s introduction and narration. The entrant confirmed submitting MarkFlip to Hack2skill under Challenge 02.
 - Published the [X tester invitation](https://x.com/ParthK70372/status/2136759480755061048). External trials count only after a verified, consented receipt. The native video post is pending media attachment.
 
-## Submission cut · 26 December
+## Earlier 83-second cut · 26 December
 
 The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard capture, the saved tender chat title and the Thorough mode selector. It shows the four passing URL runs alongside the separate Quick attachment sequence. The signed-in Challenge 02 form confirms equal judging weights and names YouTube or LinkedIn for the video. The public issue list still contained zero trial reports on 26 December.
 
@@ -25,7 +33,7 @@ The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard cap
 
 - In fresh chats with the same prompt and two issuer URLs, Irys Thorough, ChatGPT, Claude and Gemini each returned 3/3 reviewed values. The provider-side bytes could not be independently verified. The results are filed under **url** in the [scoreboard](benchmarks/hosted-suite/scoreboard.json). A fresh Quick URL retry hit another client-side exception. The earlier Quick attachment run remains a separate condition.
 - The five-tester X invitation had zero replies when checked, and the public repository had no trial issues.
-- The [70-second narrated submission video](docs/HOSTED-VIDEO.md) follows a bid coordinator through the source, the missed date, the replay, and the saved-state check.
+- The earlier 70-second narrated draft followed a bid coordinator through the source, the missed date, the replay, and the saved-state check.
 
 ## Recruitment and Thorough follow-up
 
@@ -41,7 +49,7 @@ The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard cap
 
 - The hosted page now runs all eight public development cases locally, verifies selected PDFs against the manifest, compares two runs for the same case, and exports opt-in redacted receipts. The inspector and Blackboard snapshot check use the same receipt flow.
 - The public scoreboard contains four owner-transcribed hosted Quick stages and four verified local model stages. Denominators stay separate. Other combinations show **Not yet run**. The [trial ledger](docs/TRIALS.md) contains **zero verified external runs**. It changes only after maintainer review of a consented GitHub issue.
-- The updated [64-second narrated demo](docs/HOSTED-VIDEO.md) opens with the observed one-day mismatch, shows the issuer rows, then uses real runner captures and the separately labelled local state control. The original recorded artifacts are unchanged.
+- The earlier 64-second narrated draft opened with the observed one-day mismatch, shows the issuer rows, then used real runner captures and the separately labelled local state control. The original recorded artifacts are unchanged.
 - Release verification passed 100 Python tests, 19 Node tests and 20 local Chromium tests, including the 375px runner, field and state receipts, and issuer hash checks. Scoped Ruff and mypy, both replay commands, the static build and the foundation check passed.
 - The submission still needs new same-prompt hosted comparisons, signed-in deliverable confirmation and outside use. The [submission checklist](docs/SUBMISSION.md#owner-run-sheet) lists the next attempts.
 

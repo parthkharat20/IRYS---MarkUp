@@ -4,6 +4,8 @@ On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill
 
 ## Observed hosted result
 
+All hosted answers below use the same Ministry tender. The attachment data contains **five graded answers across three chats**. Original-only passed 3/3, and four answers after the amendment scored 0/3. The four same-prompt URL runs each scored 3/3. These answer-only observations do not establish a cross-tool PDF ranking or reveal Workbench's internal cause. [Matched follow-up protocol](HOSTED-COMPARISON-PLAN.md)
+
 ### Fresh run with actual PDF attachments
 
 The owner manually uploaded the public Ministry original and addendum. Both filenames appeared as PDF attachment chips on the first submitted message in a fresh Workbench Quick chat. [The exact prompt and transcribed answer rows](../benchmarks/comparison/hosted-attachments-mhi.json) are public. The UI showed document review and four source markers. We did not independently hash the bytes held by Workbench or inspect its internal extraction.
@@ -27,6 +29,21 @@ In a separate fresh Quick chat, the owner first attached only `notice.pdf`. Afte
 | Identical question repeated in the same chat | 2026-11-11 16:00 | REVIEW | 2026-11-04 16:00 | 0/3 · FAIL |
 
 The addendum explicitly moves submission to 10 November and technical opening to 11 November in rows 5 and 6 of page 1. The hosted answer attributed the opening date to the bid and said the opening replacement was absent or unclear. The seven-day calculation was consistent with the incorrect bid date. The same failed values persisted on the repeated question. The terms of this test distinguish a same-chat append and repeated question from document replacement, file redelivery, or a fresh session. No independent task export was captured. The observed symptoms do not identify an internal retrieval, parsing, or reasoning cause.
+
+### Fresh suite-prompt attachment run
+
+The [newer fresh Quick attempt](../benchmarks/comparison/hosted-same-prompt-quick.json) scored 0/3. The operator observed both attachment chips, and the local bytes were not independently verified before upload. The raw reply uses curly quotes and IST suffixes. The normalized answer still used the opening date for submission, requested review on opening and moved the internal check one day late. The subsequent Thorough attempt failed before sending and yielded no grade.
+
+### Matched fresh issuer-URL runs
+
+| Tool and displayed mode | Answer grade |
+| --- | --- |
+| [Irys Workbench Thorough](../benchmarks/comparison/hosted-url-irys-thorough.json) | 3/3 |
+| [ChatGPT 6.2 Sol Medium](../benchmarks/comparison/hosted-url-chatgpt.json) | 3/3 |
+| [Claude Sonnet 5.6 Medium](../benchmarks/comparison/hosted-url-claude.json) | 3/3 |
+| [Gemini · Neon at send, Helium High at completion](../benchmarks/comparison/hosted-url-gemini.json) | 3/3 |
+
+Each fresh chat received the same suite question and the same two issuer URLs. The operator transcribed the visible replies. Provider-served bytes were not verified. The Gemini row documents the observed change in displayed mode, so its score cannot be assigned to one fixed model. These conditions differ from the Quick attachment runs.
 
 ### Public-URL diagnostic
 

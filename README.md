@@ -113,7 +113,8 @@ flowchart LR
 
 | Evidence | Observed result | Scope |
 | --- | --- | --- |
-| [Hosted Workbench PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3**. Same-chat amendment **0/3**. Repeat question **0/3**. Fresh chat with both PDFs **0/3**. | One known Ministry case and one operator. The repeat question reused the existing attachments. A separate public-URL diagnostic scored **12/12** across four prompts under a different setup. |
+| [Hosted Workbench Quick PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3**. Same-chat amendment, repeat question and two fresh-pair attempts **0/3 each**. | One Ministry tender and three chats. Attachment hashes were unverified. |
+| [Matched fresh URL runs](docs/HOSTED-IRYS.md#matched-fresh-issuer-url-runs) | Irys Thorough, ChatGPT, Claude and Gemini **3/3 each**. | Same prompt and URLs. Provider-side bytes were unverified. Gemini displayed Neon at send and Helium High at completion. [Matched PDF run plan](docs/HOSTED-COMPARISON-PLAN.md) |
 | [Issuer table and clock cases](docs/TENDER-AUDIT.md) | **10/11** reviewed timestamp values matched across BARC, BMC and West Bengal. One merged row required review. The 31-page IIT Dhanbad file is a separate unscored clock-ambiguity case. | Operator-reviewed public PDFs. Task registers used for comparisons are simulated. |
 | [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
 | [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
@@ -132,7 +133,7 @@ make evidence
 make blackboard
 ```
 
-The first command reproduces the four hosted grades shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
+The first command reproduces the five attachment grades and four matched URL grades shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
 
 ## Installation and integration
 

@@ -2,7 +2,13 @@
 
 [Watch the final 92-second submission walkthrough on YouTube](https://youtu.be/PGDrySKGW6E) · [Watch the earlier 83-second cut](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) · [Judge rerun guide](HOSTED-DEMO.md)
 
-The submission cut opens with Parth Kharat on camera and uses his narration throughout. The transcript and credits below describe the earlier cut linked above.
+The submission cut opens with Parth Kharat on camera and uses his narration throughout. The 92-second YouTube video is the entry’s canonical link.
+
+| Archive cut | What it shows |
+| --- | --- |
+| [83-second narrated MP4](https://parthkharat20.github.io/IRYS---MarkUp/markflip-demo.mp4) | Earlier dashboard and browser walkthrough. The transcript and credits below apply to this cut. |
+| [68-second local replay walkthrough](walkthrough.mp4) | Earlier single-matter local demo. |
+| [50-second hosted replay](hosted-walkthrough.webm) | Earlier captioned Workbench and scripted state demo. |
 
 | Time | Narration |
 | --- | --- |
