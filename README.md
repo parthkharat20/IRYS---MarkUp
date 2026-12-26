@@ -2,7 +2,7 @@
 
 **Verify revised deadlines across source PDFs, AI answers, and saved tasks.**
 
-[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Read the submission](docs/SUBMISSION.md)
+[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See verified PDF tests](#verified-tests-on-public-pdfs) · [Read the submission](docs/SUBMISSION.md)
 
 [![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -96,9 +96,20 @@ flowchart LR
 
 ## Evaluation
 
-**18 signed-out browser checks passed on the public deployment, including inspection of 10 issuer PDFs.** Two cases expand the test suite beyond the demo. An image-only Nagapattinam corrigendum required review. An AIC BARC extension written in prose also required review, while date-only controls rejected the superseded value and accepted the reviewed date. See the issuer files, exact hashes, original browser exports and commands. [Verification evidence](docs/TEST-EVIDENCE.md)
+### Verified tests on public PDFs
+
+**18 browser checks passed on the public deployment, including inspection of 10 issuer PDFs.** These two recent cases show when MarkFlip asks for review and how it handles a superseded date.
+
+| Issuer PDF | Observed result in MarkFlip | Proof |
+| --- | --- | --- |
+| [Nagapattinam seed-processing corrigendum, p. 2](https://cdn.s3waas.gov.in/s3c203d8a151612acf12457e4d67635a95/uploads/2026/08/17864267124405.pdf#page=2) | The scanned page rendered. MarkFlip displayed **Review required · No text layer found** and offered no automatic approval. | [Live app screenshot](assets/readme/nagapattinam-review.png) |
+| [AIC BARC compliance management extension, p. 3](https://www.barc.gov.in/technologies/advtcompliance_agency_sept2025.pdf#page=3) | The extracted sentence returned **REVIEW · UNSUPPORTED**. With manually prepared date-only inputs, retaining 9 September alongside 16 September returned **FAIL · OLD_UNMARKED**. The revised date alone returned **PASS · PRESERVED**. | [Screenshot](assets/readme/aic-barc-review.png) · [Review trace](benchmarks/browser-evidence/aic-barc-prose.json) · [Fail trace](benchmarks/browser-evidence/aic-barc-stale.json) · [Pass trace](benchmarks/browser-evidence/aic-barc-revised.json) |
+
+[Full verification report and rerun commands](docs/TEST-EVIDENCE.md) · [Source SHA-256 hashes](benchmarks/browser-evidence/sources.json)
 
 [![The live MarkFlip inspector shows the scanned Nagapattinam corrigendum and requests human review because it has no text layer.](assets/readme/nagapattinam-review.png)](docs/TEST-EVIDENCE.md#two-new-issuer-pdfs)
+
+### Other measured results
 
 | Evidence | Observed result | Scope |
 | --- | --- | --- |
