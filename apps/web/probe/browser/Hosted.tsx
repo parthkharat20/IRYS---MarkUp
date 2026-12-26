@@ -38,6 +38,7 @@ export function Hosted() {
         }}>Reproduce the test</a>
         <a href="./markflip-demo.mp4">Watch the narrated demo</a>
         <a href={root + 'docs/HOSTED-IRYS.md#observed-hosted-result'}>Read the evidence</a>
+        <a href="#pdf-tests">See verified PDF tests</a>
       </div>
     </div>
     <section className="panel replay" aria-label="Hosted answer comparison">

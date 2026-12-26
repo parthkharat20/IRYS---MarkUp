@@ -2,7 +2,7 @@
 
 **Verify revised deadlines across source PDFs, AI answers, and saved tasks.**
 
-[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See verified PDF tests](#verified-tests-on-public-pdfs) · [Read the submission](docs/SUBMISSION.md)
+[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See verified PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) · [Read the submission](docs/SUBMISSION.md)
 
 [![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

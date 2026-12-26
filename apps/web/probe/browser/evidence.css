@@ -152,3 +152,28 @@
   .run-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inspector-steps { grid-template-columns: 1fr; }
 }
+
+.pdf-test-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pdf-test-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f1f4fa;
+}
+.pdf-source-hash { margin: 12px 0; overflow-wrap: anywhere; }
+.proof .pdf-source-hash summary { font-size: 14px; }
+.pdf-test-results { list-style: none; padding: 0; }
+.pdf-test-results li { display: grid; gap: 4px; padding: 9px 0; border-top: 1px solid var(--line); }
+.pdf-test-results button { justify-self: start; }
+.pdf-test-grid li + li { margin-top: 4px; }
+@media (max-width: 710px) {
+  .pdf-test-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

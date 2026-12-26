@@ -122,8 +122,11 @@ export function Evidence() {
       <h1>Did the old deadline stay active?</h1>
       <p>The bid moved from 13 October to 10 November. Follow three dates from a public
         amendment into an AI agent’s saved memory.</p>
-      <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1"
-         target="_blank" rel="noreferrer">Read the amendment · rows 5–6 <ExternalLink size={14}/></a>
+      <div className="row">
+        <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1"
+          target="_blank" rel="noreferrer">Read the amendment · rows 5–6 <ExternalLink size={14}/></a>
+        <a href="#pdf-tests">See verified PDF tests</a>
+      </div>
     </div>
     <section className="panel replay">
       <div className="row">

@@ -13,7 +13,8 @@ async function open(page: Page, name: string, target: number, total: number) {
   const digest = sources[name].sha256
   expect(createHash('sha256').update(readFileSync(path)).digest('hex')).toBe(digest)
   const response = await page.goto('./#inspector')
-  expect(response?.ok()).toBe(true)
+  if (response) expect(response.ok()).toBe(true)
+  await expect(page.getByRole('heading', { name: 'PDF inspector', exact: true })).toBeVisible()
   await page.locator('#pdf-file').setInputFiles(path)
   await expect(page.locator('.digest')).toContainText(digest.slice(0, 12))
   for (let current = 1; current < target; current++) {
@@ -33,7 +34,50 @@ async function markDate(page: Page, date: string, bounds: [string, string, strin
   await page.getByRole('button', { name: 'Add date' }).click()
 }
 
+test('verified PDF tests render screenshots and verdicts on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto('./#evidence')
+  await page.getByRole('link', { name: 'See verified PDF tests' }).click()
+  await expect(page.getByRole('heading', { name: 'Verified PDF tests' })).toBeVisible()
+  await expect(page.getByText('Review required · No text layer found.')).toBeVisible()
+  for (const verdict of ['REVIEW · UNSUPPORTED', 'FAIL · OLD_UNMARKED', 'PASS · PRESERVED']) {
+    await expect(page.getByText(verdict, { exact: true })).toBeVisible()
+  }
+  await expect.poll(() => page.locator('.pdf-test-image').evaluateAll(
+    images => images.filter(image => (image as HTMLImageElement).naturalWidth > 0).length,
+  )).toBe(2)
+  await expect(page.getByRole('link', { name: 'Automated rerun commands' }))
+    .toHaveAttribute('href', /TEST-EVIDENCE[.]md#reproduce-the-two-new-cases$/)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+})
+
 if (directory) {
+  test('judges can download and regrade the published AIC BARC evidence', async ({ page }) => {
+    await page.goto('./#pdf-tests')
+    async function downloadButton(name: string) {
+      const event = page.waitForEvent('download')
+      await page.getByRole('button', { name, exact: true }).click()
+      return (await (await event).path())!
+    }
+    const key = await downloadButton('Save reviewed test')
+    const observations = []
+    for (const [name, verdict] of [
+      ['prose', 'REVIEW · UNSUPPORTED'],
+      ['stale', 'FAIL · OLD_UNMARKED'],
+      ['revised', 'PASS · PRESERVED'],
+    ]) {
+      observations.push({ path: await downloadButton('Save ' + name + ' observation'), verdict })
+    }
+
+    await open(page, 'aic-barc.pdf', 3, 3)
+    await page.locator('#key-file').setInputFiles(key)
+    await expect(page.getByRole('heading', { name: 'Reviewed test' })).toBeVisible()
+    for (const { path, verdict } of observations) {
+      await page.locator('#obs-file').setInputFiles(path)
+      await expect(page.locator('.outcome')).toContainText(verdict)
+    }
+  })
+
   test('scanned Nagapattinam corrigendum renders but offers no automatic approval', async ({ page }, info) => {
     await open(page, 'nagapattinam.pdf', 2, 2)
     await expect(page.getByText('No text layer found')).toBeVisible()

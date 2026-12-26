@@ -2,7 +2,7 @@
 
 **26 December 2026 · Signed-out Chromium · GitHub Pages**
 
-The public browser suite ran the live MarkFlip site with 10 issuer PDFs in the inspector. Two of those documents were new to the development suite. This report records what each check measured and links to the evidence it produced. [Open the tested deployment](https://parthkharat20.github.io/IRYS---MarkUp/)
+The public browser suite ran the live MarkFlip site with 10 issuer PDFs in the inspector. Two of those documents were new to the development suite. This report records what each check measured and links to the evidence it produced. [Open the tests on MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests)
 
 ## Two new issuer PDFs
 

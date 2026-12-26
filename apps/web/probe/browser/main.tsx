@@ -14,12 +14,14 @@ import { TenderDemo } from './TenderDemo'
 import { Hosted } from './Hosted'
 import './evidence.css'
 
+const PublicPdfTests = lazy(async () => ({default: (await import('./PublicPdfTests')).PublicPdfTests}))
 const Evidence = lazy(async () => ({default: (await import('./Evidence')).Evidence}))
 
 function route() {
   switch (location.hash) {
     case '#challenge': return 'challenge'
     case '#evidence': return 'evidence'
+    case '#pdf-tests': return 'pdf-tests'
     case '#tender-audit': return 'tender'
     case '#inspector': return 'inspector'
     default: return 'hosted'
@@ -194,7 +196,7 @@ function App() {
             >
               Blind challenge
             </button>
-            <button className={workspace === 'evidence' ? 'on' : ''} onClick={() => location.hash = 'evidence'}>
+            <button className={workspace === 'evidence' || workspace === 'pdf-tests' ? 'on' : ''} onClick={() => location.hash = 'evidence'}>
               Evidence
             </button>
             <button className={workspace === 'tender' ? 'on' : ''} onClick={() => location.hash = 'tender-audit'}>
@@ -303,6 +305,7 @@ function App() {
         {workspace === 'challenge' && <Challenge />}
         {workspace === 'hosted' && <Hosted />}
         {workspace === 'evidence' && <Suspense fallback={<p>Loading recorded runs…</p>}><Evidence /></Suspense>}
+        {workspace === 'pdf-tests' && <Suspense fallback={<p>Loading PDF tests…</p>}><PublicPdfTests /></Suspense>}
         {workspace === 'tender' && <TenderDemo openInspector={inspector} />}
       </main>
       <dialog ref={help}>
