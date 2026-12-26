@@ -2,7 +2,7 @@
 
 ## Independent pilot recruitment · 26 December
 
-- Published a [bring-your-own-PDF invitation on X](https://x.com/ParthK70372/status/2136825687931830427) for five testers and one sandbox workflow owner. Sent one [targeted invitation](https://x.com/ParthK70372/status/2136826011073589396) to a builder working on cross-document verification.
+- Published a [bring-your-own-PDF invitation on X](https://x.com/ParthK70372/status/2136825687931830427) for five testers and one sandbox workflow owner. Added the receipt and export instructions to the thread and sent three tailored invites to builders working on document verification, contract revisions and policy versioning.
 - Asked Hack2skill moderators through the Discord support ticket for an approved channel, following the community’s posting rules. Awaiting permission to share the invitation there.
 - Checked open and closed repository issues and the earlier recruitment thread. Zero completed outside trials and zero independent task exports were verified. The [pilot guide](docs/PILOT.md) explains how to send a redacted receipt or volunteer a separately observed export.
 
