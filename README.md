@@ -11,6 +11,10 @@
 
 [![MarkFlip Hosted result with the reviewed 10 November bid deadline and the recorded Workbench answer of 11 November.](assets/readme/hosted-result.png)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
+In fresh chats using the same prompt and two public issuer links, Irys Thorough, ChatGPT, Claude and Gemini each returned all three reviewed values. That comparison covers one tender. The Quick sequence above used file attachments. [Check the conditions and results](benchmarks/hosted-suite/scoreboard.json)
+
+[![Irys dashboard with the saved tender conversation and Thorough mode selected. Personal greeting masked.](assets/readme/irys-dashboard.jpg)](docs/HOSTED-VIDEO.md)
+
 [Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation and integration](#installation-and-integration) · [Development](#development)
 
 ## Who it is for

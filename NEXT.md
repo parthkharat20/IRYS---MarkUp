@@ -1,5 +1,9 @@
 # Current handoff
 
+## Submission cut · 26 December
+
+The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard capture, the saved tender chat title and the Thorough mode selector. It shows the four passing URL runs alongside the separate Quick attachment sequence. The signed-in Challenge 02 form confirms equal judging weights and names YouTube or LinkedIn for the video. The public issue list still contained zero trial reports on 26 December.
+
 ## Submission video and URL baselines
 
 - In fresh chats with the same prompt and two issuer URLs, Irys Thorough, ChatGPT, Claude and Gemini each returned 3/3 reviewed values. The provider-side bytes could not be independently verified. The results are filed under **url** in the [scoreboard](benchmarks/hosted-suite/scoreboard.json). A fresh Quick URL retry hit another client-side exception. The earlier Quick attachment run remains a separate condition.

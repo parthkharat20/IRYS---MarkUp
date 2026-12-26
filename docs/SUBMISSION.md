@@ -10,12 +10,12 @@ The hosted case shows an answer failure on a real amendment. A separate local Ir
 
 ## Where we stand
 
-The [event](https://hack2skill.com/event/irys_hackathon/) and supplied judging screenshots identify three criteria. Their numeric weights are unconfirmed. The [Irys research methodology](https://www.irys.ai/research) informs our strict scoring. Its benchmark results do not apply to this project.
+The signed-in [Challenge 02 form](https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6b17c4edf754aeba18a74bf1) weights product sense, engineering quality and go-to-market equally. The [Irys research methodology](https://www.irys.ai/research) informs our strict scoring. Its benchmark results do not apply to this project.
 
 | Criterion | Evidence today | Remaining risk |
 |---|---|---|
 | Product sense | A release check for teams turning bid amendments into tasks. One reviewed value, one agent answer and every active entry can be inspected together. | No observed customer workflow or willingness to pay. Count eligible revisions per team and time per check before sizing the opportunity. |
-| Engineering | Eight model sessions across two models. Both passed the five-step Indian tender and US filing sequence. The browser and CLI check separate exports, including repeat deliveries. The scripted client failed twice. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
+| Engineering | Four hosted tools each passed 3/3 on the same fresh-chat Ministry URL prompt. The attachment sequence in Quick exposed a one-day error. Eight local model sessions covered two models. Both local models passed the five-step Indian tender and US filing sequence. The browser and CLI check separate exports, including repeat deliveries. The scripted client failed twice. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
 | Distribution | Public GitHub repository, a no-login test runner, a captioned demo and consent-based receipts. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
 
 **Defensible difference.** Existing tools already detect strike marks, alert on tenders or measure extraction coverage. The useful check is whether a specific obsolete value survives conversion or still competes with its replacement in memory, even when the final answer looks right. See the [market review](strategy/PRODUCT_BET.md) and [pdfmux comparison](COMPARISON.md). Avoid a novelty claim about PDF parsing alone.
@@ -46,8 +46,8 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 
 ## Before filing
 
-- Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. Confirm the signed-in deadline and deliverables before filing.
-- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The narrated MP4 is on the project site. Confirm the required video platform before filing.
+- Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. The signed-in form lists a public repository with README and licence, and a walkthrough of up to three minutes.
+- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The narrated MP4 is on the project site. The form names YouTube or LinkedIn for the demo-video post. An X post can separately recruit testers.
 - [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run scored 0/3. In the separate sequential chat, the original passed 3/3 and the amendment and identical repeat question each scored 0/3. These runs cannot diagnose the cause. File redelivery, in-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
 - The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
@@ -60,4 +60,4 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 4. Use the identical prompts and pinned documents in ChatGPT, Claude and Gemini. Compare within the same case and delivery condition.
 5. Save full screenshots and verbatim answers privately, with provider mode, timestamp, source hashes and elapsed seconds when observed. Paste normalized values into the strict grader.
 6. Ask at least five external testers for consented GitHub issues before 31 December. Ingest verified completions and separately labelled repeats using the [ledger workflow](TRIALS.md).
-7. Confirm signed-in event deliverables, upload the [64-second demo](markflip-demo.mp4) to YouTube or LinkedIn as appropriate, and share it with **#ProveItWithIRYS**.
+7. Confirm signed-in event deliverables, upload the [83-second demo](markflip-demo.mp4) to YouTube or LinkedIn as appropriate, and share it with **#ProveItWithIRYS**.
