@@ -1,0 +1,10 @@
+{
+  "nagapattinam.pdf": {
+    "url": "https://cdn.s3waas.gov.in/s3c203d8a151612acf12457e4d67635a95/uploads/2026/08/17864267124405.pdf",
+    "sha256": "d2cf7001c50b3e83e558c2189bdfe06880805e082d84a00493e7b0c862825983"
+  },
+  "aic-barc.pdf": {
+    "url": "https://www.barc.gov.in/technologies/advtcompliance_agency_sept2025.pdf",
+    "sha256": "801b227bad87c21bdddf761145b705b9dcb604066f94fc5f1ada1e15ecfc991b"
+  }
+}

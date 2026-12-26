@@ -1,5 +1,11 @@
 # Current handoff
 
+## Post-submission evidence · 26 December
+
+- Ran 18 Chromium checks on the public Pages site, including inspection of 10 issuer PDFs. Two new public cases cover an image-only corrigendum and a prose extension. Published the source hashes, screenshots, original field traces and rerun commands in the [verification report](docs/TEST-EVIDENCE.md).
+- The verification run also passed 100 Python, 19 Node, 22 local probe Chromium and six task workspace Chromium tests. The hosted answer regrade, local Blackboard replay and issuer audit reproduced their recorded outcomes.
+- The published external trial ledger still has zero entries. Independent holdout labelling and an observed downstream export remain open under MF-02.
+
 ## Challenge 02 submission
 
 - Published the [92-second walkthrough](https://youtu.be/PGDrySKGW6E) with the author’s introduction and narration. The entrant confirmed submitting MarkFlip to Hack2skill under Challenge 02.

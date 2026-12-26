@@ -9,7 +9,7 @@ if (!baseURL || new URL(baseURL).protocol !== 'https:') {
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'workflow.spec.ts',
+  testMatch: ['workflow.spec.ts', 'public-evidence.spec.ts'],
   workers: 1,
   timeout: 60000,
   expect: { timeout: 20000 },

@@ -1,6 +1,6 @@
 # IRYS Prove & Build · Challenge 02
 
-[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [92-second YouTube walkthrough](https://youtu.be/PGDrySKGW6E) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
+[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [92-second YouTube walkthrough](https://youtu.be/PGDrySKGW6E) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Public PDF test evidence](TEST-EVIDENCE.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
 
 ## Submission pitch
 

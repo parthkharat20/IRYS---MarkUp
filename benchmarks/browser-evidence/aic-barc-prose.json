@@ -1,0 +1,71 @@
+{
+  "key": {
+    "version": "field-assertion/v1",
+    "sourceSha256": "801b227bad87c21bdddf761145b705b9dcb604066f94fc5f1ada1e15ecfc991b",
+    "review": "author",
+    "page": 3,
+    "rotation": 0,
+    "fieldId": "bid-submission-date",
+    "mode": "revised",
+    "testId": "bid-submission-date",
+    "revision": 1,
+    "locator": "Bid submission date",
+    "active": {
+      "lexeme": "16-09-2025",
+      "iso": "2025-09-16",
+      "box": {
+        "x": 0.568,
+        "y": 0.40700000000000003,
+        "w": 0.193,
+        "h": 0.018000000000000002
+      }
+    },
+    "old": {
+      "lexeme": "09-09-2025",
+      "iso": "2025-09-09",
+      "box": {
+        "x": 0.65,
+        "y": 0.36200000000000004,
+        "w": 0.183,
+        "h": 0.018000000000000002
+      }
+    },
+    "policy": "one-active-dmy/v1"
+  },
+  "observation": {
+    "version": "field-observation/v1",
+    "page": 3,
+    "fieldId": "bid-submission-date",
+    "sourceSha256": "801b227bad87c21bdddf761145b705b9dcb604066f94fc5f1ada1e15ecfc991b",
+    "selection": "manual",
+    "origin": "manual",
+    "stage": "preview",
+    "mapping": "unique",
+    "format": "plain",
+    "text": " The revised last date and time for submission is 16th September 2025, 5:00 PM.",
+    "extractor": "Pasted excerpt",
+    "extractorVersion": "1",
+    "configSha256": "a116c9ed46d6207734a43317d30fd88f52ac8634c37d904bbf4e41d865f90475",
+    "textSha256": "ac212f3afae0f223e0830df8d904cf4e7b3a8d1e7c9abcb8200219c909db8266"
+  },
+  "result": {
+    "version": "field-result/v1",
+    "sourceSha256": "801b227bad87c21bdddf761145b705b9dcb604066f94fc5f1ada1e15ecfc991b",
+    "fieldId": "bid-submission-date",
+    "page": 3,
+    "stage": "preview",
+    "extractor": "Pasted excerpt",
+    "extractorVersion": "1",
+    "origin": "manual",
+    "selection": "manual",
+    "policy": "one-active-dmy/v1",
+    "assertionSha256": "05bba694d70a4967929a3ec7d058668b8bcce7e680380c3e31e68badd14f7c12",
+    "observationSha256": "39632506dfb066c1cc90b48b044e8035b9a0fcaa05504f47fe0e8d10bc643865",
+    "ciEligible": false,
+    "status": "REVIEW",
+    "reason": "UNSUPPORTED",
+    "matches": []
+  },
+  "version": "markflip-trace/v1",
+  "kind": "field"
+}

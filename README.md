@@ -96,9 +96,14 @@ flowchart LR
 
 ## Evaluation
 
+**18 signed-out browser checks passed on the public deployment, including inspection of 10 issuer PDFs.** Two cases expand the test suite beyond the demo. An image-only Nagapattinam corrigendum required review. An AIC BARC extension written in prose also required review, while date-only controls rejected the superseded value and accepted the reviewed date. See the issuer files, exact hashes, original browser exports and commands. [Verification evidence](docs/TEST-EVIDENCE.md)
+
+[![The live MarkFlip inspector shows the scanned Nagapattinam corrigendum and requests human review because it has no text layer.](assets/readme/nagapattinam-review.png)](docs/TEST-EVIDENCE.md#two-new-issuer-pdfs)
+
 | Evidence | Observed result | Scope |
 | --- | --- | --- |
 | [Hosted Workbench PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3**. Same-chat amendment **0/3**. Repeat question **0/3**. Fresh chat with both PDFs **0/3**. | One known Ministry case and one operator. The repeat question reused the existing attachments. A separate public-URL diagnostic scored **12/12** across four prompts under a different setup. |
+| [Issuer table and clock cases](docs/TENDER-AUDIT.md) | **10/11** reviewed timestamp values matched across BARC, BMC and West Bengal. One merged row required review. The 31-page IIT Dhanbad file is a separate unscored clock-ambiguity case. | Operator-reviewed public PDFs. Task registers used for comparisons are simulated. |
 | [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
 | [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
 | [State isolation across two matters](docs/COMPARISON.md#5-two-matters-on-one-board) | Both recorded model workflows passed all five stages and each ended with four active deadlines. | Indian tender and US filing on local boards. Covers updates, duplicate delivery and out-of-order delivery. |
