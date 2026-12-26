@@ -1,22 +1,24 @@
-# Try MarkFlip on one tender amendment
+# Try MarkFlip on your own public PDF
 
-If you manage bids or build software that turns tender documents into tasks, try reconciling one public amendment. Can you tell whether the deadline your team would act on is still current?
+We’re looking for five people to try MarkFlip on a public document they choose, plus one workflow owner who can separately export tasks from a sandbox. Pick a tender addendum, filing extension or other public notice with a revised deadline.
 
-## Start with a three-minute walkthrough
+## Check one deadline
 
-1. [Open the tender example](https://markflip.suregiraffe512.chatgpt.site/#tender-audit) and select **Original snapshot**. Identify the stale task and compare both dates on that row. You are looking at a public BARC notice and a simulated register.
-2. Select **Corrected snapshot**. Check that all three tasks match and the other two deadlines stayed unchanged.
-3. [Report your trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). Tell us whether you could identify the stale task unaided and how long it took. Trying the bundled example counts as a usability trial.
+1. Open the issuer PDF in the [browser inspector](https://parthkharat20.github.io/IRYS---MarkUp/#inspector). Find the revised deadline and its original value before looking at the extraction. Note the page and start a timer if you want to share elapsed time.
+2. Compare the page with the extracted text. Create a reviewed test and check a separately captured date cell, or paste the field from an extraction you already use. Record the verdict and what you had to check yourself. If the page has no text layer or you cannot map the deadline, record where you stopped.
+3. After a grade, choose **Share anonymized result**, opt in and open the prefilled GitHub issue. Keep the generated receipt and add one sentence saying what happened and confirming you chose your own public PDF. To report a blocker before grading, use the [trial issue template](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). If coming back for a second run, set **Run #** and mention the earlier issue.
 
-## Bring one public amendment
+The issue is public. Share only a redacted result and feedback you want published. Keep PDF bytes, full text, private links, screenshots, credentials and raw task exports out of the issue. MarkFlip processes the selected PDF on your device. A blocker report can improve the app even if there is no scored receipt to admit. [Trial ledger and review rules](TRIALS.md)
 
-1. Time your usual check on one changed deadline. Write down the current date, page and which task would change.
-2. Open the same public PDF in the [inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector). Compare the original page with the extracted text. Record any missing date, lost cancellation mark or ambiguous clock. Inspect the relevant page yourself before proceeding.
-3. If you have a local Irys Blackboard export, open **Check your own Blackboard export** under [Evidence](https://markflip.suregiraffe512.chatgpt.site/#evidence). Supply the reviewed JSON key, separate answer and actual state export. Use the [file examples](COMPARISON.md#check-your-own-board). If you have a different task system with a separate sandbox CSV export, follow the [replay contract](../contracts/README.md).
-4. Share the elapsed time, one finding or point of friction and what you would use again. If you did only the PDF check, say so. Use the same anonymous trial alias if you try a second amendment. Public feedback is optional. Share no private files, screenshots, traces or task details.
+## Contribute an independent task read-back
 
-[Share your outcome](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md) · [Watch the 68-second demo](https://markflip.suregiraffe512.chatgpt.site/walkthrough.mp4) · [Read the methods](COMPARISON.md)
+If you own a workflow that writes deadlines to a task tracker or Irys Blackboard, open a [trial issue](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md) to offer a sandbox run. Share the tracker type and supported export format, such as CSV or JSON. You can use a public source pair you choose.
 
-## Help with an independent evaluation
+1. Use a disposable workspace with notifications off and ask another reviewer to label and freeze the public original and amendment before the workflow runs. Keep that key out of the workflow inputs.
+2. Capture the workflow’s original reply, then read the actual destination through its export UI, a separate reader or the saved state file. Capture the revision and timestamp. Repeat the read-back after applying the amendment and after delivering it again. A chat response describing what it saved cannot serve as the state observation.
+3. Check a local Blackboard export in [Evidence](https://parthkharat20.github.io/IRYS---MarkUp/#evidence) using the reviewed key, answer and actual state as three distinct inputs. For another tracker, map the answer and separate export into the [replay contract](../contracts/README.md) without editing the original capture.
+4. Retain the raw evidence privately. Agree on what can be reviewed and published before sharing a redacted summary. A standalone receipt shows that a local check ran. To substantiate an independent export, the reviewer also needs evidence of where the state came from and when it was read. [Capture protocol](EVALUATION.md)
 
-If you can export a sandbox task list, invite a second person to label a previously unseen public original and amendment before the run. Keep the key from the workflow. Capture a separate task export after each delivery and follow the [independent evaluation protocol](EVALUATION.md). Record limitations and partial runs too.
+## See a worked example
+
+The [BARC tender demo](https://parthkharat20.github.io/IRYS---MarkUp/#tender-audit) uses a public notice and simulated task snapshots. Compare **Original snapshot** and **Corrected snapshot** to see how the physical-deposit deadline is reconciled. [92-second walkthrough](https://youtu.be/PGDrySKGW6E)

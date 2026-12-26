@@ -164,6 +164,6 @@ Use Python 3.12, uv, Node.js 24, npm and Make. Run these commands from the repos
 
 - The inspector accepts public PDFs up to **8 MiB** and **200 pages**, with inspection and checks limited to pages **1–20**. Faint marks, scans and ambiguous regions require review. The supported field formats and capture limits are documented in the [field contract](contracts/field/README.md) and [inspector guide](docs/PROBE.md#verification-and-limits).
 - MarkFlip reads snapshots. Use a separate register export to substantiate a state claim. Keep credentials, private documents and raw captures out of public reports. [Security policy](SECURITY.md)
-- Run a public amendment with your own workflow and share the delivery condition, outcome and elapsed time. Successful runs and hard documents are both welcome. [Pilot instructions](docs/PILOT.md) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md) · [Contribution guide](CONTRIBUTING.md)
+- Bring a public PDF with a revised deadline and share one redacted result. If you run a document-to-task workflow, you can also volunteer to export a task list from a disposable sandbox. [Try your own PDF or volunteer a task export](docs/PILOT.md) · [Trial ledger](docs/TRIALS.md)
 
 MarkFlip is an independent submission for **IRYS Prove & Build**. The project’s original material is released under the [MIT license](LICENSE). Linked issuer documents retain their own terms. [Submission details](docs/SUBMISSION.md) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/)
