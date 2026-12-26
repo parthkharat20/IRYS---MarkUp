@@ -17,10 +17,10 @@ VISUAL = ROOT / "benchmarks/visual"
 PUBLIC = ROOT / "benchmarks/public"
 REPORTS = ROOT / "contracts/examples"
 REQUIRED = (
-    "README.md", "NEXT.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+    "README.md", "NEXT.md", "AGENTS.md",
     "SECURITY.md", "CONTRIBUTING.md", "LICENSE", "Makefile", "pyproject.toml",
     ".nvmrc", ".python-version", ".editorconfig", ".gitignore", ".gitattributes",
-    ".github/workflows/foundation.yml", ".github/copilot-instructions.md",
+    ".github/workflows/foundation.yml",
     "docs/ARCHITECTURE.md", "docs/DEVELOPMENT.md", "docs/EVALUATION.md",
     "docs/PRODUCT.md", "docs/REVIEW.md", "docs/ROADMAP.md", "docs/SUBMISSION.md",
     "docs/decisions/0001-local-core.md", "benchmarks/README.md", "benchmarks/SOURCES.md",
@@ -42,7 +42,6 @@ def read(path: Path) -> str:
 def check_docs() -> None:
     for name in REQUIRED:
         require(bool(read(ROOT / name).strip()), f"Empty file {name}")
-    require("@AGENTS.md" in read(ROOT / "CLAUDE.md"), "Missing shared instructions import")
     docs = [ROOT / name for name in REQUIRED if name.endswith(".md")]
     docs.extend((ROOT / ".github").rglob("*.md"))
     links = 0

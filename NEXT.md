@@ -2,7 +2,7 @@
 
 ## Challenge 02 submission
 
-- Published the [92-second walkthrough](https://youtu.be/PGDrySKGW6E) with the author’s introduction and narration. The Hack2skill entry is pending entrant approval.
+- Published the [92-second walkthrough](https://youtu.be/PGDrySKGW6E) with the author’s introduction and narration. The entrant confirmed submitting MarkFlip to Hack2skill under Challenge 02.
 - Published the [X tester invitation](https://x.com/ParthK70372/status/2136759480755061048). External trials count only after a verified, consented receipt. The native video post is pending media attachment.
 
 ## Submission cut · 26 December

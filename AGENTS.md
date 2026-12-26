@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This file applies to the entire repository. Product name **MarkFlip**, local root **IRYS**. Keep shared engineering instructions here. Tool-specific entry files should point here.
+This file applies to the entire repository. Product name **MarkFlip**, local root **IRYS**. Use this file as the repository’s single source of engineering instructions.
 
 ## Start each session
 

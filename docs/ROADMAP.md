@@ -4,7 +4,7 @@ Read [NEXT.md](../NEXT.md) for the active ticket. The order below protects the f
 
 ## PDF inspector · Public release live, outside trial open
 
-The [public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) covers browser inspection, test authoring and replay. The [developer build](PROBE.md) includes the CLI, SDK, two extraction modes and automated controls. See [field results](PROBE-RESULTS.md) and [recorded model and local Irys trials](COMPARISON.md). T9 still needs independent labels and external use. T10 has a [captioned walkthrough](walkthrough.mp4). Outreach, event video platform publication and submission remain open. These field tests do not complete MF-02.
+The [public inspector](https://markflip.suregiraffe512.chatgpt.site/#inspector) covers browser inspection, test authoring and replay. The [developer build](PROBE.md) includes the CLI, SDK, two extraction modes and automated controls. See [field results](PROBE-RESULTS.md) and [recorded model and local Irys trials](COMPARISON.md). T9 still needs independent labels and external use. T10 has a [captioned walkthrough](walkthrough.mp4). The YouTube walkthrough is public and the entrant confirmed the Hack2skill submission. Independent trials remain open. These field tests do not complete MF-02.
 
 ## MF-01 · Offline replay | 22–23 December | Implemented
 
@@ -33,9 +33,9 @@ Follow [the review design](REVIEW.md). Import the report locally. Show provenanc
 
 Begin with a human making the change in a sandbox and re-export the register. Retain the failing and corrected reports. Only if needed, implement the proposal workflow in [architecture](ARCHITECTURE.md) including changed-revision rejection, duplicate delivery, read-back and failure recovery. No real schedules are changed.
 
-## MF-06 · External trial and submission | 28–31 December | Demo ready, external gates open
+## MF-06 · External trial and submission | 28–31 December | Submitted, external trials open
 
-Invite independent users, capture consented feedback, verify a fresh install and follow [the submission checklist](SUBMISSION.md). Show actual results and clearly separate simulated controls. Target submission by 31 December with 1 January as contingency.
+Track consented independent trials and fresh-install feedback. The [Challenge 02 submission](SUBMISSION.md) links the public walkthrough and reproducible evidence.
 
 ## Cut order
 

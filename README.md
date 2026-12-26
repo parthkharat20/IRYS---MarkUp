@@ -1,29 +1,25 @@
 # MarkFlip
 
-**Audit deadline changes across PDFs, AI answers, and saved state.**
+**Verify revised deadlines across source PDFs, AI answers, and saved tasks.**
 
-[Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Reproduce the hosted run](docs/HOSTED-DEMO.md)
+[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [Read the submission](docs/SUBMISSION.md)
 
 [![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**The bid was due 10 November. Hosted Irys answered 11 November.** A public Ministry of Heavy Industries addendum moved bid submission to **10 November 2026 at 16:00 IST**. In Workbench Quick, the original notice passed **3/3** checks. After the addendum was uploaded in the same chat, the answer scored **0/3**, and the repeated question returned the same values. This was one observed answer-accuracy case. The internal cause and hosted task state were unobserved. [Method and recorded runs](docs/HOSTED-IRYS.md)
+### The bid closed on November 10. The assistant said November 11.
 
-[![MarkFlip Hosted result with the reviewed 10 November bid deadline and the recorded Workbench answer of 11 November.](assets/readme/hosted-result.png)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
+A Ministry of Heavy Industries addendum put the submission deadline on **10 November 2026 at 16:00 IST** and the technical opening on November 11. Irys Workbench Quick got the original schedule right (**3/3**). After the addendum was attached in the same chat, the answer used the opening date for submission and scored **0/3**. The same question returned the same values. Judges can inspect the issuer’s rows, copy the exact prompt, and grade a new answer in their browser. [Source and recorded runs](docs/HOSTED-IRYS.md) · [Reproduction guide](docs/HOSTED-DEMO.md)
 
-In fresh chats using the same prompt and two public issuer links, Irys Thorough, ChatGPT, Claude and Gemini each returned all three reviewed values. That comparison covers one tender. The Quick sequence above used file attachments. [Check the conditions and results](benchmarks/hosted-suite/scoreboard.json)
+[![MarkFlip shows the reviewed bid deadline alongside the recorded Irys Workbench answer.](assets/readme/hosted-result.png)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
-[![Irys dashboard with the saved tender conversation and Thorough mode selected. Personal greeting masked.](assets/readme/irys-dashboard.jpg)](docs/HOSTED-VIDEO.md)
+**Submitted to IRYS Prove & Build, Challenge 02.** [Submission materials](docs/SUBMISSION.md)
 
-[Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation and integration](#installation-and-integration) · [Development](#development)
+[Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation](#installation-and-integration) · [Development](#development)
 
-## Start with the tender amendment
+## What MarkFlip checks
 
-Open the hosted result and switch from **Original** to **Amendment**. Compare the November 11 answer with the issuer’s November 10 submission row, then use **Copy exact prompt** and the issuer PDFs to run the test yourself. MarkFlip grades the reply locally against three reviewed fields. [Open the hosted case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Read the reproduction guide](docs/HOSTED-DEMO.md)
-
-## Who it is for
-
-Bid coordinators and document automation teams can use MarkFlip to check a revised deadline before relying on a pipeline or releasing a change. A superseded date can survive in extracted text, an assistant can pick the wrong row, and a correct reply can coexist with stale entries in a register. MarkFlip tests each observation independently, with a reviewed reference and a report that points to the failing field.
+Bid coordinators and document automation teams use MarkFlip to check where a revised date ended up. An old date can survive PDF extraction, appear in an assistant’s answer, or stay active in a task list even after the assistant replies correctly. MarkFlip grades each observation against a reviewed reference, field by field.
 
 | Check | What the operator supplies | What the report can establish |
 | --- | --- | --- |
@@ -43,7 +39,6 @@ The public browser app requires JavaScript and workers. It needs no account, and
 
 ## Workflow
 
-
 1. **Pin the source.** Record the issuer, revision, SHA-256, page and relevant field or row. Keep the reviewed key out of the system under test.
 2. **Review the field.** Record the current and cancelled values, or mark the field unchanged. Escalate ambiguity for human review. Save the reviewed test and keep it separate from the captured extraction.
 3. **Observe the pipeline.** Capture the isolated field and its stage before grading. Ask the assistant to answer the case, then save its reply with the delivery condition, model or mode, and source hashes.
@@ -60,7 +55,7 @@ The warning is a heuristic. Confirm it on the source page before saving the test
 
 ![Cropped response from the recorded Irys Workbench Quick run, showing the bid due date, technical opening review and internal check.](assets/readme/irys-answer.jpg)
 
-This cropped Irys response is from the earlier sequential attachment run. The full conditions and transcript are in the [hosted findings](docs/HOSTED-IRYS.md).
+The cropped response comes from the sequential attachment run. The narrated walkthrough also shows the real Workbench dashboard and the Thorough mode selector. [Hosted findings](docs/HOSTED-IRYS.md) · [Dashboard capture and video](docs/HOSTED-VIDEO.md)
 
 ### Check what stayed active
 
@@ -107,7 +102,7 @@ flowchart LR
 | [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
 | [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
 | [State isolation across two matters](docs/COMPARISON.md#5-two-matters-on-one-board) | Both recorded model workflows passed all five stages and each ended with four active deadlines. | Indian tender and US filing on local boards. Covers updates, duplicate delivery and out-of-order delivery. |
-| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 issuer PDFs**, with source hashes, prompts, keys and a run log. | The pack is ready to run. Independent holdout labels, further hosted comparisons and verified external trials remain open. |
+| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 issuer PDFs**, with source hashes, prompts, keys and a run log. | The pack is ready to run. Independent holdout labels and verified external trials remain open. |
 
 The answer grader uses **strict all-pass** scoring. Every required field must match the frozen key. `REVIEW` earns a pass when the key expects it. The key, reply and observed state remain separate inputs. Every simulated register or deliberate fault is labelled in its report. [Evaluation protocol](docs/EVALUATION.md) · [Raw comparison artifacts](benchmarks/comparison/) · [Trial ledger](docs/TRIALS.md)
 
@@ -166,4 +161,4 @@ Use Python 3.12, uv, Node.js 24, npm and Make. Run these commands from the repos
 - MarkFlip reads snapshots. Use a separate register export to substantiate a state claim. Keep credentials, private documents and raw captures out of public reports. [Security policy](SECURITY.md)
 - Run a public amendment with your own workflow and share the delivery condition, outcome and elapsed time. Successful runs and hard documents are both welcome. [Pilot instructions](docs/PILOT.md) · [Report a trial](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md) · [Contribution guide](CONTRIBUTING.md)
 
-MarkFlip is an independent submission for **IRYS Prove & Build**. The project’s original material is released under the [MIT license](LICENSE). Linked issuer documents retain their own terms. [Submission checklist](docs/SUBMISSION.md) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/)
+MarkFlip is an independent submission for **IRYS Prove & Build**. The project’s original material is released under the [MIT license](LICENSE). Linked issuer documents retain their own terms. [Submission details](docs/SUBMISSION.md) · [Original public site](https://markflip.suregiraffe512.chatgpt.site/)

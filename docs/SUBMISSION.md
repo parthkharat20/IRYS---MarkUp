@@ -44,12 +44,12 @@ The Hack2skill Discord server requires membership screening and staff permission
 
 I’m testing MarkFlip with bid coordinators and people building document-to-task workflows. The three-minute exercise uses a real tender amendment and a simulated register. If you have a public amendment of your own, the same guide shows how to check it and share an outcome. I’d like to know what you completed, what needed review, and where you got stuck. Please keep private documents and task details out of the feedback. [Try the pilot](PILOT.md) #ProveItWithIRYS
 
-## Before filing
+## Submission status and evidence limits
 
-- Keep Challenge 02 as the primary build entry. The supplied dashboard indicated 1 January 2027 at 11:59 PM IST. The signed-in form lists a public repository with README and licence, and a walkthrough of up to three minutes.
+- The entrant confirmed filing MarkFlip under Challenge 02 on Hack2skill. The entry uses the public repository, live app, and 92-second YouTube walkthrough.
 - The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://markflip.suregiraffe512.chatgpt.site/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The [public YouTube walkthrough](https://youtu.be/PGDrySKGW6E) features the author’s introduction and narration. The [X pilot invitation](https://x.com/ParthK70372/status/2136759480755061048) asks five testers to try a public tender.
 - [Hosted Workbench](HOSTED-IRYS.md#observed-hosted-result) got all values right in the public-URL diagnostic. The fresh attached-PDF run scored 0/3. In the separate sequential chat, the original passed 3/3 and the amendment and identical repeat question each scored 0/3. These runs cannot diagnose the cause. File redelivery, in-place replacement and independent task export remain unverified. Developer runs do not count toward external adoption.
-- The X pilot invitation is public. Formal submission remains open. Record the entry URL, commit and confirmation privately once filed.
+- The X pilot invitation is public. Verified external receipts are tracked in the [trial ledger](TRIALS.md).
 - Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
 
 ## Owner run sheet
@@ -60,4 +60,3 @@ I’m testing MarkFlip with bid coordinators and people building document-to-tas
 4. Use the identical prompts and pinned documents in ChatGPT, Claude and Gemini. Compare within the same case and delivery condition.
 5. Save full screenshots and verbatim answers privately, with provider mode, timestamp, source hashes and elapsed seconds when observed. Paste normalized values into the strict grader.
 6. Ask at least five external testers for consented GitHub issues before 31 December. Ingest verified completions and separately labelled repeats using the [ledger workflow](TRIALS.md).
-7. Use the public YouTube link in Challenge 02. Review the form and obtain the entrant’s approval before submitting.
