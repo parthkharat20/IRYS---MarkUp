@@ -2,24 +2,59 @@
 
 import csv
 import json
+from collections.abc import Iterable
 from pathlib import Path
+from typing import Any, TypeVar
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPARISON = ROOT / "benchmarks/comparison"
 
 
+T = TypeVar("T")
+STAGES = {
+    "original": "before_ist",
+    "amendment": "expected_ist",
+    "repeat_question": "expected_ist",
+}
+
+
+# Keep the standalone replay readable by system Python before 3.12.
+def unique(pairs: Iterable[tuple[str, T]]) -> dict[str, T]:  # noqa: UP047
+    result: dict[str, T] = {}
+    for name, value in pairs:
+        if not name or name in result:
+            raise ValueError("Empty or duplicate field or task ID")
+        result[name] = value
+    return result
+
+
+def load(filename: str) -> dict[str, Any]:
+    raw = (COMPARISON / filename).read_text(encoding="utf-8")
+    data = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(data, dict):
+        raise ValueError(f"{filename}: expected an object")
+    return data
+
+
+def answers_from(filename: str) -> dict[str, str]:
+    return unique((row["task"], row["answer_ist"]) for row in load(filename)["answer_rows"])
+
+
 def main() -> None:
     with (ROOT / "benchmarks/public/mhi/key.csv").open(encoding="utf-8", newline="") as handle:
-        key = list(csv.DictReader(handle))
-    sequence = json.loads((COMPARISON / "hosted-sequence-mhi.json").read_text(encoding="utf-8"))
-    fresh = json.loads((COMPARISON / "hosted-attachments-mhi.json").read_text(encoding="utf-8"))
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ["task", "before_ist", "expected_ist", "source_id"]:
+            raise ValueError("Unexpected key header")
+        key = unique((row["task"], row) for row in reader)
+    if not key:
+        raise ValueError("Empty key")
+    sequence = load("hosted-sequence-mhi.json")["stages"]
+    if [stage["stage"] for stage in sequence] != list(STAGES):
+        raise ValueError("Expected original, amendment, repeat_question in order")
     stages = [
-        (stage["stage"], stage["answers_ist"], "before_ist" if index == 0 else "expected_ist")
-        for index, stage in enumerate(sequence["stages"])
+        (item["stage"], item["answers_ist"], STAGES[item["stage"]]) for item in sequence
     ]
-    stages.append(
-        ("fresh_pair", {row["task"]: row["answer_ist"] for row in fresh["answer_rows"]}, "expected_ist")
-    )
+    stages.append(("fresh_pair", answers_from("hosted-attachments-mhi.json"), "expected_ist"))
     for label, artifact in [
         ("fresh_suite_pair", "hosted-same-prompt-quick.json"),
         ("url_irys_thorough", "hosted-url-irys-thorough.json"),
@@ -27,13 +62,16 @@ def main() -> None:
         ("url_claude", "hosted-url-claude.json"),
         ("url_gemini", "hosted-url-gemini.json"),
     ]:
-        capture = json.loads((COMPARISON / artifact).read_text(encoding="utf-8"))
-        answers = {row["task"]: row["answer_ist"] for row in capture["answer_rows"]}
-        stages.append((label, answers, "expected_ist"))
+        stages.append((label, answers_from(artifact), "expected_ist"))
+    # Validate the complete capture before printing even a partial report.
     for name, answers, column in stages:
-        expected = {row["task"]: row[column] for row in key}
-        if set(answers) != set(expected):
+        if not isinstance(answers, dict) or set(answers) != set(key):
             raise ValueError(f"{name}: task IDs differ from the key")
+        for value in [*answers.values(), *(row[column] for row in key.values())]:
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{name}: invalid evidence value")
+    for name, answers, column in stages:
+        expected = {task: row[column] for task, row in key.items()}
         differences = [task for task in expected if answers[task] != expected[task]]
         correct = len(expected) - len(differences)
         print(f"{name} {correct}/{len(expected)} {'FAIL' if differences else 'PASS'}")

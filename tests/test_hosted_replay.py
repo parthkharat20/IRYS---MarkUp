@@ -1,0 +1,66 @@
+"""Exercise the actual standalone script, including the extracted public ZIP."""
+
+import io
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = Path("scripts/score_hosted.py")
+DATA = Path("benchmarks/comparison")
+
+
+def replay(root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-I", str(root / SCRIPT)], cwd=root, capture_output=True, text=True
+    )
+
+
+def test_released_zip_replays_exact_outcomes(tmp_path: Path) -> None:
+    archive = subprocess.check_output([sys.executable, "-I", str(ROOT / "scripts/judge_kit.py")])
+    with zipfile.ZipFile(io.BytesIO(archive)) as kit:
+        kit.extractall(tmp_path)
+    result = replay(tmp_path / "MarkFlip")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == replay(ROOT).stdout
+    assert [s for s in result.stdout.splitlines() if not s.startswith(" ")] == [
+        "original 3/3 PASS", "amendment 0/3 FAIL", "repeat_question 0/3 FAIL",
+        "fresh_pair 0/3 FAIL", "fresh_suite_pair 0/3 FAIL",
+        "url_irys_thorough 3/3 PASS", "url_chatgpt 3/3 PASS",
+        "url_claude 3/3 PASS", "url_gemini 3/3 PASS",
+    ]
+
+
+@pytest.mark.parametrize("fault", ["duplicate", "duplicate_json", "reordered", "missing", "key"])
+def test_corrupt_copy_fails_closed(tmp_path: Path, fault: str) -> None:
+    (tmp_path / SCRIPT.parent).mkdir()
+    shutil.copy(ROOT / SCRIPT, tmp_path / SCRIPT)
+    shutil.copytree(ROOT / "benchmarks", tmp_path / "benchmarks")
+    folder = tmp_path / DATA
+    if fault == "key":
+        key = tmp_path / "benchmarks/public/mhi/key.csv"
+        key.write_text(key.read_text() + key.read_text().splitlines()[1] + "\n")
+    elif fault == "duplicate":
+        path = folder / "hosted-url-claude.json"
+        item = json.loads(path.read_text())
+        item["answer_rows"].append(item["answer_rows"][0])
+        path.write_text(json.dumps(item))
+    else:
+        path = folder / "hosted-sequence-mhi.json"
+        item = json.loads(path.read_text())
+        if fault == "duplicate_json":
+            path.write_text(path.read_text().replace('"bid_due":', '"bid_due":"x","bid_due":', 1))
+        else:
+            if fault == "reordered":
+                item["stages"].reverse()
+            else:
+                item["stages"].pop()
+            path.write_text(json.dumps(item))
+    result = replay(tmp_path)
+    assert result.returncode != 0
+    assert result.stdout == ""

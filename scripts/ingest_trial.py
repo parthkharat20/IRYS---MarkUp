@@ -85,6 +85,8 @@ def validate_receipt(receipt: Any) -> dict[str, Any]:
     ):
         raise ValueError("Invalid field or task counts.")
     status = receipt["status"]
+    if boundary == "field" and review != int(status == "REVIEW"):
+        raise ValueError("Field review count must agree with the verdict.")
     if status == "REVIEW":
         if boundary != "field" or correct != 0 or review != 1:
             raise ValueError("Only the field check has a REVIEW verdict.")
@@ -97,10 +99,14 @@ def from_issue(issue: Any) -> dict[str, Any]:
     if not isinstance(issue, dict) or "pull_request" in issue:
         raise ValueError("Expected a GitHub issue export.")
     number = issue.get("number")
-    url = issue.get("url", issue.get("html_url"))
+    url = issue.get("html_url", issue.get("url"))
     body = issue.get("body")
     if not valid_int(number, 1, 999999999) or url != ISSUE_URL + str(number):
         raise ValueError("Issue must belong to the MarkFlip repository.")
+    if "html_url" in issue and "url" in issue:
+        api_url = ISSUE_URL.replace("github.com/", "api.github.com/repos/") + str(number)
+        if issue["url"] not in (url, api_url):
+            raise ValueError("Issue URLs must identify the same MarkFlip issue.")
     if not isinstance(body, str):
         raise ValueError("Issue body is missing.")
     blocks = list(re.finditer(

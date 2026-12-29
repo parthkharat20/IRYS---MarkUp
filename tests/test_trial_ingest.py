@@ -78,3 +78,24 @@ def test_reject_multiple_receipts_and_duplicate_json_keys() -> None:
         SCRIPT["from_issue"]({**export, "body": f'{export["body"]}\n{export["body"]}'})
     with pytest.raises(ValueError, match="Duplicate JSON field"):
         SCRIPT["from_issue"]({**export, "body": str(export["body"]).replace('"run": 1', '"run": 1, "run": 2')})
+
+
+def test_rest_issue_requires_matching_repository_and_number() -> None:
+    data = issue(receipt())
+    api = "https://api.github.com/repos/parthkharat20/IRYS---MarkUp/issues/42"
+    rest = {**data, "html_url": data["url"], "url": api}
+    assert SCRIPT["from_issue"](rest) == SCRIPT["from_issue"](data)
+    for bad in [{"url": api + "0"}, {"html_url": "https://example.org/42"},
+                {"url": api.replace("parthkharat20", "other")}, {"pull_request": {}}]:
+        with pytest.raises(ValueError):
+            SCRIPT["from_issue"]({**rest, **bad})
+
+
+@pytest.mark.parametrize(("status", "correct"), [("PASS", 1), ("FAIL", 0)])
+def test_field_review_cannot_be_pass_or_fail(status: str, correct: int) -> None:
+    field = {**receipt(), "boundary": "field", "caseId": "own-public-pdf", "total": 1,
+             "status": status, "correct": correct}
+    with pytest.raises(ValueError):
+        SCRIPT["validate_receipt"](field)
+    SCRIPT["validate_receipt"]({**field, "reviewCount": 0})
+    SCRIPT["validate_receipt"]({**field, "status": "REVIEW", "correct": 0})
