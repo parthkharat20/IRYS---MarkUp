@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFileSync, readdirSync} from 'node:fs'
 import test from 'node:test'
 import {groupRuns, captures} from '../build/core/scoreboard.js'
@@ -88,5 +89,23 @@ test('all available verbatim replies agree with stored rows, prompt and ordered 
     assert.deepEqual(grade.rows.map(r=>[r.id,r.answer]),data.answer_rows.map(v=>[v.task,v.answer_ist]))
     assert.equal(grade.correct,row.correct)
     assert.equal(grade.total,row.total)
+  }
+})
+
+
+test('operator prompts, ordered files and SHA-256 match the browser suite', () => {
+  const packet = read('../docs/HOSTED-PROMPTS.md')
+  const parts = packet.split('\n## ').slice(2)
+  const cases = json('hosted-suite/cases.json')
+  assert.deepEqual(parts.map(section => section.split('\n')[0]).sort(), Object.keys(cases).sort())
+  for (const section of parts) {
+    const fixture = cases[section.split('\n')[0]]
+    const prompt = suite.casePrompt(fixture)
+    const digest = createHash('sha256').update(prompt).digest('hex')
+    assert.ok(section.includes('```text\n' + prompt + '\n```'))
+    assert.ok(section.includes('Prompt SHA-256 · `' + digest + '`'))
+    const files = [...section.matchAll(/\[PDF (\d+) · page (\d+)\]\(([^)]+)\) · `([0-9a-f]{64})`/g)]
+    assert.deepEqual(files.map(([,i,page,url,sha256]) => [+i,+page,url,sha256]),
+      fixture.sources.map((s,i) => [i+1,s.page,s.url,s.sha256]))
   }
 })

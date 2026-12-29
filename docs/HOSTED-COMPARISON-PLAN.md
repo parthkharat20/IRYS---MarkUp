@@ -1,29 +1,52 @@
 # Matched hosted comparison · owner run sheet
 
-The existing evidence covers one hosted tender. Quick has one original answer at 3/3 and four post-amendment answers at 0/3, across three attachment chats. The separate suite URL condition has four 3/3 responses. The older Quick URL diagnostic used different prompts. Keep all three sets of evidence intact. [Recorded results](HOSTED-IRYS.md)
+**[Open the answer-free prompt sheet and private capture template](HOSTED-PROMPTS.md)**
 
-## Priority capture
+The existing evidence covers one hosted tender. Fractions count matching fields in each reply. Quick has one original answer at 3/3 and four post-amendment answers at 0/3, across three attachment chats. The separate suite URL condition has four 3/3 responses. The older Quick URL diagnostic used different prompts. Keep all three sets of evidence intact. [Recorded results](HOSTED-IRYS.md)
 
-| Priority | Cases and conditions | What the result can support |
-|---|---|---|
-| 1 | Fresh MHI amended, both verified issuer PDFs attached. Run Irys Quick, Irys Thorough if available, ChatGPT, Claude and Gemini. | Same-source, same-prompt cross-tool comparison. One attempt per available mode is a spot check. |
-| 2 | Fresh BARC Corrigendum 3 in Irys Quick and Thorough if available, then West Bengal if time permits. Attach each verified PDF and use the case’s exact prompt. | A second hosted tender and, in West Bengal, a missing or merged field where the key expects REVIEW. Both are development cases. |
-| 3 | Fresh MHI in each available mode, using the same issuer URLs across providers. Repeat the attachment and URL conditions in separate fresh chats, ideally three attempts per condition. | Comparable answers within each delivery method. A delivery comparison within one stable mode still depends on what was actually served to that provider. |
-| 4 | Original-only, then same-chat addendum, then repeat question in the same mode. Log a true replace or file redelivery separately if the UI supports it. | An update sequence on one chat. Any downstream-state claim requires a separately read destination export. |
+## New matched PDF study
 
-Every proposed new condition is **not yet run**. Six additional public development cases are prepared in the [hosted suite](../benchmarks/hosted-suite/README.md). For an independent holdout use a new pair and another reviewer. [Holdout kit](../benchmarks/holdout/README.md)
+**Owner only.** The table below is blank for this study. Historical Quick chats and URL replies stay in their original records. The seven other case IDs include the original MHI notice and six additional cases. Each cell is one planned fresh start, with a separate log per attempt. No entry below is a grade.
 
-## Keep the comparison matched
+| Case ID and input order | Fields | Quick in a new Matter | Thorough in a new Matter | ChatGPT fresh | Claude fresh |
+|---|---:|---|---|---|---|
+| `mhi-amended` · notice then addendum together | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `barc` · Corrigendum 3 | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `mhi-original` · notice only | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `bmc` · Corrigendum II | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `wb` · proposal revision | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `rajasthan` · roads scan, page 4 | 2 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `fcc` · original then extension together | 6 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `embassy` · IIT Dhanbad corrigendum | 1 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| MHI controlled pair A · unchanged content re-export | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| MHI controlled pair B · struck values removed | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 
-1. Open [MarkFlip’s hosted grader](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Download the issuer PDFs and verify each local file using the grader’s SHA-256 check. Use those same files for every attachment run. If an issuer file changed, stop and record the changed revision before scoring.
-2. Use **Copy exact prompt** and a new private chat with memory or integrations disabled where available. Send the question unchanged for attachments. For the URL condition add only the same ordered issuer URLs under a source list. Record whether the provider allowed the intended delivery and mode. Keep the key and prior replies out of the chat.
-3. Capture each attempt privately using the [run log](../benchmarks/hosted-suite/run-log.template.json). Record displayed mode at send and completion. A switch goes in a separate condition. Distinguish locally verified source bytes from unobserved provider-served bytes. Save the whole reply and one screenshot of the attachment chips or links, mode and reply. Mark unsupported, blocked or missing captures explicitly.
-4. Paste the reply in the grader, retain the raw response separately, record the grade and any formatting changes. Publish denominators for each mode, source delivery and case. Report successes, failures and blocked attempts. Keep owner-transcribed grades and results corroborated by independently reviewable artifacts distinct.
+### Run in this order
 
-## Owner-only closeout
+1. Set the attempt and cost limit before starting. Prioritize the first two rows in Irys, then the MHI controls, then the remaining Irys rows while access lasts. Use ChatGPT and Claude for the same files and prompts. Gemini is optional and needs its own column. If repeating, preselect the number of fresh starts and retain every attempt.
+2. Use [the manifest](../benchmarks/hosted-suite/cases.json) in listed source order. Download once, check each local digest in [the grader](https://parthkharat20.github.io/IRYS---MarkUp/#hosted), and reuse the same neutral filenames, files and order. Keep mismatched revisions out. Send **Copy exact prompt** from **Grade your own assistant run** unchanged. **Show exact prompt** under the recorded replay is a different historical question requesting citations. Keep keys, previous responses and expected review counts out of provider inputs.
+3. Create a separate empty private Matter for each Irys cell and repeat. Verify the visible Matter context, mode and attached sources before sending. Wait for ingestion. If the mode or Matter cannot be confirmed, mark the context UNVERIFIED and keep it out of the matched comparison. A standalone Workbench chat gets a separate log. Use clean contexts on other tools. Disable memory, web search, notifications and production integrations where possible and record unavoidable differences. Never substitute links for attachments.
+4. Save the exact prompt, response, screenshots showing mode and files, start and end modes, time in UTC, local file hashes and any warnings privately. Use one copy of the [run log](../benchmarks/hosted-suite/run-log.template.json) plus a note for Matter context, filename order, prompt digest, control arm and mode changes. The provider’s internal copy remains UNVERIFIED. Use a fresh attempt ID after any block. Keep the full reply unchanged.
+5. Grade each valid reply under the selected ID. Record `PASS k/n` or `FAIL k/n`, field findings, review count, formatting changes and private log ID. Use `NOT RUN` until attempted, `BLOCKED` for an access or ingestion failure and `INVALID` for an ungradeable reply. Keep those outcomes visible and separate from graded replies. Report attempted, blocked, invalid, graded and all-pass counts by case, mode, delivery and arm. Never convert a missing reply to zero correct fields.
+6. To test the original failure pattern, start another Matter per mode. Send only the original, then append the addendum, then ask again without an upload. Use the same suite prompt at each turn. Grade the first with `mhi-original`, the next two with `mhi-amended`. Log all turns under one session. Keep fresh, append, repeated question, redelivery and replacement separate. An answer-only attempt has no task observation.
 
-- Check the exact trial expiry in Irys now. The seven-day period started 23 December, so prioritize Irys uploads before about 30 December. The exact cutoff depends on the account.
-- Use your signed-in provider accounts for real uploads and captures. Keep raw screenshots, transcripts and identifiers private. Approve any publication of new evidence separately.
-- Ask five outside testers to try their own public PDFs. Use the [pilot](PILOT.md) for consented receipts and request one independent sandbox export using the [capture protocol](EVALUATION.md). An invitation, a demo play or a developer run does not count.
-- Review X and YouTube personally, and use Discord only with moderator approval. The native X video remains pending. Use the [final 92-second walkthrough](https://youtu.be/PGDrySKGW6E) as the canonical video. LinkedIn is outside this plan.
-- After approving deployment, open the repository, hosted app, both PDF tests, replay ZIP and YouTube in a signed-out window. Confirm the exact submission or edit cutoff and whether edits are allowed in the signed-in Hack2skill dashboard before touching the filed entry. The public page lists 1 January 2027 for registration. Treat 11:59 PM IST as your planning cutoff pending dashboard confirmation. [Event page](https://hack2skill.com/event/irys_hackathon)
+| Additional sequence | Original | Append | Repeat question |
+|---|---|---|---|
+| Quick in a new Matter | NOT RUN | NOT RUN | NOT RUN |
+| Thorough in a new Matter | NOT RUN | NOT RUN | NOT RUN |
+
+### Control for the struck values
+
+Use private working copies. Preserve the issuer files and their hashes. Use the unchanged original notice in both arms. From the same addendum, export A with all content intact and B with only the cancelled date tokens and their strike marks removed in rows 5 and 6. Use the same export settings. Preserve the replacement dates, positions, clocks, neighbouring rows and page geometry. Verify both the rendered differences and extracted text. Covering old values with white boxes can leave extractable text. If other content changes, log the confound and stop the controlled comparison.
+
+Label both derivatives as experimental in the private log. Record their own hashes, editing method and reviewed differences. Use neutral filenames in separate sessions. Do not label derivatives as hash-verified issuer files. Alternate A/B order across repeats. Use the unchanged `mhi-amended` prompt and key for both arms. Compare the issuer baseline to A for re-export effects, then A to B within the same mode. If a reviewer cannot confirm a clean edit, mark the comparison UNVERIFIED. Count changed, unchanged and worse answers. A change supports sensitivity to removing the obsolete text and marks together. It cannot identify a hidden parsing step or isolate the strike alone. An unchanged answer is worth reporting too.
+
+## Optional follow-up
+
+If access permits, add a separate Gemini attachment column. For a URL comparison use the same suite prompt followed by the identical ordered issuer URLs across tools. Never pool these results with the PDF cells. Log a switch in displayed mode separately. Even matching URLs cannot verify bytes retrieved by providers.
+
+For an independent holdout, use the [holdout kit](../benchmarks/holdout/README.md) with a new document pair and a second reviewer. The eight public cases are development cases. A repeated attempt does not increase the number of distinct cases.
+
+## Capture and consent
+
+Verify account availability before starting. Use public sources in a disposable workspace. Keep raw screenshots and transcripts private until authorized. A recruitment invitation or view never counts as a completed trial. Use the [pilot guide](PILOT.md) for consented receipts and the [capture protocol](EVALUATION.md) for a separately observed task export.

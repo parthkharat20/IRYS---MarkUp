@@ -28,6 +28,7 @@ FILES = [
     "examples/blackboard/package.json",
     "examples/blackboard/package-lock.json",
     "docs/COMPARISON.md",
+    "docs/HOSTED-PROMPTS.md",
     "scripts/score_hosted.py",
     "benchmarks/hosted-suite/README.md",
     "benchmarks/hosted-suite/cases.json",
