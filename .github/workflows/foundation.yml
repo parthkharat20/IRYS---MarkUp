@@ -36,8 +36,8 @@ jobs:
       - name: Run offline replay tests and static checks
         run: |
           .venv/bin/pytest tests examples/field examples/comparison
-          .venv/bin/ruff check packages/core/src apps/api tests examples
-          .venv/bin/mypy packages/core/src apps/api examples
+          .venv/bin/ruff check packages/core/src apps/api tests examples scripts/score_hosted.py scripts/ingest_trial.py
+          .venv/bin/mypy packages/core/src apps/api examples scripts/score_hosted.py scripts/ingest_trial.py
       - name: Verify the SDK wheel outside the checkout
         run: |
           uv="$RUNNER_TEMP/uv-tools/bin/uv"
@@ -91,7 +91,28 @@ jobs:
           npm --prefix apps/web run probe:build
           node --test apps/web/probe/tests/*.test.mjs
           node examples/field/reproduce.mjs
-          npm --prefix apps/web run probe:browser
+          npm --prefix apps/web run probe:browser -- --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/probe-report.json
+      - name: Verify the replay ZIP from the built site
+        run: |
+          kit=apps/web/probe/dist/markflip-replay.zip
+          python3 -I scripts/judge_kit.py | cmp - "$kit"
+          python3 -m zipfile -e "$kit" "$RUNNER_TEMP/kit"
+          python3 -I scripts/score_hosted.py > "$RUNNER_TEMP/reference.txt"
+          python3 -I "$RUNNER_TEMP/kit/MarkFlip/scripts/score_hosted.py" > "$RUNNER_TEMP/replay.txt"
+          diff -u "$RUNNER_TEMP/reference.txt" "$RUNNER_TEMP/replay.txt"
+          make -C "$RUNNER_TEMP/kit/MarkFlip" evidence
+          sha256sum "$kit" > "$RUNNER_TEMP/replay.sha256"
+      - name: Archive local test results and replay checksum
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: markflip-checks
+          path: |
+            ${{ runner.temp }}/probe-report.json
+            ${{ runner.temp }}/replay.txt
+            ${{ runner.temp }}/replay.sha256
+          if-no-files-found: error
       - name: Verify the downloadable Chrome extension
         run: |
           "$RUNNER_TEMP/uv-tools/bin/uv" build --wheel --out-dir "$RUNNER_TEMP/markflip-wheel"
@@ -110,3 +131,18 @@ jobs:
           name: markflip-offline-review
           path: apps/web/dist/markflip-review.html
           if-no-files-found: error
+
+      - name: Stage the tested site for GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: apps/web/probe/dist
+
+  deploy:
+    needs: [foundation, replay, browser]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
