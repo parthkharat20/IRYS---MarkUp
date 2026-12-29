@@ -1,5 +1,17 @@
 # Current handoff
 
+## Release verification · 29 December 2026
+
+The replay and trial validators now reject ambiguous input. The scoreboard separates PDF, URL and local observations. The [operator packet](docs/HOSTED-PROMPTS.md) contains the eight prompts without keys. The [deployment workflow](.github/workflows/foundation.yml) tests the packaged replay before publishing the same build. The stored results, answer keys and external ledger remain unchanged.
+
+- Python 3.12 passed 111 checks. Ruff and mypy passed. Node 24 passed 26 checks. The task browser suite passed six checks. The extension verified the two Ministry PDFs, flagged plain-text extraction and passed the strike-preserving capture. The installed SDK reproduced both simulated ESIC outcomes.
+- [Signed-out browser results](docs/verification/2026-12-29.json) cover 18 live and 22 local checks. The issuer groups covered eight PDFs. The separate Rajasthan download timed out. The Ministry and Rajasthan browser group was excluded. The four-file tender audit matched 10/11 timestamps. The IIT clock remained unscored.
+- No new provider answer or external user was observed. For matched PDF testing, start with the [MHI packet](docs/HOSTED-PROMPTS.md#mhi-amended) in fresh Quick and Thorough Matters, then [BARC](docs/HOSTED-PROMPTS.md#barc).
+
+## Evidence review of `10257bd`
+
+The [audit](docs/EVIDENCE-AUDIT.md) separates saved replies, local controls and unverified claims. The [owner run sheet](docs/HOSTED-COMPARISON-PLAN.md) proposes fresh Matter comparisons and a controlled edit. No new hosted result, outside trial, submitted entry change or independent task export is claimed. The historical handoffs below describe earlier snapshots. Numerical judging weights remain UNVERIFIED.
+
 ## Evidence and grader audit after `ebe8cf0`
 
 - The revised scoreboard exposes every recorded condition and its provenance. The offline replay and judge ZIP now regrade all five Quick attachment answers and all four matched URL answers. The four post-amendment Quick failures occurred across three attachment chats on one tender. The archived data and published counts remain intact.
@@ -27,7 +39,7 @@
 
 ## Earlier 83-second cut · 26 December
 
-The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard capture, the saved tender chat title and the Thorough mode selector. It shows the four passing URL runs alongside the separate Quick attachment sequence. The signed-in Challenge 02 form confirms equal judging weights and names YouTube or LinkedIn for the video. The public issue list still contained zero trial reports on 26 December.
+The [83-second film](docs/HOSTED-VIDEO.md) includes an actual Irys dashboard capture, the saved tender chat title and the Thorough mode selector. It shows the four passing URL runs alongside the separate Quick attachment sequence. The earlier handoff reported equal weights and named YouTube or LinkedIn for the video. Weighting is UNVERIFIED. The public issue list still contained zero trial reports on 26 December.
 
 ## Submission video and URL baselines
 

@@ -1,0 +1,287 @@
+{
+  "scope": "Signed-out MarkFlip browser regression checks. No hosted assistant calls or external users.",
+  "checkout": "0d8b8ceb1f7b5b884c788410f2c1d213ffe7bde0",
+  "excluded": "MARKFLIP_PUBLIC_PDFS not enabled. The Rajasthan source timed out. This omits the joint Ministry/scan check and local hash mismatch check.",
+  "issuer_sha256": {
+    "barc.pdf": "c02d0893f4c4e580092bdcc80f50e230cc0351e14564ffcda1c8dcbc7a7022d7",
+    "bmc.pdf": "fb4b7fba8b89b32b813348da7af754325d4d60d2c0df5e7bcf5519ebf21eff97",
+    "wb.pdf": "405eca1dacf5c5590e2201ab51872da37bfa2819aeff117c98c314256ac34d40",
+    "embassy.pdf": "be7357f756bfbfa5d40da6255bfff954e4b3c9884ca237e8a4ce08c1998f7ed3",
+    "1.pdf": "bf146680d176d029138cb749da8095c306c48a152097be76c0bf4a910b8d775e",
+    "2.pdf": "d0c8f22801d3de7ff2ab1a9ba0881a9cc2f225d6d335eafa146ea91fc882b4ad",
+    "aic-barc.pdf": "801b227bad87c21bdddf761145b705b9dcb604066f94fc5f1ada1e15ecfc991b",
+    "nagapattinam.pdf": "d2cf7001c50b3e83e558c2189bdfe06880805e082d84a00493e7b0c862825983"
+  },
+  "runs": [
+    {
+      "target": "http://127.0.0.1:4179",
+      "playwright_version": "1.66.1",
+      "original_report_sha256": "131a1c71d8377ea5f23d78a8e83e0573b8cf251de474661e0b57046fe07d3436",
+      "stats": {
+        "startTime": "2026-12-29T09:43:48.113Z",
+        "duration": 30909.09,
+        "expected": 22,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "checks": [
+        {
+          "file": "inspection.spec.ts",
+          "title": "a populated page without a text layer requires review",
+          "status": "passed",
+          "duration_ms": 548
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "verified PDF tests render screenshots and verdicts on a narrow screen",
+          "status": "passed",
+          "duration_ms": 1272
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "judges can download and regrade the published AIC BARC evidence",
+          "status": "passed",
+          "duration_ms": 1693
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "scanned Nagapattinam corrigendum renders but offers no automatic approval",
+          "status": "passed",
+          "duration_ms": 524
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "AIC BARC prose requires review and the date-only controls distinguish old and revised values",
+          "status": "passed",
+          "duration_ms": 1293
+        },
+        {
+          "file": "reader.spec.ts",
+          "title": "strike hints exclude underlines and long borders, and page rotation stays reviewable",
+          "status": "passed",
+          "duration_ms": 421
+        },
+        {
+          "file": "reader.spec.ts",
+          "title": "malformed and oversized PDFs show recoverable errors",
+          "status": "passed",
+          "duration_ms": 784
+        },
+        {
+          "file": "reader.spec.ts",
+          "title": "cancel and timeout stop a pending worker and permit another read",
+          "status": "passed",
+          "duration_ms": 11059
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "tender demo compares and exports reports from separate simulated registers",
+          "status": "passed",
+          "duration_ms": 395
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "inspects four issuer notices including the first page of a long PDF",
+          "status": "passed",
+          "duration_ms": 681
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "recorded extractions fail then pass on one frozen sample test",
+          "status": "passed",
+          "duration_ms": 669
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "keyboard review, download, reload, paste, mismatch and clear",
+          "status": "passed",
+          "duration_ms": 633
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "mobile layout and computed blind challenge",
+          "status": "passed",
+          "duration_ms": 1538
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "hosted result opens first and exposes actual answers and rerun inputs",
+          "status": "passed",
+          "duration_ms": 260
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "grades an assistant response against the public case locally",
+          "status": "passed",
+          "duration_ms": 186
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "replays real MCP read-backs separately from scripted append and exports trace",
+          "status": "passed",
+          "duration_ms": 1266
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "two matters retain distinct date precision on both boards and preserve prior history",
+          "status": "passed",
+          "duration_ms": 1226
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "US Federal Register notices render on the public inspector",
+          "status": "passed",
+          "duration_ms": 547
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "checks local files, clears old verdict and rejects duplicate keys without upload",
+          "status": "passed",
+          "duration_ms": 1458
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "an uncertain region never approves itself",
+          "status": "passed",
+          "duration_ms": 351
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "trial runner compares and shares only allowlisted fields at 1320px",
+          "status": "passed",
+          "duration_ms": 1219
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "trial runner compares and shares only allowlisted fields at 375px",
+          "status": "passed",
+          "duration_ms": 1261
+        }
+      ]
+    },
+    {
+      "target": "https://parthkharat20.github.io/IRYS---MarkUp/",
+      "playwright_version": "1.66.1",
+      "original_report_sha256": "20f3d14b2d786fc1df95d34400caea98649433d0b92519d8bf6704e69fc41a07",
+      "stats": {
+        "startTime": "2026-12-29T09:44:19.518Z",
+        "duration": 24812.494000000002,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "checks": [
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "verified PDF tests render screenshots and verdicts on a narrow screen",
+          "status": "passed",
+          "duration_ms": 2211
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "judges can download and regrade the published AIC BARC evidence",
+          "status": "passed",
+          "duration_ms": 3458
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "scanned Nagapattinam corrigendum renders but offers no automatic approval",
+          "status": "passed",
+          "duration_ms": 807
+        },
+        {
+          "file": "public-evidence.spec.ts",
+          "title": "AIC BARC prose requires review and the date-only controls distinguish old and revised values",
+          "status": "passed",
+          "duration_ms": 1562
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "tender demo compares and exports reports from separate simulated registers",
+          "status": "passed",
+          "duration_ms": 674
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "inspects four issuer notices including the first page of a long PDF",
+          "status": "passed",
+          "duration_ms": 1122
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "recorded extractions fail then pass on one frozen sample test",
+          "status": "passed",
+          "duration_ms": 2323
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "keyboard review, download, reload, paste, mismatch and clear",
+          "status": "passed",
+          "duration_ms": 858
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "mobile layout and computed blind challenge",
+          "status": "passed",
+          "duration_ms": 3144
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "hosted result opens first and exposes actual answers and rerun inputs",
+          "status": "passed",
+          "duration_ms": 436
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "grades an assistant response against the public case locally",
+          "status": "passed",
+          "duration_ms": 437
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "replays real MCP read-backs separately from scripted append and exports trace",
+          "status": "passed",
+          "duration_ms": 1163
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "two matters retain distinct date precision on both boards and preserve prior history",
+          "status": "passed",
+          "duration_ms": 1396
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "US Federal Register notices render on the public inspector",
+          "status": "passed",
+          "duration_ms": 571
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "checks local files, clears old verdict and rejects duplicate keys without upload",
+          "status": "passed",
+          "duration_ms": 904
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "an uncertain region never approves itself",
+          "status": "passed",
+          "duration_ms": 501
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "trial runner compares and shares only allowlisted fields at 1320px",
+          "status": "passed",
+          "duration_ms": 1329
+        },
+        {
+          "file": "workflow.spec.ts",
+          "title": "trial runner compares and shares only allowlisted fields at 375px",
+          "status": "passed",
+          "duration_ms": 1504
+        }
+      ]
+    }
+  ]
+}

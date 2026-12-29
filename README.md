@@ -1,25 +1,43 @@
 # MarkFlip
 
-**Verify revised deadlines across source PDFs, AI answers, and saved tasks.**
+**The bid was due 10 November. Irys Quick answered 11 November.**
 
-[Reproduce the live case](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See verified PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) · [Read the submission](docs/SUBMISSION.md)
+[**Replay the deadline check →**](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
-[![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+MarkFlip helps bid teams check a revised deadline before they act on it. It compares what the PDF says, what an assistant answered and, when available, what a task system actually saved.
 
-### The bid closed on November 10. The assistant said November 11.
+![The Ministry addendum moves submission to 10 November. Local extraction, the hosted Quick answer and a separate scripted task control are checked independently.](assets/readme/deadline-checks.svg)
 
-A Ministry of Heavy Industries addendum put the submission deadline on **10 November 2026 at 16:00 IST** and the technical opening on November 11. Irys Workbench Quick got the original schedule right (**3/3**). After the addendum was attached in the same chat, the answer used the opening date for submission and scored **0/3**. The same question returned the same values. Judges can inspect the issuer’s rows, copy the exact prompt, and grade a new answer in their browser. [Source and recorded runs](docs/HOSTED-IRYS.md) · [Reproduction guide](docs/HOSTED-DEMO.md)
+[Excalidraw source](assets/readme/deadline-checks.excalidraw) · [Inspect the recorded replies](docs/HOSTED-IRYS.md) · [Run a matched comparison](docs/HOSTED-COMPARISON-PLAN.md)
+
+### How a bid deadline slipped by one day
+
+On page 1 of the [Ministry of Heavy Industries addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1), row 5 gives the submission date. Row 6 gives the technical opening date. The [original notice](https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf#page=1) supplies the clocks.
+
+| Field | Reviewed value · IST | Quick after the addendum · IST |
+|---|---|---|
+| Bid submission | **10 Nov 2026, 16:00** | **11 Nov 2026, 16:00** |
+| Technical opening | 11 Nov 2026, 16:30 | `REVIEW` |
+| Internal check | 3 Nov 2026, 16:00 | 4 Nov 2026, 16:00 |
+
+The original reply matched all three fields. After the operator attached the addendum in the same chat, **zero of three fields matched in one reply**. Repeating the question returned the same values. The exercise places the internal check seven days before submission, so one date error affected two fields.
+
+**Comparison limit.** This is one owner-recorded tender. In separate fresh chats using links, Irys Thorough, ChatGPT, Claude and Gemini each matched every field. The delivery methods differ. These results cannot rank the tools or establish why Quick returned the wrong date.
 
 [![MarkFlip shows the reviewed bid deadline alongside the recorded Irys Workbench answer.](assets/readme/hosted-result.png)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
-**Submitted to IRYS Prove & Build, Challenge 02.** [Submission materials](docs/SUBMISSION.md)
+*Earlier MarkFlip layout showing the same-chat amendment. The full scoreboard includes additional runs.*
+
+**IRYS Prove & Build · Challenge 02** · [Watch the submission video](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See public PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) · [Submission materials](docs/SUBMISSION.md)
+
+[![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation](#installation-and-integration) · [Development](#development)
 
 ## What MarkFlip checks
 
-Bid coordinators and document automation teams use MarkFlip to check where a revised date ended up. An old date can survive PDF extraction, appear in an assistant’s answer, or stay active in a task list even after the assistant replies correctly. MarkFlip grades each observation against a reviewed reference, field by field.
+MarkFlip checks revised deadlines across source PDFs, AI answers and saved tasks. An old date can survive PDF extraction, appear in an assistant’s answer, or stay active in a task list even after the assistant replies correctly. MarkFlip grades each observation against a reviewed reference, field by field.
 
 | Check | What the operator supplies | What the report can establish |
 | --- | --- | --- |
@@ -33,7 +51,7 @@ Bid coordinators and document automation teams use MarkFlip to check where a rev
 2. **Inspect a public PDF.** Download the issuer’s addendum from Hosted result, choose **Open PDF** in the inspector and inspect page 1, rows 5 and 6. Use **Try sample** and **Use the sample’s reviewed test** to compare the built-in plain and strike-preserving captures. [Open inspector](https://parthkharat20.github.io/IRYS---MarkUp/#inspector)
 3. **See why read-back matters.** In **Evidence**, choose **Amendment → Scripted append control**. All three answers are correct while six entries remain active. **Repeat** shows nine. The scripted fault is separate from the recorded local agent run. [Open evidence replay](https://parthkharat20.github.io/IRYS---MarkUp/#evidence)
 
-To grade your own run, choose one of the eight public cases, verify the issuer PDF locally, copy the exact prompt, then paste the answer JSON. Pin a grade to compare another run on the same case. An opt-in receipt carries selected categories and counts to a GitHub issue draft. [Test protocol](benchmarks/hosted-suite/README.md) · [External trial ledger](docs/TRIALS.md)
+For a new attempt, start with the [eight prompts and source hashes](docs/HOSTED-PROMPTS.md). Verify the PDFs locally, use the unchanged case prompt and paste the reply into the grader. The historical citation prompt and the suite JSON prompt are different. Pin a grade to compare another run on the same case. An opt-in receipt carries selected categories and counts to a GitHub issue draft. [Test protocol](benchmarks/hosted-suite/README.md) · [External trial ledger](docs/TRIALS.md)
 
 The public browser app requires JavaScript and workers. It needs no account, and selected files are processed on the device.
 
@@ -55,7 +73,7 @@ The warning is a heuristic. Confirm it on the source page before saving the test
 
 ![Cropped response from the recorded Irys Workbench Quick run, showing the bid due date, technical opening review and internal check.](assets/readme/irys-answer.jpg)
 
-The cropped response comes from the sequential attachment run. The narrated walkthrough also shows the real Workbench dashboard and the Thorough mode selector. [Hosted findings](docs/HOSTED-IRYS.md) · [Dashboard capture and video](docs/HOSTED-VIDEO.md)
+The crop shows the [sequential Quick attachment result](benchmarks/comparison/hosted-sequence-mhi.json). The amendment and repeat returned the same values. The crop alone cannot distinguish the turns or verify uploaded bytes. The narrated walkthrough also shows the real Workbench dashboard and the Thorough mode selector. [Hosted findings](docs/HOSTED-IRYS.md) · [Dashboard capture and video](docs/HOSTED-VIDEO.md)
 
 ### Check what stayed active
 
@@ -64,6 +82,12 @@ The cropped response comes from the sequential attachment run. The narrated walk
 This controlled example uses the public amendment and an intentionally faulty append script against a local Blackboard. The recorded agent and scripted control can both be replayed from the Evidence tab. [Trace and methods](docs/COMPARISON.md)
 
 ## Architecture
+
+The checker reads three inputs separately. The reference stays outside the assistant’s prompt. An answer can pass while a task remains stale. Without an export, saved state stays unverified.
+
+<details>
+<summary>Trace the inputs through the TypeScript and Python evaluators</summary>
+
 
 ```mermaid
 flowchart LR
@@ -83,6 +107,8 @@ flowchart LR
     T --> R["Versioned report and CLI status"]
 ```
 
+</details>
+
 | Component | Responsibility |
 | --- | --- |
 | [Browser inspector and local TypeScript checks](apps/web/probe/) | Vite app with an isolated PDF.js worker, reviewed field authoring, shared answer grading for browser and Node, and evidence replay |
@@ -90,15 +116,25 @@ flowchart LR
 | [Task API and reviewer](apps/api/) | Optional FastAPI loopback transport for local task replay. The reviewer reads reports and can also run as a standalone HTML viewer |
 | [Blackboard replay and reader comparisons](examples/blackboard/) | Recorded tool calls and on-disk read-backs for reproducible local experiments. [Comparison harness](examples/comparison/) |
 | [Chrome extension](apps/extension/) | Unpacked package of the local PDF inspector. No browser or host permissions |
-| [GitHub Pages deployment](.github/workflows/pages.yml) | Builds and publishes the static app, demo, replay kit, Python wheel and extension. The loopback API is local |
+| [GitHub Pages deployment](.github/workflows/pages.yml) | Publishes the tested static app, demo, replay kit, Python wheel and extension after [all three checks](.github/workflows/foundation.yml) pass. The loopback API stays local |
 
 [System design](docs/ARCHITECTURE.md) · [Task report schema](contracts/report.schema.json) · [Security and data handling](SECURITY.md)
 
+## Prior art
+
+[pdf-strikethrough-detect](https://github.com/niles-liu/pdf-strikethrough-detect) finds cancelled text in digital PDFs and scans. A team could use it to capture deletions. [Zhao and colleagues](https://arxiv.org/abs/2610.30026) measured how document conversion loses visual cues. Strikethrough had little aggregate effect in their policy task. The next question is whether a later conversion, answer or task list still treats a cancelled deadline as current.
+
+[TIDE](https://arxiv.org/abs/2608.08512) tests which version of an evolving document applies at a given time. [Stale-Document Poisoning](https://arxiv.org/abs/2609.31342) studies how outdated retrieved evidence can overturn correct answers. MarkFlip focuses on a narrower workflow. A reviewer can compare a named field with an extraction, an answer and a separately exported task, then replay those checks after a change. The hosted example covers answers only. We have no head-to-head result against these projects.
+
 ## Evaluation
+
+**Read scores as fields matched in a single reply** unless the table specifies a different unit. A repeat in the same chat is another observation of that chat. A prepared case is a test anyone can run. [Claim-by-claim evidence audit](docs/EVIDENCE-AUDIT.md)
 
 ### Verified tests on public PDFs
 
-**18 browser checks passed on the public deployment, including inspection of 10 issuer PDFs.** These two recent cases show when MarkFlip asks for review and how it handles a superseded date.
+**29 December · [18 signed-out browser checks passed on GitHub Pages](docs/verification/2026-12-29.json)**, including desktop and mobile grading, local receipt privacy checks and inspection of eight hash-verified issuer PDFs. The local build passed 22 browser checks. The Rajasthan issuer timed out, so the optional Ministry and Rajasthan browser group was excluded. These checks exercise MarkFlip. They do not measure provider accuracy or count as external users.
+
+The [26 December test report](docs/TEST-EVIDENCE.md) describes an earlier public browser run. The two examples below have saved screenshots. The AIC BARC example also has replayable field traces.
 
 | Issuer PDF | Observed result in MarkFlip | Proof |
 | --- | --- | --- |
@@ -113,15 +149,15 @@ flowchart LR
 
 | Evidence | Observed result | Scope |
 | --- | --- | --- |
-| [Hosted Workbench Quick PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3**. Same-chat amendment, repeat question and two fresh-pair attempts **0/3 each**. | One Ministry tender and three chats. Attachment hashes were unverified. |
+| [Hosted Workbench Quick PDF uploads](docs/HOSTED-IRYS.md) | Original **3/3 fields**. Same-chat amendment, repeat question and two fresh-pair attempts **0/3 fields per reply**. | One Ministry tender and three chats. Upload hashes unverified. The two fresh chats used different prompts. |
 | [Matched fresh URL runs](docs/HOSTED-IRYS.md#matched-fresh-issuer-url-runs) | Irys Thorough, ChatGPT, Claude and Gemini **3/3 each**. | Same prompt and URLs. Provider-side bytes were unverified. Gemini displayed Neon at send and Helium High at completion. [Matched PDF run plan](docs/HOSTED-COMPARISON-PLAN.md) |
-| [Issuer table and clock cases](docs/TENDER-AUDIT.md) | **10/11** reviewed timestamp values matched across BARC, BMC and West Bengal. One merged row required review. The 31-page IIT Dhanbad file is a separate unscored clock-ambiguity case. | Operator-reviewed public PDFs. Task registers used for comparisons are simulated. |
+| [Issuer table and clock cases](docs/TENDER-AUDIT.md) | The [operator’s extraction replay](docs/EVIDENCE-AUDIT.md#readme-number-check) matched **10/11** reviewed timestamps across BARC, BMC and West Bengal. One merged row required review. The IIT Dhanbad clock was ambiguous and excluded from this timestamp score. | Operator-reviewed public PDFs. Task registers used for comparisons are simulated. |
 | [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
 | [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
 | [State isolation across two matters](docs/COMPARISON.md#5-two-matters-on-one-board) | Both recorded model workflows passed all five stages and each ended with four active deadlines. | Indian tender and US filing on local boards. Covers updates, duplicate delivery and out-of-order delivery. |
-| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 issuer PDFs**, with source hashes, prompts, keys and a run log. | The pack is ready to run. Independent holdout labels and verified external trials remain open. |
+| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 distinct issuer PDF hashes**, with prompts, keys and a blank run log. | Only the two Ministry case IDs have hosted grades. Six other cases are **NOT RUN** on hosted tools. [Answer keys](benchmarks/hosted-suite/keys.json) are development labels. Independent review is **UNVERIFIED**. [External receipts](benchmarks/trials/ledger.json) remain empty. |
 
-The answer grader uses **strict all-pass** scoring. Every required field must match the frozen key. `REVIEW` earns a pass when the key expects it. The key, reply and observed state remain separate inputs. Every simulated register or deliberate fault is labelled in its report. [Evaluation protocol](docs/EVALUATION.md) · [Raw comparison artifacts](benchmarks/comparison/) · [Trial ledger](docs/TRIALS.md)
+The hosted answer grader uses **strict all-pass** scoring. Every required field must match the frozen key. `REVIEW` earns a pass when the key expects it. The task evaluator requires a concrete timestamp. It flags a review request even when the hosted suite would accept it. The key, reply and observed state remain separate inputs. Every simulated register or deliberate fault is labelled in its report. [Evaluation protocol](docs/EVALUATION.md) · [Raw comparison artifacts](benchmarks/comparison/) · [Trial ledger](docs/TRIALS.md)
 
 ### Reproduce in a clean clone
 
@@ -133,7 +169,7 @@ make evidence
 make blackboard
 ```
 
-The first command reproduces the five attachment grades and four matched URL grades shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
+A successful replay can print expected FAIL findings. The first command regrades the five attachment replies and four matched URL replies shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
 
 ## Installation and integration
 
@@ -158,6 +194,8 @@ uv run --locked markflip evaluate --case "$case_dir" \
 Expected exit **1**. All **3/3** assistant answers match, while only **2/3** tasks are fully correct because the physical deposit deadline is stale in the simulated register. Replace `esic` with `mhi` for the simulated clean control, which exits **0** with **3/3** tasks correct. The task CLI reserves **2** for invalid evidence or options and **3** for internal errors. [CLI and input contract](contracts/README.md) · [Python integration example](examples/sdk_replay.py)
 
 ## Development
+
+[GitHub Actions](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml) verifies the Python evaluator, browser, SDK, extension and exported replay ZIP. The **markflip-checks** artifact contains a per-test browser report, the historical answer replay and ZIP checksum. Optional issuer tests require local copies of the [pinned public files](docs/TEST-EVIDENCE.md#reproduce-the-two-new-cases). A green build does not imply new provider runs.
 
 Use Python 3.12, uv, Node.js 24, npm and Make. Run these commands from the repository root.
 

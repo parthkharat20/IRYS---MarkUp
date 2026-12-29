@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+<title id="title">Three separate checks on a Ministry tender</title>
+<desc id="desc">The reviewed bid date is 10 November. Compare a conversion, an assistant answer and a separate task export independently. No hosted task export was observed.</desc>
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#cbd5e6"/></pattern></defs>
+<rect width="1200" height="610" rx="20" fill="#fbfcff"/><rect width="1200" height="610" rx="20" fill="url(#dots)"/>
+<text x="40" y="39" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#274bbe">MARKFLIP    /    MINISTRY OF HEAVY INDUSTRIES</text>
+<text x="38" y="90" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" fill="#162a49">One amendment. Three separate checks.</text>
+<polyline points="392,102 520,99 726,101" stroke="#274bbe" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="164" width="342" height="315" rx="14" fill="#162a49" opacity=".09"/><rect x="38" y="159" width="342" height="315" rx="14" fill="#eef3ff" stroke="#274bbe" stroke-width="2.5"/><path d="M51 160 q171.0 -4 317 0 M39 172 q-3 157.5 0 289" fill="none" stroke="#274bbe" stroke-width="1.2"/>
+<text x="63" y="198" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#274bbe">REVIEWED REFERENCE</text>
+<text x="62" y="245" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#162a49">Bid submission</text>
+<text x="63" y="281" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#425572">13 Oct 2026</text>
+<polyline points="61,274 133,271 196,273" stroke="#ae352a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="336" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#274bbe">10 Nov 2026</text>
+<text x="63" y="374" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#162a49">16:00 IST</text>
+<polyline points="62,399 202,400 350,398" stroke="#9badd4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="438" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#425572">Addendum 1  /  row 5</text>
+<polyline points="382,321 414,321 414,184 452,184" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="442,176 454,184 442,192" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382,321 452,321" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="442,313 454,321 442,329" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382,321 414,321 414,458 452,458" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="442,450 454,458 442,466" stroke="#274bbe" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="470" y="131" width="695" height="116" rx="14" fill="#162a49" opacity=".09"/><rect x="466" y="126" width="695" height="116" rx="14" fill="#e9faf2" stroke="#11654f" stroke-width="2.5"/><path d="M479 127 q347.5 -4 670 0 M467 139 q-3 58.0 0 90" fill="none" stroke="#11654f" stroke-width="1.2"/>
+<text x="490" y="154" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#11654f">01   PDF CONVERSION   /   LOCAL</text>
+<text x="490" y="190" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#162a49">The plain text kept both dates.</text>
+<text x="490" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#425572">Preserving the strike marked 13 October as cancelled.</text>
+<rect x="470" y="268" width="695" height="116" rx="14" fill="#162a49" opacity=".09"/><rect x="466" y="263" width="695" height="116" rx="14" fill="#fff1ed" stroke="#ae352a" stroke-width="2.5"/><path d="M479 264 q347.5 -4 670 0 M467 276 q-3 58.0 0 90" fill="none" stroke="#ae352a" stroke-width="1.2"/>
+<text x="490" y="291" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ae352a">02   ASSISTANT ANSWER   /   IRYS QUICK</text>
+<text x="490" y="327" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#162a49">The reply said 11 November.</text>
+<text x="490" y="359" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#425572">That was the opening date in row 6. The bid was due a day earlier.</text>
+<rect x="470" y="405" width="695" height="116" rx="14" fill="#162a49" opacity=".09"/><rect x="466" y="400" width="695" height="116" rx="14" fill="#fff8e1" stroke="#8c4c0d" stroke-width="2.5"/><path d="M479 401 q347.5 -4 670 0 M467 413 q-3 58.0 0 90" fill="none" stroke="#8c4c0d" stroke-width="1.2"/>
+<text x="490" y="428" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#8c4c0d">03   SAVED TASKS   /   SCRIPTED LOCAL CONTROL</text>
+<text x="490" y="464" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#162a49">Three correct answers. Six active entries.</text>
+<text x="490" y="496" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#425572">A separate read of the local board caught the obsolete entries.</text>
+<polyline points="40,550 1148,550" stroke="#a1b2cb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="41" y="585" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#162a49">The hosted run measured answers only. No hosted task export or internal parsing trace was available.</text>
+</svg>
