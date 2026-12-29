@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import fresh from '../../../../benchmarks/comparison/hosted-attachments-mhi.json'
 import sequence from '../../../../benchmarks/comparison/hosted-sequence-mhi.json'
-import {original, revised} from '../../../../benchmarks/comparison/results.json'
+import keys from '../../../../benchmarks/hosted-suite/keys.json'
+import {gradeAnswers} from '../core/hosted-suite'
 import {serialize} from '../core/index'
 import {download} from './files'
 import { TrialCounter } from './Trial'
@@ -9,6 +10,8 @@ import { Scoreboard } from './Scoreboard'
 import {SuiteGrader} from './SuiteGrader'
 
 const root = 'https://github.com/parthkharat20/IRYS---MarkUp/blob/main/'
+const original = keys['mhi-original']
+const revised = keys['mhi-amended']
 const labels = {bid_due:'Bid submission', technical_open:'Technical opening', internal_check:'Internal review'}
 type Task = keyof typeof labels
 const stages = [
@@ -20,7 +23,7 @@ const stages = [
     files:'Both PDFs uploaded in a separate fresh chat'},
 ]
 const tasks = Object.keys(labels) as Task[]
-const correct = (stage: typeof stages[number]) => tasks.filter(task => stage.key[task] === stage.answer[task]).length
+const correct = (stage: typeof stages[number]) => gradeAnswers(stage.key, stage.answer).correct
 
 export function Hosted() {
   const [step, setStep] = useState(1)

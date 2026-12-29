@@ -414,6 +414,9 @@ for (const width of [1320, 375]) {
     await expect(scoreboard.getByText('same-chat-append · Hosted PDF', { exact: false })).toBeVisible()
     await expect(scoreboard.getByText('repeat · Hosted PDF', { exact: false })).toBeVisible()
     await expect(scoreboard.getByText('Neon at send and Helium High at completion', { exact: false })).toBeVisible()
+    await expect(scoreboard.getByRole('listitem')).toHaveCount(13)
+    await expect(scoreboard.getByText('Irys Thorough', {exact:true})).toBeVisible()
+    await expect(runner.getByText('All fields determinate')).toHaveCount(0)
     const clipboardReply = '{“bid_due”:“2026-11-11 16:00 IST”,“technical_open”:“REVIEW”,“internal_check”:“2026-11-04 16:00 IST”}'
     await runner.getByLabel('Paste the answer JSON').evaluate((field, reply) => {
       const clipboardData = new DataTransfer()
@@ -423,7 +426,9 @@ for (const width of [1320, 375]) {
     await expect(runner.getByLabel('Paste the answer JSON')).toHaveValue(clipboardReply)
     await expect(runner.getByText('0/3 fields', { exact:false })).toBeVisible()
     await expect(runner.getByRole('status')).toContainText('Removed the explicit IST suffix')
+    await expect(runner.getByText('All fields determinate')).toBeVisible()
     await selector.selectOption('embassy')
+    await expect(runner.getByText(/expect REVIEW/)).toHaveCount(0)
     await runner.getByRole('button',{name:'Copy exact prompt'}).click()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('exactly these keys: online_bid')
     await runner.getByLabel('Compare two runs').check()
