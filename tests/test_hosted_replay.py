@@ -33,6 +33,8 @@ def test_released_zip_replays_exact_outcomes(tmp_path: Path) -> None:
         "fresh_pair 0/3 FAIL", "fresh_suite_pair 0/3 FAIL",
         "url_irys_thorough 3/3 PASS", "url_chatgpt 3/3 PASS",
         "url_claude 3/3 PASS", "url_gemini 3/3 PASS",
+        "matter_mhi-amended_quick 0/3 FAIL", "matter_mhi-amended_thorough 3/3 PASS",
+        "matter_barc_quick 3/3 PASS", "matter_barc_thorough 3/3 PASS",
     ]
 
 
@@ -61,6 +63,30 @@ def test_corrupt_copy_fails_closed(tmp_path: Path, fault: str) -> None:
             else:
                 item["stages"].pop()
             path.write_text(json.dumps(item))
+    result = replay(tmp_path)
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
+@pytest.mark.parametrize("fault", ["missing", "screenshot", "mode", "raw", "row"])
+def test_matter_capture_must_remain_replayable(tmp_path: Path, fault: str) -> None:
+    (tmp_path / SCRIPT.parent).mkdir()
+    shutil.copy(ROOT / SCRIPT, tmp_path / SCRIPT)
+    shutil.copytree(ROOT / "benchmarks", tmp_path / "benchmarks")
+    path = tmp_path / DATA / "hosted-matter-barc-quick.json"
+    if fault == "missing":
+        path.rename(path.with_suffix(".missing"))
+    elif fault == "screenshot":
+        path.with_suffix(".jpg").write_bytes(b"corrupt")
+    else:
+        item = json.loads(path.read_text())
+        if fault == "mode":
+            item["mode_at_completion"] = "Thorough"
+        elif fault == "raw":
+            item["verbatim_visible_response"] += " "
+        else:
+            item["answer_rows"][0]["answer_ist"] = "REVIEW"
+        path.write_text(json.dumps(item))
     result = replay(tmp_path)
     assert result.returncode != 0
     assert result.stdout == ""

@@ -1,5 +1,11 @@
 # Current handoff
 
+## Matched Irys Matters · 29 December 2026
+
+[Four browser captures](docs/HOSTED-IRYS.md#matched-pdf-runs) on the owner’s trial supersede the earlier plan for MHI and BARC. MHI Quick matched 0/3 fields, Thorough 3/3. Both matched 3/3 on BARC. Local input hashes checked before upload. The scoreboard and replay separate these from older chats. Five suite cases, cross-provider matched PDF trials, independent labels and destination evidence remain open. No new community trial or submission change.
+
+The handoffs below describe earlier snapshots.
+
 ## Release verification · 29 December 2026
 
 The replay and trial validators now reject ambiguous input. The scoreboard separates PDF, URL and local observations. The [operator packet](docs/HOSTED-PROMPTS.md) contains the eight prompts without keys. The [deployment workflow](.github/workflows/foundation.yml) tests the packaged replay before publishing the same build. The stored results, answer keys and external ledger remain unchanged.

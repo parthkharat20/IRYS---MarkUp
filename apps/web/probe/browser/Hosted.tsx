@@ -32,8 +32,9 @@ export function Hosted() {
   return <article className="proof">
     <div className="proof-intro">
       <span>MARKFLIP · RECORDED IRYS WORKBENCH RUN</span>
-      <h1>The bid was due 10 November. Irys answered 11 November.</h1>
+      <h1>The bid was due 10 November. Irys Quick answered 11 November.</h1>
       <p>The original notice passed all three deadline checks. After the amendment, the same chat missed all three. Asking again produced the same values.</p>
+      <p>In fresh private Matters with identical PDFs, Quick missed all three Ministry fields and Thorough matched all three. Both matched every BARC field. Each mode ran once per tender.</p>
       <div className="row">
         <a href="#hosted-reproduce" onClick={event => {
           event.preventDefault()

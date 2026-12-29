@@ -1,9 +1,13 @@
 type Medium = 'pdf' | 'url' | 'pages'
-type Capture = {medium: Medium; tool: string; context: string; display?: string}
+type Capture = {medium: Medium; tool: string; context: string; display?: string; matter?: boolean}
 type Run = {artifact: string; tool: string; delivery: string; case: string}
 
 // Presentation metadata only. Never infer delivery from who recorded a result.
 export const captures: Record<string, Capture> = {
+  'hosted-matter-mhi-amended-quick.json': {medium:'pdf', tool:'Irys Quick', context:'Fresh Matter · JSON prompt', matter:true},
+  'hosted-matter-mhi-amended-thorough.json': {medium:'pdf', tool:'Irys Thorough', context:'Fresh Matter · JSON prompt', matter:true},
+  'hosted-matter-barc-quick.json': {medium:'pdf', tool:'Irys Quick', context:'Fresh Matter · JSON prompt', matter:true},
+  'hosted-matter-barc-thorough.json': {medium:'pdf', tool:'Irys Thorough', context:'Fresh Matter · JSON prompt', matter:true},
   'hosted-attachments-mhi.json': {medium:'pdf', tool:'Irys Quick', context:'Fresh chat · citation prompt'},
   'hosted-sequence-mhi.json': {medium:'pdf', tool:'Irys Quick', context:'Sequential chat · citation prompt'},
   'hosted-same-prompt-quick.json': {medium:'pdf', tool:'Irys Quick', context:'Fresh chat · JSON prompt'},

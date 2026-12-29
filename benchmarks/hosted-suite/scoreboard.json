@@ -128,5 +128,45 @@
     "provenance": "Owner-transcribed",
     "scope": "Fresh chat with issuer URLs · Neon at send, Helium High at completion",
     "artifact": "hosted-url-gemini.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 0,
+    "total": 3,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-A",
+    "artifact": "hosted-matter-mhi-amended-quick.json"
+  },
+  {
+    "case": "mhi-amended",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-B",
+    "artifact": "hosted-matter-mhi-amended-thorough.json"
+  },
+  {
+    "case": "barc",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-C",
+    "artifact": "hosted-matter-barc-quick.json"
+  },
+  {
+    "case": "barc",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 3,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-D",
+    "artifact": "hosted-matter-barc-thorough.json"
   }
 ]

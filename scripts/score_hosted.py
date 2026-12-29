@@ -1,6 +1,7 @@
-"""Regrade the saved hosted Workbench answers using the frozen Ministry key."""
+"""Regrade the saved hosted Workbench answers against the frozen tender keys."""
 
 import csv
+import hashlib
 import json
 from collections.abc import Iterable
 from pathlib import Path
@@ -63,15 +64,43 @@ def main() -> None:
         ("url_gemini", "hosted-url-gemini.json"),
     ]:
         stages.append((label, answers_from(artifact), "expected_ist"))
+    checks = [
+        (name, answers, {task: row[column] for task, row in key.items()})
+        for name, answers, column in stages
+    ]
+    suite = ROOT / "benchmarks/hosted-suite/keys.json"
+    keys = json.loads(suite.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    scoreboard = suite.with_name("scoreboard.json")
+    rows = json.loads(scoreboard.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    registered = [row["artifact"] for row in rows if row["provenance"] == "Browser capture"]
+    if sorted(registered) != sorted(p.name for p in COMPARISON.glob("hosted-matter-*.json")):
+        raise ValueError("Missing or duplicate Matter capture")
+    for filename in registered:
+        path = COMPARISON / filename
+        record = load(path.name)
+        case = record["case_id"]
+        mode = record["mode"].lower()
+        if path.stem != f"hosted-matter-{case}-{mode}" or record["mode_at_completion"] != record["mode"]:
+            raise ValueError("Matter or mode mismatch")
+        raw = record["verbatim_visible_response"]
+        if hashlib.sha256(raw.encode()).hexdigest() != record["response_sha256"]:
+            raise ValueError("Matter response checksum mismatch")
+        if hashlib.sha256(path.with_suffix(".jpg").read_bytes()).hexdigest() != record["screenshot_sha256"]:
+            raise ValueError("Matter screenshot checksum mismatch")
+        # These four captures used curly delimiters and no other formatting changes.
+        parsed = json.loads(raw.replace("“", '"').replace("”", '"'), object_pairs_hook=unique)
+        if parsed != answers_from(path.name):
+            raise ValueError("Matter reply and answer rows disagree")
+        checks.append((f"matter_{case}_{mode}", parsed, keys[case]))
+
     # Validate the complete capture before printing even a partial report.
-    for name, answers, column in stages:
-        if not isinstance(answers, dict) or set(answers) != set(key):
+    for name, answers, expected in checks:
+        if not isinstance(answers, dict) or not expected or set(answers) != set(expected):
             raise ValueError(f"{name}: task IDs differ from the key")
-        for value in [*answers.values(), *(row[column] for row in key.values())]:
+        for value in [*answers.values(), *expected.values()]:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name}: invalid evidence value")
-    for name, answers, column in stages:
-        expected = {task: row[column] for task, row in key.items()}
+    for name, answers, expected in checks:
         differences = [task for task in expected if answers[task] != expected[task]]
         correct = len(expected) - len(differences)
         print(f"{name} {correct}/{len(expected)} {'FAIL' if differences else 'PASS'}")

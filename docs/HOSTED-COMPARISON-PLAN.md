@@ -2,16 +2,16 @@
 
 **[Open the answer-free prompt sheet and private capture template](HOSTED-PROMPTS.md)**
 
-The existing evidence covers one hosted tender. Fractions count matching fields in each reply. Quick has one original answer at 3/3 and four post-amendment answers at 0/3, across three attachment chats. The separate suite URL condition has four 3/3 responses. The older Quick URL diagnostic used different prompts. Keep all three sets of evidence intact. [Recorded results](HOSTED-IRYS.md)
+The earlier 23 December evidence covers one hosted tender. Fractions count matching fields in each reply. Quick has one original answer at 3/3 and four post-amendment answers at 0/3, across three attachment chats. The separate suite URL condition has four 3/3 responses. The older Quick URL diagnostic used different prompts. Keep all three sets of evidence intact. [Recorded results](HOSTED-IRYS.md)
 
 ## New matched PDF study
 
-**Owner only.** The table below is blank for this study. Historical Quick chats and URL replies stay in their original records. The seven other case IDs include the original MHI notice and six additional cases. Each cell is one planned fresh start, with a separate log per attempt. No entry below is a grade.
+The owner authorized four fresh runs via Chrome on 29 December. [Inspect the screenshots and exact answers](HOSTED-IRYS.md#matched-pdf-runs). Each scored cell is one private Matter. Historical chats and URL trials are separate.
 
 | Case ID and input order | Fields | Quick in a new Matter | Thorough in a new Matter | ChatGPT fresh | Claude fresh |
 |---|---:|---|---|---|---|
-| `mhi-amended` · notice then addendum together | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `barc` · Corrigendum 3 | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `mhi-amended` · notice then addendum together | 3 | FAIL 0/3 | PASS 3/3 | NOT RUN | NOT RUN |
+| `barc` · Corrigendum 3 | 3 | PASS 3/3 | PASS 3/3 | NOT RUN | NOT RUN |
 | `mhi-original` · notice only | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | `bmc` · Corrigendum II | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | `wb` · proposal revision | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |

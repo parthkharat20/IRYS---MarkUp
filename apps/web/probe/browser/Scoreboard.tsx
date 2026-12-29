@@ -6,9 +6,14 @@ const root = 'https://github.com/parthkharat20/IRYS---MarkUp/blob/main/'
 const {pdf, url, pages} = groupRuns(rows, captures)
 const groups = [
   {
-    title: 'PDF attachments',
+    title: 'Matched Matter PDFs',
+    note: 'Same files and prompt per tender. One fresh private Matter per mode. Local hashes checked before upload. Provider copies unverified.',
+    runs: pdf.filter(row => captures[row.artifact].matter),
+  },
+  {
+    title: 'Earlier PDF chats',
     note: 'Each score counts fields in one reply. Repeated questions used the same chat. Uploaded bytes were not independently verified.',
-    runs: pdf,
+    runs: pdf.filter(row => !captures[row.artifact].matter),
   },
   {
     title: 'Issuer URLs',
@@ -29,7 +34,8 @@ export function Scoreboard() {
     <h2 id="scoreboard-heading">Recorded cross-tool scoreboard</h2>
     <p><strong>Hosted coverage · {hostedCases.size} of {Object.keys(cases).length} case IDs.</strong> The original and amended Ministry cases share one tender. Attachments and URLs are separate
       conditions. The records do not establish a matched cross-tool PDF comparison or a vendor ranking.</p>
-    <p><strong>Owner-transcribed</strong> means the visible hosted reply was captured by the operator.
+    <p><strong>Browser capture</strong> links the visible reply and screenshot from the owner’s trial.
+      <strong> Owner-transcribed</strong> means the visible hosted reply was captured by the operator.
       <strong> Verified artifact</strong> means the local run has replayable artifacts. These grades
       cover answers. The availability of an independent task export is a separate question.</p>
     <div className="scoreboard-groups">
@@ -46,6 +52,7 @@ export function Scoreboard() {
             <span>{row.delivery} · {row.scope}</span>
             <div className="row">
               <span className="suite-badge">{row.provenance}</span>
+              {captures[row.artifact].matter && <a href={root + 'benchmarks/comparison/' + row.artifact.replace('.json', '.jpg')}>Screenshot</a>}
               <a href={root + 'benchmarks/comparison/' + row.artifact}>View artifact</a>
             </div>
           </li>)}

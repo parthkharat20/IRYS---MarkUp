@@ -32,11 +32,16 @@ FILES = [
     "scripts/score_hosted.py",
     "benchmarks/hosted-suite/README.md",
     "benchmarks/hosted-suite/cases.json",
+    "benchmarks/hosted-suite/scoreboard.json",
     "benchmarks/hosted-suite/keys.json",
     "benchmarks/hosted-suite/run-log.template.json",
 ]
 EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
 fcc-text.json fields.json fresh-events.json fresh.json hosted-attachments-mhi.json
+hosted-matter-mhi-amended-quick.json hosted-matter-mhi-amended-quick.jpg
+hosted-matter-mhi-amended-thorough.json hosted-matter-mhi-amended-thorough.jpg
+hosted-matter-barc-quick.json hosted-matter-barc-quick.jpg
+hosted-matter-barc-thorough.json hosted-matter-barc-thorough.jpg
 hosted-sequence-mhi.json hosted-same-prompt-quick.json hosted-url-irys-thorough.json
 hosted-url-chatgpt.json hosted-url-claude.json hosted-url-gemini.json manifest.json observations.json
 pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json

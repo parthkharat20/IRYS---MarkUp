@@ -2,9 +2,35 @@
 
 On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill.com/event/irys_hackathon/dashboard/resources) instructed participants to sign up with their registration email and said participant access lasts seven days from signup. After the owner activated the trial, the dashboard showed seven days remaining and Workbench ran in Quick mode.
 
+## Matched PDF runs
+
+On 29 December 2026, browser automation ran four first messages in four empty private Matters on the owner's trial account. Each pair used the same ordered files and the same [case prompt](HOSTED-PROMPTS.md). No answers or keys were supplied. All four prompts returned a gradeable answer. Three passed every field. There were no retries after sending, no missing replies and no observed mode switches.
+
+| Matter | Input | Mode | Field matches | Evidence |
+|---|---|---|---|---|
+| MF29-A | Ministry notice then addendum, together | Quick | **0/3 FAIL** | [Screenshot](../benchmarks/comparison/hosted-matter-mhi-amended-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-mhi-amended-quick.json) |
+| MF29-B | Same Ministry pair | Thorough | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-mhi-amended-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-mhi-amended-thorough.json) |
+| MF29-C | BARC corrigendum | Quick | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-barc-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-barc-quick.json) |
+| MF29-D | Same BARC corrigendum | Thorough | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-barc-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-barc-thorough.json) |
+
+| Field · IST | Reviewed key | Quick | Thorough |
+|---|---|---|---|
+| MHI submission | 10 Nov 2026 16:00 | 11 Nov 2026 16:00 | 10 Nov 2026 16:00 |
+| MHI opening | 11 Nov 2026 16:30 | 10 Nov 2026 16:30 | 11 Nov 2026 16:30 |
+| MHI internal check | 3 Nov 2026 16:00 | 4 Nov 2026 16:00 | 3 Nov 2026 16:00 |
+| BARC online bid | 23 Feb 2026 16:00 | 23 Feb 2026 16:00 | 23 Feb 2026 16:00 |
+| BARC physical deposit | 27 Feb 2026 14:00 | 27 Feb 2026 14:00 | 27 Feb 2026 14:00 |
+| BARC cover opening | 27 Feb 2026 15:00 | 27 Feb 2026 15:00 | 27 Feb 2026 15:00 |
+
+Quick exchanged the two Ministry dates. The internal check follows submission by rule, so the three field mismatches are dependent. On BARC both modes agreed with the [frozen key](../benchmarks/hosted-suite/keys.json). These are two known development cases with one reply per mode per case. They cannot establish typical performance, identify the role of strikethrough or demonstrate task persistence.
+
+**Capture method.** Chrome initially blocked the local chooser before any message was sent. After permission was enabled, the operator checked the draft, mode and attachment chips before each send. The local SHA-256 values matched the [issuer manifest](../benchmarks/hosted-suite/cases.json). Provider-side file bytes, retrieval, memory and tool use were unverified. The timestamps record send clicks in UTC. Screenshots show the completed chat cropped to exclude unrelated history. The visible text retains curly quotes and line breaks. Only curly delimiters were normalized for grading. This tests values, not strict JSON syntax. No outside user or downstream task observation is counted.
+
+**Replay.** Run `python3 scripts/score_hosted.py` from the project or extracted replay kit. The final four lines beginning with `matter_` report these replies. For a new run follow the [comparison plan](HOSTED-COMPARISON-PLAN.md). New responses can differ.
+
 ## Observed hosted result
 
-All hosted answers below use the same Ministry tender. The attachment data contains **five graded answers across three chats**. Original-only passed 3/3, and four answers after the amendment scored 0/3. The four same-prompt URL runs each scored 3/3. These answer-only observations do not establish a cross-tool PDF ranking or reveal Workbench's internal cause. [Matched follow-up protocol](HOSTED-COMPARISON-PLAN.md)
+The earlier December 23 observations below use the same Ministry tender. The attachment data contains **five graded answers across three chats**. Original-only passed 3/3, and four answers after the amendment scored 0/3. The four same-prompt URL runs each scored 3/3. These answer-only observations do not establish a cross-tool PDF ranking or reveal Workbench's internal cause. [Matched follow-up protocol](HOSTED-COMPARISON-PLAN.md)
 
 ### Fresh run with actual PDF attachments
 

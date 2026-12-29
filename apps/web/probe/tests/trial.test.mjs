@@ -31,7 +31,7 @@ test('every public scoreboard row regrades from its declared artifact', () => {
     const fullKey = keys[row.case]
     let key = fullKey
     let answers
-    if (row.provenance === 'Owner-transcribed') {
+    if (['Owner-transcribed', 'Browser capture'].includes(row.provenance)) {
       answers = artifact.stages ? artifact.stages[stage[row.delivery]].answers_ist :
         Object.fromEntries(artifact.answer_rows.map(item => [item.task, item.answer_ist]))
     } else {

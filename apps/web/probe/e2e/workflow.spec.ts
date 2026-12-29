@@ -414,8 +414,14 @@ for (const width of [1320, 375]) {
     await expect(scoreboard.getByText('same-chat-append · Hosted PDF', { exact: false })).toBeVisible()
     await expect(scoreboard.getByText('repeat · Hosted PDF', { exact: false })).toBeVisible()
     await expect(scoreboard.getByText('Neon at send and Helium High at completion', { exact: false })).toBeVisible()
-    await expect(scoreboard.getByRole('listitem')).toHaveCount(13)
-    await expect(scoreboard.getByText('Irys Thorough', {exact:true})).toBeVisible()
+    await expect(scoreboard.getByRole('listitem')).toHaveCount(17)
+    await expect(scoreboard.getByText('Irys Thorough', {exact:true})).toHaveCount(3)
+    await expect(scoreboard.getByText(/Hosted coverage · 3 of 8/)).toBeVisible()
+    const matched = scoreboard.getByRole('listitem').filter({hasText: 'Browser capture'})
+    await expect(matched).toHaveCount(4)
+    await expect(matched.getByRole('link', {name:'Screenshot'})).toHaveCount(4)
+    await expect(matched.filter({hasText:'0/3 fields · FAIL'})).toContainText('MF29-A')
+    await expect(matched.filter({hasText:'3/3 fields · PASS'})).toHaveCount(3)
     await expect(runner.getByText('All fields determinate')).toHaveCount(0)
     const clipboardReply = '{“bid_due”:“2026-11-11 16:00 IST”,“technical_open”:“REVIEW”,“internal_check”:“2026-11-04 16:00 IST”}'
     await runner.getByLabel('Paste the answer JSON').evaluate((field, reply) => {

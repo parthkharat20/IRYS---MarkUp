@@ -62,9 +62,9 @@ test('each historical capture has exactly its intended tool, context, stages and
     assert.deepEqual(recorded.map(r=>r.delivery), delivery)
     assert.equal(info.medium, local[filename] ? 'pages' : delivery[0]==='url'?'url':'pdf')
     for (const [index,row] of recorded.entries()) {
-      assert.equal(row.case, index===0 && delivery.length>1 ? 'mhi-original':'mhi-amended')
+      assert.equal(row.case, data.case_id ?? (index===0 && delivery.length>1 ? 'mhi-original':'mhi-amended'))
       assert.equal(row.tool, tool)
-      assert.equal(row.provenance, local[filename]?'Verified artifact':'Owner-transcribed')
+      assert.equal(row.provenance, local[filename]?'Verified artifact':data.screenshot?'Browser capture':'Owner-transcribed')
       if (data.displayed_mode) assert.ok(row.scope.includes(data.displayed_mode))
     }
     if (data.answer_rows) assert.equal(new Set(data.answer_rows.map(v=>v.task)).size,data.answer_rows.length)
@@ -108,4 +108,38 @@ test('operator prompts, ordered files and SHA-256 match the browser suite', () =
     assert.deepEqual(files.map(([,i,page,url,sha256]) => [+i,+page,url,sha256]),
       fixture.sources.map((s,i) => [i+1,s.page,s.url,s.sha256]))
   }
+})
+
+test('matched Matter rows bind both modes to the exact case, screenshot and visible reply', () => {
+  const matched = rows.filter(row => row.provenance === 'Browser capture')
+  const cases = json('hosted-suite/cases.json')
+  const sha = value => createHash('sha256').update(value).digest('hex')
+  const sessions = new Set()
+  assert.deepEqual(matched.map(row => [row.case, row.tool, row.correct]), [
+    ['mhi-amended','Irys Quick',0], ['mhi-amended','Irys Thorough',3],
+    ['barc','Irys Quick',3], ['barc','Irys Thorough',3],
+  ])
+  for (const row of matched) {
+    const data = json('comparison/' + row.artifact)
+    const fixture = cases[row.case]
+    assert.equal(data.condition, 'fresh_private_matter_pdf_attachments')
+    assert.equal(data.mode, data.mode_at_completion)
+    assert.equal(data.prompt, suite.casePrompt(fixture))
+    assert.equal(sha(data.prompt), data.prompt_sha256)
+    assert.deepEqual(data.source_sha256, fixture.sources.map(s => s.sha256))
+    assert.deepEqual(data.file_names_shown, row.case === 'barc' ? ['corrigendum.pdf'] : ['notice.pdf','addendum.pdf'])
+    assert.equal(data.provider_bytes, 'UNVERIFIED')
+    assert.equal(data.task_state_observation, null)
+    assert.equal(data.screenshot, row.artifact.replace('.json','.jpg'))
+    assert.equal(sha(readFileSync(new URL('comparison/' + data.screenshot, dir))), data.screenshot_sha256)
+    assert.equal(sha(data.verbatim_visible_response), data.response_sha256)
+    const grade = suite.gradeHostedReply(keys[row.case], Buffer.from(data.verbatim_visible_response), fixture.instruction)
+    assert.deepEqual(grade.normalizations, [data.normalization])
+    assert.equal(grade.correct, row.correct)
+    assert.equal(grade.total, row.total)
+    assert.deepEqual(grade.rows.map(r=>[r.id,r.answer]),data.answer_rows.map(v=>[v.task,v.answer_ist]))
+    assert.ok(row.scope.includes(data.session_alias))
+    sessions.add(data.session_alias)
+  }
+  assert.equal(sessions.size, 4)
 })
