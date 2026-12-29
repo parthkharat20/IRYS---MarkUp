@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -13,6 +14,12 @@ const examples = {
   'pair-b.pdf': 'visual/cases/07/815ef6d1.pdf',
   'pair-c.pdf': 'visual/cases/07/9a1de644.pdf',
 }
+// Recognize our fictional PDFs even if a tester renames and reopens one.
+const benchmarkRoot = new URL('../../../benchmarks/', import.meta.url)
+const sampleDigests = ['field/amendment.pdf', 'field/scan.pdf'].map(name =>
+  createHash('sha256').update(readFileSync(new URL(name, benchmarkRoot))).digest('hex'))
+const visualDigests = readFileSync(new URL('visual/SHA256SUMS', benchmarkRoot), 'utf8')
+  .split(/\r?\n/).filter(line => line.endsWith('.pdf')).map(line => line.split(' ')[0])
 const headers = {
   'Content-Security-Policy':
     "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
@@ -23,6 +30,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
   publicDir: false,
+  define: {__FICTIONAL_PDFS__: JSON.stringify([...sampleDigests, ...visualDigests])},
   preview: { headers },
   build: {
     target: 'es2022', assetsInlineLimit: 0,

@@ -45,3 +45,17 @@ test('every public scoreboard row regrades from its declared artifact', () => {
     assert.equal(grade.total, row.total)
   }
 })
+
+test('the optional own-PDF statement is limited to a field trial and never changes receipt JSON', () => {
+  const result = {boundary:'field', status:'PASS', correct:1, total:1, reviewCount:0, caseId:'own-public-pdf'}
+  const run = {tool:'Other', delivery:'manual', run:1, elapsedSeconds:null}
+  const make = (boundary, simulated=false) => trialReceipt({...result,boundary},run,'0.1.0',[],simulated)
+  const body = (receipt, checked) => new URL(issueUrl(receipt, checked)).searchParams.get('body')
+  const receipt = make('field')
+  assert.doesNotMatch(body(receipt), /I chose/)
+  assert.match(body(receipt,true), /^I chose my own public PDF/)
+  assert.ok(body(receipt,true).endsWith(body(receipt,false)))
+  for (const other of [make('field',true),make('state'),make('answer')]) {
+    assert.equal(body(other,true),body(other,false))
+  }
+})

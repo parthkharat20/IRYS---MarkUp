@@ -34,9 +34,14 @@ export function trialReceipt(result: TrialResult, run: TrialRun, version: string
 
 export type TrialReceipt = ReturnType<typeof trialReceipt>
 
-export function issueUrl(receipt: TrialReceipt) {
+export const ownPdfStatement = 'I chose my own public PDF and checked a field in MarkFlip.'
+
+// Keep the optional self-report outside the v1 receipt. It cannot prove independence.
+export function issueUrl(receipt: TrialReceipt, ownPdf = false) {
   const title = `[Trial] ${receipt.caseId} · ${receipt.boundary}`
-  const body = 'I consent to publication of this redacted result.\n\n```json\n' +
+  const statement = ownPdf && receipt.boundary === 'field' && receipt.origin === 'Community self-reported'
+    ? ownPdfStatement + '\n\n' : ''
+  const body = statement + 'I consent to publication of this redacted result.\n\n```json\n' +
     JSON.stringify(receipt, null, 2) + '\n```\n'
   const params = new URLSearchParams({template: 'trial.md', title, body})
   return 'https://github.com/parthkharat20/IRYS---MarkUp/issues/new?' + params

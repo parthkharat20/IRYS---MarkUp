@@ -25,10 +25,14 @@ import {
 } from '../core/index'
 import { download, example, readFile, type Source } from './files'
 import { ShareTrial } from './Trial'
+
 import { traceBytes } from '../core/trace'
 import type { DateCandidate } from './reader'
 import { DocumentPane } from './DocumentPane'
 import { Preview, Region } from './Inspection'
+
+declare const __FICTIONAL_PDFS__: readonly string[]
+const fictionalPdfs = new Set(__FICTIONAL_PDFS__)
 
 type Saved = { key: Assertion; bytes: Uint8Array; sample: boolean }
 type History = {
@@ -143,7 +147,7 @@ export function Review({ source, navigate, clear }: Props) {
     const key: Assertion = {
       version: 'field-assertion/v1',
       sourceSha256: source.digest,
-      review: source.demo ? 'synthetic' : 'author',
+      review: source.demo || fictionalPdfs.has(source.digest) ? 'synthetic' : 'author',
       page: source.page,
       rotation: source.view.rotation,
       fieldId,
@@ -239,6 +243,9 @@ export function Review({ source, navigate, clear }: Props) {
                     {fileInput('key-file', async (bytes) => accept(bytes), setError)}
                   </div>
                   <p>Confirm the dates against the original, then test an extraction.</p>
+                  {!source.demo && <p>If a printed date is missing from the list, choose <strong>Mark a region</strong>.
+                    Draw a box around the date, type it as printed and choose <strong>Add date</strong>.
+                    Repeat for the old date if needed.</p>}
                   {source.demo && (
                     <button
                       className="sample"
@@ -511,7 +518,8 @@ function Results({ source, saved, edit }: { source: Source; saved: Saved; edit: 
                 }), 'field-trace.json')}>Save field trace</button>
               </div>
               <ShareTrial key={latest.result.observationSha256 + ':' + history.length}
-                simulated={source.demo} result={{boundary:'field',caseId:'own-public-pdf',status:latest.result.status,
+                simulated={source.demo || fictionalPdfs.has(source.digest) || saved.key.review === 'synthetic'}
+                result={{boundary:'field',caseId:'own-public-pdf',status:latest.result.status,
                   correct:latest.result.status === 'PASS' ? 1 : 0,total:1,reviewCount:latest.result.status === 'REVIEW' ? 1 : 0}} />
             </div>
           )}

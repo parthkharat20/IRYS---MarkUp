@@ -487,3 +487,72 @@ if (process.env.MARKFLIP_PUBLIC_PDFS) {
     await expect(page.getByText('SHA-256 mismatch', {exact:true})).toBeVisible()
   })
 }
+
+test('a renamed copy of the demo cannot claim an independent PDF trial', async ({ page }) => {
+  await page.goto('./#inspector')
+  await page.locator('#pdf-file').setInputFiles({
+    name: 'renamed.pdf', mimeType: 'application/pdf', buffer: readFileSync(fixture('amendment.pdf')),
+  })
+  await expect(page.getByText('renamed.pdf', {exact:true})).toBeVisible()
+  await page.getByLabel('Field name').fill('Bid deadline')
+  await page.getByLabel('Current date').selectOption({index:2})
+  await page.getByLabel('Cancelled date').selectOption({index:1})
+  await page.getByRole('button',{name:'Confirm dates'}).click()
+  await page.getByText('Paste a field manually').click()
+  await page.locator('textarea').fill('21-04-2027')
+  await page.getByText('Check pasted field').click()
+  await page.getByRole('checkbox',{name:/I consent/}).check()
+  await expect(page.getByLabel(/I chose my own/)).toHaveCount(0)
+  const receipt = JSON.parse(readFileSync(await save(page,'Download JSON receipt'),'utf8'))
+  expect(receipt.origin).toBe('Simulated')
+})
+
+if (process.env.MARKFLIP_TENDER_PDFS) {
+  test('mobile trial on an issuer PDF needs deliberate consent and keeps its filename private', async ({page}) => {
+    await page.setViewportSize({width:375,height:810})
+    await page.goto('./#inspector')
+    const pdf = readFileSync(process.env.MARKFLIP_TENDER_PDFS + '/bmc.pdf')
+    expect(createHash('sha256').update(pdf).digest('hex')).toBe(tenderSources.bmc.sha256)
+    await page.locator('#pdf-file').setInputFiles({
+      name:'sensitive-filename.pdf', mimeType:'application/pdf', buffer:pdf,
+    })
+    await expect(page.locator('.digest')).toContainText(tenderSources.bmc.sha256.slice(0,12))
+    await page.getByLabel('Field name').fill('Opening of Packet A')
+    // Both Packet A dates share PDF text runs with prose. Use the printed row's
+    // coordinates on page 1 of this hash-pinned notice, as a reviewer would.
+    await expect(page.getByText(/If a printed date is missing/)).toBeVisible()
+    for (const [date, left] of [['01.01.2026','70.6'], ['24.12.2025','51.0']]) {
+      await page.getByRole('button',{name:'Mark a region'}).click()
+      await page.getByLabel('Printed date').fill(date)
+      for (const [name,value] of [['Left',left],['Top','59.1'],['Width','9.8'],['Height','1.8']]) {
+        await page.getByLabel(name+' %',{exact:true}).fill(value)
+      }
+      await page.getByRole('button',{name:'Add date'}).click()
+    }
+    for (const [label,date] of [['Current date','01.01.2026'], ['Cancelled date','24.12.2025']]) {
+      const select = page.getByLabel(label)
+      const option = select.locator('option').filter({hasText:date}).last()
+      await expect(option).toBeAttached()
+      await select.selectOption((await option.getAttribute('value'))!)
+    }
+    await page.getByRole('button',{name:'Confirm dates'}).click()
+    await page.getByText('Paste a field manually').click()
+    await page.locator('textarea').fill('01.01.2026')
+    await page.getByText('Check pasted field').click()
+    const draft = page.getByRole('link',{name:'Open pre-filled GitHub issue'})
+    await expect(draft).toHaveCount(0)
+    const consent = page.getByRole('checkbox',{name:/I consent/})
+    await consent.check()
+    const own = page.getByLabel(/I chose my own/)
+    await expect(own).not.toBeChecked()
+    const body = async () => new URL((await draft.getAttribute('href'))!).searchParams.get('body')!
+    expect(await body()).not.toContain('I chose')
+    await own.check()
+    expect(await body()).toContain('I chose my own public PDF')
+    expect(await body()).not.toMatch(/sensitive-filename|Packet A|01.01.2026/)
+    await consent.uncheck()
+    await expect(draft).toHaveCount(0)
+    await consent.check()
+    await expect(own).not.toBeChecked()
+  })
+}

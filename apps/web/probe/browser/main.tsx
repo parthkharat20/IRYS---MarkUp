@@ -241,7 +241,10 @@ function App() {
           <div className="headline">
             <div>
               <h1>PDF inspector</h1>
-              <p>Check what gets lost when a deadline changes. <a href="#challenge">Try the blind test</a> or <a href="./walkthrough.mp4">watch the walkthrough</a>.</p>
+              <p>Choose <strong>Open PDF</strong> to inspect a public notice of your choice.
+                Check one revised date. Your document stays in this tab.{' '}
+                <a href="https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/PILOT.md" target="_blank" rel="noreferrer">Pilot instructions</a></p>
+              <p><a href="#challenge">Try the blind test</a> or <a href="./walkthrough.mp4">watch the walkthrough</a>.</p>
               <p>For clocks or date formats outside the numeric day-month-year field check,{' '}
                 <a href="https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=breaking-doc.yml"
                   target="_blank" rel="noreferrer">report a public document format</a>.</p>
