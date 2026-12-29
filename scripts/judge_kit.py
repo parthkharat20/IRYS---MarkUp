@@ -38,15 +38,19 @@ FILES = [
 ]
 EVIDENCE = """addendum-audit.json brief.txt control-events.json fcc-key.json fcc-pages.json
 fcc-text.json fields.json fresh-events.json fresh.json hosted-attachments-mhi.json
-hosted-matter-mhi-amended-quick.json hosted-matter-mhi-amended-quick.jpg
-hosted-matter-mhi-amended-thorough.json hosted-matter-mhi-amended-thorough.jpg
-hosted-matter-barc-quick.json hosted-matter-barc-quick.jpg
-hosted-matter-barc-thorough.json hosted-matter-barc-thorough.jpg
 hosted-sequence-mhi.json hosted-same-prompt-quick.json hosted-url-irys-thorough.json
 hosted-url-chatgpt.json hosted-url-claude.json hosted-url-gemini.json manifest.json observations.json
 pages.json results.json roads-key.json rsha-audit.json sequence-events.json sequence.json
 stream-brief.txt stream-images.json stream-plan.json stream-keys.json stream-sol-events.json stream-sol.json
 stream-terra-events.json stream-terra.json text.json""".split()
+
+
+EVIDENCE.extend(
+    f"hosted-matter-{case}-{mode}.{extension}"
+    for case in ("mhi-amended", "barc", "bmc", "wb", "fcc", "embassy")
+    for mode in ("quick", "thorough")
+    for extension in ("json", "jpg")
+)
 
 
 def read(name: str) -> bytes:
@@ -84,6 +88,8 @@ def bundle() -> bytes:
         b"Expect two FAIL lines for the deliberately faulty append client.\n"
         b"Fresh and sequential agent runs should pass. No live reminders are sent.\n"
         b"python3 scripts/score_hosted.py  Regrade the recorded hosted answer comparison.\n"
+        b"Scores compare against frozen labels. WB cutoff and IIT clock are disputed.\n"
+        b"See https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/HOSTED-IRYS.md\n"
         b"Hosted task state was unobserved.\n\n"
         b"See docs/COMPARISON.md for methods and benchmarks/comparison for outputs.\n"
         b"The optional PDF recapture instructions refer to the full project.\n"

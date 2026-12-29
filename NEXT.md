@@ -1,5 +1,11 @@
 # Current handoff
 
+## Extended hosted study · 29 December 2026
+
+Eight additional replies bring the [paired study](docs/HOSTED-IRYS.md#matched-pdf-runs) to 12 private Matters. Both modes matched BMC and FCC. Both disagreed with the hosted reference on West Bengal and IIT. [Check these two labels independently](docs/HOSTED-IRYS.md#label-review) before drawing any accuracy conclusion. The issuer timed out before either Rajasthan upload. Only retry with a matching SHA-256. Seven of eight hosted case IDs have an observation including the earlier Ministry original. No independent export, community trial or submission change.
+
+The following entries document earlier snapshots.
+
 ## Matched Irys Matters · 29 December 2026
 
 [Four browser captures](docs/HOSTED-IRYS.md#matched-pdf-runs) on the owner’s trial supersede the earlier plan for MHI and BARC. MHI Quick matched 0/3 fields, Thorough 3/3. Both matched 3/3 on BARC. Local input hashes checked before upload. The scoreboard and replay separate these from older chats. Five suite cases, cross-provider matched PDF trials, independent labels and destination evidence remain open. No new community trial or submission change.

@@ -6,24 +6,26 @@ The earlier 23 December evidence covers one hosted tender. Fractions count match
 
 ## New matched PDF study
 
-The owner authorized four fresh runs via Chrome on 29 December. [Inspect the screenshots and exact answers](HOSTED-IRYS.md#matched-pdf-runs). Each scored cell is one private Matter. Historical chats and URL trials are separate.
+Twelve fresh Matter runs completed in Chrome on 29 December. Rajasthan was blocked before upload by an issuer timeout. West Bengal and IIT scores are [disputed](HOSTED-IRYS.md#label-review). [Inspect the screenshots and exact answers](HOSTED-IRYS.md#matched-pdf-runs). Each scored cell is one private Matter. Historical chats and URL trials are separate.
 
 | Case ID and input order | Fields | Quick in a new Matter | Thorough in a new Matter | ChatGPT fresh | Claude fresh |
 |---|---:|---|---|---|---|
 | `mhi-amended` · notice then addendum together | 3 | FAIL 0/3 | PASS 3/3 | NOT RUN | NOT RUN |
 | `barc` · Corrigendum 3 | 3 | PASS 3/3 | PASS 3/3 | NOT RUN | NOT RUN |
 | `mhi-original` · notice only | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `bmc` · Corrigendum II | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `wb` · proposal revision | 4 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `rajasthan` · roads scan, page 4 | 2 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `fcc` · original then extension together | 6 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| `embassy` · IIT Dhanbad corrigendum | 1 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| `bmc` · Corrigendum II | 4 | PASS 4/4 | PASS 4/4 | NOT RUN | NOT RUN |
+| `wb` · proposal revision | 4 | FAIL 3/4 † | FAIL 3/4 † | NOT RUN | NOT RUN |
+| `rajasthan` · roads scan, page 4 | 2 | BLOCKED | BLOCKED | NOT RUN | NOT RUN |
+| `fcc` · original then extension together | 6 | PASS 6/6 | PASS 6/6 | NOT RUN | NOT RUN |
+| `embassy` · IIT Dhanbad corrigendum | 1 | FAIL 0/1 † | FAIL 0/1 † | NOT RUN | NOT RUN |
 | MHI controlled pair A · unchanged content re-export | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | MHI controlled pair B · struck values removed | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 
+† Frozen score under label review.
+
 ### Run in this order
 
-1. Set the attempt and cost limit before starting. Prioritize the first two rows in Irys, then the MHI controls, then the remaining Irys rows while access lasts. Use ChatGPT and Claude for the same files and prompts. Gemini is optional and needs its own column. If repeating, preselect the number of fresh starts and retain every attempt.
+1. Set the attempt and cost limit before starting. Try Rajasthan only with a hash-matched PDF. Use new sessions for original-only and the MHI controls. Use ChatGPT and Claude for the same files and prompts. Gemini is optional and needs its own column. If repeating, preselect the number of fresh starts and retain every attempt.
 2. Use [the manifest](../benchmarks/hosted-suite/cases.json) in listed source order. Download once, check each local digest in [the grader](https://parthkharat20.github.io/IRYS---MarkUp/#hosted), and reuse the same neutral filenames, files and order. Keep mismatched revisions out. Send **Copy exact prompt** from **Grade your own assistant run** unchanged. **Show exact prompt** under the recorded replay is a different historical question requesting citations. Keep keys, previous responses and expected review counts out of provider inputs.
 3. Create a separate empty private Matter for each Irys cell and repeat. Verify the visible Matter context, mode and attached sources before sending. Wait for ingestion. If the mode or Matter cannot be confirmed, mark the context UNVERIFIED and keep it out of the matched comparison. A standalone Workbench chat gets a separate log. Use clean contexts on other tools. Disable memory, web search, notifications and production integrations where possible and record unavoidable differences. Never substitute links for attachments.
 4. Save the exact prompt, response, screenshots showing mode and files, start and end modes, time in UTC, local file hashes and any warnings privately. Use one copy of the [run log](../benchmarks/hosted-suite/run-log.template.json) plus a note for Matter context, filename order, prompt digest, control arm and mode changes. The provider’s internal copy remains UNVERIFIED. Use a fresh attempt ID after any block. Keep the full reply unchanged.

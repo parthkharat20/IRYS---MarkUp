@@ -1,27 +1,35 @@
 # MarkFlip
 
-**The bid was due 10 November. Given the same PDFs, Irys Quick answered 11 November and Thorough answered 10 November.**
+**A tender closes on 10 November. Your AI says 11 November. Which date made it into the task list?**
 
-[**Replay the deadline check →**](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
+MarkFlip helps bid teams catch a missed revision before a deadline becomes a missed bid. Compare a reviewed PDF field with the assistant’s reply and, if available, an independent export of the saved tasks. Each check stands on its own.
 
-MarkFlip helps bid teams check a revised deadline before they act on it. It compares what the PDF says, what an assistant answered and, when available, what a task system actually saved.
+[**Replay the Ministry deadline →**](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E) · [Download the offline replay](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip)
 
-![The Ministry addendum moves submission to 10 November. Local extraction, the hosted Quick answer and a separate scripted task control are checked independently.](assets/readme/deadline-checks.svg)
+[![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Excalidraw source](assets/readme/deadline-checks.excalidraw) · [Inspect the recorded replies](docs/HOSTED-IRYS.md) · [Run a matched comparison](docs/HOSTED-COMPARISON-PLAN.md)
+[Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation](#installation-and-integration) · [Development](#development)
 
-### Same PDFs, same prompt, two Irys modes
+## Same PDFs, same prompt, two Irys modes
 
-On 29 December 2026 we ran one test per mode on each tender in four new private Irys Matters. Each score counts matching fields in **one reply**. Open a score to see its Workbench screenshot.
+Irys Quick gave the technical opening date as the bid deadline. Thorough returned the correct date. Both got every field right on three other cases. Two more cases raised questions about **our own grading labels**.
 
-| Tender | Quick | Thorough |
-|---|---|---|
-| Ministry of Heavy Industries · notice and addendum | [0/3 · FAIL](benchmarks/comparison/hosted-matter-mhi-amended-quick.jpg) | [3/3 · PASS](benchmarks/comparison/hosted-matter-mhi-amended-thorough.jpg) |
-| BARC · corrigendum | [3/3 · PASS](benchmarks/comparison/hosted-matter-barc-quick.jpg) | [3/3 · PASS](benchmarks/comparison/hosted-matter-barc-thorough.jpg) |
+On 29 December 2026 we sent the same files and prompt within each pair, once per mode in separate private Matters on one owner account. **Each fraction counts fields in one reply.** Open any score for the original Workbench view.
 
-Quick swapped the Ministry submission and opening dates while keeping their clocks. The internal check depends on submission, so it moved a day late too. Both modes matched all BARC deadlines. We checked the source file hashes locally before upload. The provider’s internal copies and the cause of the discrepancy remain unverified.
+| Case | Quick | Thorough | What to inspect |
+|---|---|---|---|
+| Ministry of Heavy Industries | [0/3 FAIL](benchmarks/comparison/hosted-matter-mhi-amended-quick.jpg) | [3/3 PASS](benchmarks/comparison/hosted-matter-mhi-amended-thorough.jpg) | Submission and opening swapped in Quick. The internal check followed the wrong date. |
+| BARC | [3/3 PASS](benchmarks/comparison/hosted-matter-barc-quick.jpg) | [3/3 PASS](benchmarks/comparison/hosted-matter-barc-thorough.jpg) | Both matched all three deadlines. |
+| BMC Mumbai | [4/4 PASS](benchmarks/comparison/hosted-matter-bmc-quick.jpg) | [4/4 PASS](benchmarks/comparison/hosted-matter-bmc-thorough.jpg) | Both matched the sale, bid and two opening times. |
+| West Bengal | [3/4 FAIL](benchmarks/comparison/hosted-matter-wb-quick.jpg) | [3/4 FAIL](benchmarks/comparison/hosted-matter-wb-thorough.jpg) | **Key conflict** · Both kept the unchanged cutoff. |
+| FCC | [6/6 PASS](benchmarks/comparison/hosted-matter-fcc-quick.jpg) | [6/6 PASS](benchmarks/comparison/hosted-matter-fcc-thorough.jpg) | Both returned four dates and correctly declined to invent two times. |
+| IIT Dhanbad | [0/1 FAIL](benchmarks/comparison/hosted-matter-embassy-quick.jpg) | [0/1 FAIL](benchmarks/comparison/hosted-matter-embassy-thorough.jpg) | **Disputed** · Both carried the 1 pm clock forward. |
+| Rajasthan roads | NOT RUN | NOT RUN | The issuer timed out before upload. Neither slot has a grade. |
 
-[Inspect all four replies and source hashes](docs/HOSTED-IRYS.md#matched-pdf-runs) · [Regrade offline](#reproduce-in-a-clean-clone)
+**7 of 12 replies matched every frozen field.** Four of the five misses involve contested labels. Only the Ministry Quick reply has an undisputed mismatch in this paired study. The field errors are related, the cases were known in advance and no hosted task export was available. These observations cannot establish a vendor ranking or an internal cause.
+
+[Read all 12 responses](docs/HOSTED-IRYS.md#matched-pdf-runs) · [Inspect the disputed source rows](docs/HOSTED-IRYS.md#label-review) · [Repeat with the same inputs](docs/HOSTED-COMPARISON-PLAN.md) · [Regrade offline](#reproduce-in-a-clean-clone)
 
 ### Earlier same-chat test · how a bid deadline slipped by one day
 
@@ -41,14 +49,13 @@ The original reply matched all three fields. After the operator attached the add
 
 *Earlier MarkFlip layout showing the same-chat amendment. The full scoreboard includes additional runs.*
 
-**IRYS Prove & Build · Challenge 02** · [Watch the submission video](https://youtu.be/PGDrySKGW6E) · [Download the replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) · [See public PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) · [Submission materials](docs/SUBMISSION.md)
-
-[![Foundation and product checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml/badge.svg)](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-[Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation](#installation-and-integration) · [Development](#development)
+**IRYS Prove & Build · Challenge 02** · [See public PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) · [Submission materials](docs/SUBMISSION.md)
 
 ## What MarkFlip checks
+
+![The Ministry addendum moves submission to 10 November. Local extraction, the hosted Quick answer and a separate scripted task control are checked independently.](assets/readme/deadline-checks.svg)
+
+[Excalidraw source](assets/readme/deadline-checks.excalidraw) · [Inspect the recorded replies](docs/HOSTED-IRYS.md) · [Run a matched comparison](docs/HOSTED-COMPARISON-PLAN.md)
 
 MarkFlip checks revised deadlines across source PDFs, AI answers and saved tasks. An old date can survive PDF extraction, appear in an assistant’s answer, or stay active in a task list even after the assistant replies correctly. MarkFlip grades each observation against a reviewed reference, field by field.
 
@@ -162,14 +169,14 @@ The [26 December test report](docs/TEST-EVIDENCE.md) describes an earlier public
 
 | Evidence | Observed result | Scope |
 | --- | --- | --- |
-| [Matched Workbench PDF runs](docs/HOSTED-IRYS.md#matched-pdf-runs) | MHI Quick **0/3**, Thorough **3/3**. BARC **3/3** in both modes. | Four replies across two development cases. Single account, no task export. |
+| [Matched Workbench PDF runs](docs/HOSTED-IRYS.md#matched-pdf-runs) | MHI Quick **0/3**, Thorough **3/3**. BARC **3/3** in both modes. | 12 replies across six development cases. [Two disputed labels](docs/HOSTED-IRYS.md#label-review). Single account, no task export. |
 | [Earlier Workbench Quick PDF chats](docs/HOSTED-IRYS.md) | Original **3/3 fields**. Same-chat amendment, repeat question and two fresh-pair attempts **0/3 fields per reply**. | One Ministry tender and three chats. Upload hashes unverified. The two fresh chats used different prompts. |
 | [Matched fresh URL runs](docs/HOSTED-IRYS.md#matched-fresh-issuer-url-runs) | Irys Thorough, ChatGPT, Claude and Gemini **3/3 each**. | Same prompt and URLs. Provider-side bytes were unverified. Gemini displayed Neon at send and Helium High at completion. [Matched PDF run plan](docs/HOSTED-COMPARISON-PLAN.md) |
 | [Issuer table and clock cases](docs/TENDER-AUDIT.md) | The [operator’s extraction replay](docs/EVIDENCE-AUDIT.md#readme-number-check) matched **10/11** reviewed timestamps across BARC, BMC and West Bengal. One merged row required review. The IIT Dhanbad clock was ambiguous and excluded from this timestamp score. | Operator-reviewed public PDFs. Task registers used for comparisons are simulated. |
 | [Real PDF extraction checks](docs/PROBE-RESULTS.md) | Two revised fields on the Ministry addendum failed plain extraction and passed with strike preservation. The unchanged field passed in both modes. A scan required review. | Field-level development checks. Extraction findings and hosted answer results were measured separately. |
 | [Local Blackboard read-backs](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes) | The recorded agent retired the three original deadlines and skipped a repeated write. The deliberate append control left **6**, then **9**, active entries. | Local disposable boards with disk read-backs. |
 | [State isolation across two matters](docs/COMPARISON.md#5-two-matters-on-one-board) | Both recorded model workflows passed all five stages and each ended with four active deadlines. | Indian tender and US filing on local boards. Covers updates, duplicate delivery and out-of-order delivery. |
-| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 distinct issuer PDF hashes**, with prompts, keys and a blank run log. | The two Ministry case IDs and BARC have hosted grades. Five other cases are **NOT RUN** on hosted tools. [Answer keys](benchmarks/hosted-suite/keys.json) are development labels. Independent review is **UNVERIFIED**. [External receipts](benchmarks/trials/ledger.json) remain empty. |
+| [Public hosted evaluation pack](benchmarks/hosted-suite/README.md) | **8 prepared cases from 9 distinct issuer PDF hashes**, with prompts, keys and a blank run log. | Hosted coverage is **7/8 IDs**, including the earlier original-only Ministry chat. Rajasthan remains **NOT RUN**. [Answer keys](benchmarks/hosted-suite/keys.json) are development labels. Independent review is **UNVERIFIED**. [External receipts](benchmarks/trials/ledger.json) remain empty. |
 
 The hosted answer grader uses **strict all-pass** scoring. Every required field must match the frozen key. `REVIEW` earns a pass when the key expects it. The task evaluator requires a concrete timestamp. It flags a review request even when the hosted suite would accept it. The key, reply and observed state remain separate inputs. Every simulated register or deliberate fault is labelled in its report. [Evaluation protocol](docs/EVALUATION.md) · [Raw comparison artifacts](benchmarks/comparison/) · [Trial ledger](docs/TRIALS.md)
 
@@ -183,7 +190,7 @@ make evidence
 make blackboard
 ```
 
-A successful replay can print expected FAIL findings. The first command regrades the four fresh Matter replies, five earlier attachment replies and four matched URL replies shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
+A successful replay can print expected FAIL findings. The first command regrades the 12 fresh Matter replies, five earlier attachment replies and four matched URL replies shown above using saved answers and no provider account. The same command is available under `MarkFlip/scripts/` in the [replay ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). `make evidence` regrades the recorded reader and state trials. `make blackboard` also installs the pinned MCP dependency and replays the calls into fresh local boards. [Replay details and limits](docs/COMPARISON.md#reproduce-in-a-clean-clone)
 
 ## Installation and integration
 

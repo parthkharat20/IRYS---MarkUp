@@ -1,4 +1,4 @@
-"""Regrade the saved hosted Workbench answers against the frozen tender keys."""
+"""Regrade the saved hosted Workbench answers against the frozen case keys."""
 
 import csv
 import hashlib
@@ -72,25 +72,53 @@ def main() -> None:
     keys = json.loads(suite.read_text(encoding="utf-8"), object_pairs_hook=unique)
     scoreboard = suite.with_name("scoreboard.json")
     rows = json.loads(scoreboard.read_text(encoding="utf-8"), object_pairs_hook=unique)
-    registered = [row["artifact"] for row in rows if row["provenance"] == "Browser capture"]
+    cases = json.loads(suite.with_name("cases.json").read_text(), object_pairs_hook=unique)
+    matched = [row for row in rows if row["provenance"] == "Browser capture"]
+    registered = [row["artifact"] for row in matched]
     if sorted(registered) != sorted(p.name for p in COMPARISON.glob("hosted-matter-*.json")):
         raise ValueError("Missing or duplicate Matter capture")
-    for filename in registered:
-        path = COMPARISON / filename
+    sessions: set[str] = set()
+    paired: dict[str, tuple[str, list[str]]] = {}
+    for row in matched:
+        path = COMPARISON / row["artifact"]
         record = load(path.name)
         case = record["case_id"]
         mode = record["mode"].lower()
         if path.stem != f"hosted-matter-{case}-{mode}" or record["mode_at_completion"] != record["mode"]:
             raise ValueError("Matter or mode mismatch")
+        prompt = hashlib.sha256(record["prompt"].encode()).hexdigest()
+        inputs = (prompt, record["file_names_shown"])
+        hashes = [source["sha256"] for source in cases[case]["sources"]]
+        if (
+            prompt != record["prompt_sha256"]
+            or paired.setdefault(case, inputs) != inputs
+            or record["source_sha256"] != hashes
+            or record["source_hashes_verified_before_upload"] is not True
+            or record["session_alias"] in sessions
+            or record["screenshot"] != path.with_suffix(".jpg").name
+            or record["condition"] != "fresh_private_matter_pdf_attachments"
+            or record["mode"] not in ("Quick", "Thorough")
+        ):
+            raise ValueError("Matter capture metadata mismatch")
+        sessions.add(record["session_alias"])
         raw = record["verbatim_visible_response"]
         if hashlib.sha256(raw.encode()).hexdigest() != record["response_sha256"]:
             raise ValueError("Matter response checksum mismatch")
         if hashlib.sha256(path.with_suffix(".jpg").read_bytes()).hexdigest() != record["screenshot_sha256"]:
             raise ValueError("Matter screenshot checksum mismatch")
-        # These four captures used curly delimiters and no other formatting changes.
+        # These captures used curly delimiters and no other formatting changes.
         parsed = json.loads(raw.replace("“", '"').replace("”", '"'), object_pairs_hook=unique)
         if parsed != answers_from(path.name):
             raise ValueError("Matter reply and answer rows disagree")
+        expected = keys[case]
+        if (
+            row["case"] != case
+            or row["tool"] != "Irys " + record["mode"]
+            or row["delivery"] != "fresh"
+            or row["total"] != len(expected)
+            or row["correct"] != sum(parsed.get(k) == v for k, v in expected.items())
+        ):
+            raise ValueError("Matter scoreboard does not match the saved reply")
         checks.append((f"matter_{case}_{mode}", parsed, keys[case]))
 
     # Validate the complete capture before printing even a partial report.

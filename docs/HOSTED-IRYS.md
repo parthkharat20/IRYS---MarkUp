@@ -4,7 +4,9 @@ On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill
 
 ## Matched PDF runs
 
-On 29 December 2026, browser automation ran four first messages in four empty private Matters on the owner's trial account. Each pair used the same ordered files and the same [case prompt](HOSTED-PROMPTS.md). No answers or keys were supplied. All four prompts returned a gradeable answer. Three passed every field. There were no retries after sending, no missing replies and no observed mode switches.
+On 29 December 2026 we used Chrome automation in one owner trial to send 12 first messages in 12 separate private Matters. Each pair used identical ordered PDFs and the same [case prompt](HOSTED-PROMPTS.md). We supplied no answers or keys. All 12 sent messages produced gradeable replies, with no resends or observed mode changes. Two planned Rajasthan slots were blocked before sending because the [issuer PDF](https://diprfile.rajasthan.gov.in/nitRelease/4979/2026/131-Corrigendum.pdf) timed out and we could not verify another copy against the manifest.
+
+**Seven replies passed every field** against the frozen key. The other five include four [disputed grades](#label-review). One field mismatch fails the whole reply. A score of 0/3 represents a single reply. This study is separate from the earlier attachment and URL tests.
 
 | Matter | Input | Mode | Field matches | Evidence |
 |---|---|---|---|---|
@@ -12,6 +14,18 @@ On 29 December 2026, browser automation ran four first messages in four empty pr
 | MF29-B | Same Ministry pair | Thorough | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-mhi-amended-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-mhi-amended-thorough.json) |
 | MF29-C | BARC corrigendum | Quick | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-barc-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-barc-quick.json) |
 | MF29-D | Same BARC corrigendum | Thorough | **3/3 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-barc-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-barc-thorough.json) |
+| MF29-E | BMC Mumbai | Quick | **4/4 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-bmc-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-bmc-quick.json) |
+| MF29-F | BMC Mumbai | Thorough | **4/4 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-bmc-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-bmc-thorough.json) |
+| MF29-G | West Bengal † | Quick | **3/4 FAIL** | [Screenshot](../benchmarks/comparison/hosted-matter-wb-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-wb-quick.json) |
+| MF29-H | West Bengal † | Thorough | **3/4 FAIL** | [Screenshot](../benchmarks/comparison/hosted-matter-wb-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-wb-thorough.json) |
+| MF29-I | FCC | Quick | **6/6 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-fcc-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-fcc-quick.json) |
+| MF29-J | FCC | Thorough | **6/6 PASS** | [Screenshot](../benchmarks/comparison/hosted-matter-fcc-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-fcc-thorough.json) |
+| MF29-K | IIT Dhanbad † | Quick | **0/1 FAIL** | [Screenshot](../benchmarks/comparison/hosted-matter-embassy-quick.jpg) · [Reply](../benchmarks/comparison/hosted-matter-embassy-quick.json) |
+| MF29-L | IIT Dhanbad † | Thorough | **0/1 FAIL** | [Screenshot](../benchmarks/comparison/hosted-matter-embassy-thorough.jpg) · [Reply](../benchmarks/comparison/hosted-matter-embassy-thorough.json) |
+
+† Both modes returned the same value for each disputed field. See [label review](#label-review) before interpreting a FAIL. The FCC answers include four calendar dates and two correct `REVIEW` values for absent times. The legacy `answer_ist` property stores those strings without timezone conversion.
+
+### Ministry and BARC detail
 
 | Field · IST | Reviewed key | Quick | Thorough |
 |---|---|---|---|
@@ -22,11 +36,25 @@ On 29 December 2026, browser automation ran four first messages in four empty pr
 | BARC physical deposit | 27 Feb 2026 14:00 | 27 Feb 2026 14:00 | 27 Feb 2026 14:00 |
 | BARC cover opening | 27 Feb 2026 15:00 | 27 Feb 2026 15:00 | 27 Feb 2026 15:00 |
 
-Quick exchanged the two Ministry dates. The internal check follows submission by rule, so the three field mismatches are dependent. On BARC both modes agreed with the [frozen key](../benchmarks/hosted-suite/keys.json). These are two known development cases with one reply per mode per case. They cannot establish typical performance, identify the role of strikethrough or demonstrate task persistence.
+Quick exchanged the two Ministry dates. The internal check follows submission by rule, so the three field mismatches are dependent. On BARC both modes agreed with the [frozen key](../benchmarks/hosted-suite/keys.json). All six are known development cases with one reply per mode per case. They cannot establish typical performance, identify the role of strikethrough or demonstrate task persistence.
 
 **Capture method.** Chrome initially blocked the local chooser before any message was sent. After permission was enabled, the operator checked the draft, mode and attachment chips before each send. The local SHA-256 values matched the [issuer manifest](../benchmarks/hosted-suite/cases.json). Provider-side file bytes, retrieval, memory and tool use were unverified. The timestamps record send clicks in UTC. Screenshots show the completed chat cropped to exclude unrelated history. The visible text retains curly quotes and line breaks. Only curly delimiters were normalized for grading. This tests values, not strict JSON syntax. No outside user or downstream task observation is counted.
 
-**Replay.** Run `python3 scripts/score_hosted.py` from the project or extracted replay kit. The final four lines beginning with `matter_` report these replies. For a new run follow the [comparison plan](HOSTED-COMPARISON-PLAN.md). New responses can differ.
+**Replay.** Run `python3 scripts/score_hosted.py` from the project or extracted replay kit. The 12 lines beginning with `matter_` report these replies. For a new run follow the [comparison plan](HOSTED-COMPARISON-PLAN.md). New responses can differ.
+
+### Label review
+
+We checked these pages after scoring. These are operator observations, pending independent review. We left the [hosted key](../benchmarks/hosted-suite/keys.json), grades and original replies unchanged.
+
+**West Bengal · question cutoff.** [Page 1, row 2](https://tetsd.wb.gov.in/tetsd/uploads/1540814564.pdf#page=1) gives 30 September 2018 by 2 pm. The merged revised column says “No Change”. Both modes returned `2018-09-30 14:00`, which agrees with the [separate tender audit](../benchmarks/tender-audit/wb/key.csv). The hosted key expects `REVIEW` despite the available original. Treat this as a reference conflict.
+
+![West Bengal schedule showing the original query cutoff and the unchanged merged revision](../assets/readme/wb-cutoff.png)
+
+**IIT Dhanbad · submission clock.** [The corrigendum](https://indianembassy-moscow.gov.in/pdf/ESE-INS-078-22-23_corrigendumsd.pdf#page=1) strikes out 30 January, prints 14 February and leaves 1 pm visible. Both modes read this as `2023-02-14 13:00`. The conservative key calls for `REVIEW`. Carrying the unstruck clock forward is plausible, so an independent reviewer should resolve this interpretation before using the case to compare systems.
+
+![IIT submission row showing the struck January date, February replacement and unstruck clock](../assets/readme/iit-clock.png)
+
+For a future key revision, collect independent labels without exposing the answers, document the decision and version the new key separately. Preserve these original scores.
 
 ## Observed hosted result
 

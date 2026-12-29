@@ -1,3 +1,4 @@
+import {reviewNotes} from '../core/scoreboard'
 import { useRef, useState, type FormEvent } from 'react'
 import cases from '../../../../benchmarks/hosted-suite/cases.json'
 import keys from '../../../../benchmarks/hosted-suite/keys.json'
@@ -63,6 +64,8 @@ function CaseRun({id}: {id: CaseId}) {
   return <>
     <div className="row suite-badges"><span className="suite-badge">{domain}</span>
       {grade && <span className="suite-badge">{reviewExpected ? `${reviewExpected} field(s) expect REVIEW` : 'All fields determinate'}</span>}</div>
+    {grade && reviewNotes[id] && <p className="key-note">{reviewNotes[id]}{' '}
+      <a href={root + 'docs/HOSTED-IRYS.md#label-review'}>Inspect source rows</a></p>}
     <ul className="suite-sources">{fixture.sources.map((source, i) =>
       <SourceCheck key={source.url} source={source} index={i} />)}</ul>
     <div className="row"><CopyText text={prompt} label="Copy exact prompt" />

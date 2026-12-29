@@ -118,6 +118,10 @@ test('matched Matter rows bind both modes to the exact case, screenshot and visi
   assert.deepEqual(matched.map(row => [row.case, row.tool, row.correct]), [
     ['mhi-amended','Irys Quick',0], ['mhi-amended','Irys Thorough',3],
     ['barc','Irys Quick',3], ['barc','Irys Thorough',3],
+    ['bmc','Irys Quick',4], ['bmc','Irys Thorough',4],
+    ['wb','Irys Quick',3], ['wb','Irys Thorough',3],
+    ['fcc','Irys Quick',6], ['fcc','Irys Thorough',6],
+    ['embassy','Irys Quick',0], ['embassy','Irys Thorough',0],
   ])
   for (const row of matched) {
     const data = json('comparison/' + row.artifact)
@@ -127,7 +131,9 @@ test('matched Matter rows bind both modes to the exact case, screenshot and visi
     assert.equal(data.prompt, suite.casePrompt(fixture))
     assert.equal(sha(data.prompt), data.prompt_sha256)
     assert.deepEqual(data.source_sha256, fixture.sources.map(s => s.sha256))
-    assert.deepEqual(data.file_names_shown, row.case === 'barc' ? ['corrigendum.pdf'] : ['notice.pdf','addendum.pdf'])
+    assert.deepEqual(data.file_names_shown, ({
+      barc:['corrigendum.pdf'], 'mhi-amended':['notice.pdf','addendum.pdf']
+    })[row.case] ?? fixture.sources.map((_, i) => row.case + '-' + (i+1) + '.pdf'))
     assert.equal(data.provider_bytes, 'UNVERIFIED')
     assert.equal(data.task_state_observation, null)
     assert.equal(data.screenshot, row.artifact.replace('.json','.jpg'))
@@ -141,5 +147,5 @@ test('matched Matter rows bind both modes to the exact case, screenshot and visi
     assert.ok(row.scope.includes(data.session_alias))
     sessions.add(data.session_alias)
   }
-  assert.equal(sessions.size, 4)
+  assert.equal(sessions.size, 12)
 })

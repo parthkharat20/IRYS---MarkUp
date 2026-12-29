@@ -168,5 +168,85 @@
     "provenance": "Browser capture",
     "scope": "29 Dec 2026 · Private Matter MF29-D",
     "artifact": "hosted-matter-barc-thorough.json"
+  },
+  {
+    "case": "bmc",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 4,
+    "total": 4,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-E",
+    "artifact": "hosted-matter-bmc-quick.json"
+  },
+  {
+    "case": "bmc",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 4,
+    "total": 4,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-F",
+    "artifact": "hosted-matter-bmc-thorough.json"
+  },
+  {
+    "case": "wb",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 4,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-G",
+    "artifact": "hosted-matter-wb-quick.json"
+  },
+  {
+    "case": "wb",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 3,
+    "total": 4,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-H",
+    "artifact": "hosted-matter-wb-thorough.json"
+  },
+  {
+    "case": "fcc",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 6,
+    "total": 6,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-I",
+    "artifact": "hosted-matter-fcc-quick.json"
+  },
+  {
+    "case": "fcc",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 6,
+    "total": 6,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-J",
+    "artifact": "hosted-matter-fcc-thorough.json"
+  },
+  {
+    "case": "embassy",
+    "tool": "Irys Quick",
+    "delivery": "fresh",
+    "correct": 0,
+    "total": 1,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-K",
+    "artifact": "hosted-matter-embassy-quick.json"
+  },
+  {
+    "case": "embassy",
+    "tool": "Irys Thorough",
+    "delivery": "fresh",
+    "correct": 0,
+    "total": 1,
+    "provenance": "Browser capture",
+    "scope": "29 Dec 2026 · Private Matter MF29-L",
+    "artifact": "hosted-matter-embassy-thorough.json"
   }
 ]

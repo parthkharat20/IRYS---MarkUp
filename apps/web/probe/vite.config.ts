@@ -45,7 +45,7 @@ export default defineConfig({
       generateBundle() {
         const kit = fileURLToPath(new URL('../../../scripts/judge_kit.py', import.meta.url))
         this.emitFile({type:'asset', fileName:'markflip-replay.zip',
-          source:execFileSync('python3', ['-I', kit])})
+          source:execFileSync('python3', ['-I', kit], {maxBuffer: 8 * 1024 * 1024})})
         for (const [fileName, path] of Object.entries({
           'methods.txt':'docs/COMPARISON.md', 'tender-guide.txt':'docs/TENDER-AUDIT.md',
           'trial.txt':'.github/ISSUE_TEMPLATE/trial.md', 'case.txt':'.github/ISSUE_TEMPLATE/case.md',
