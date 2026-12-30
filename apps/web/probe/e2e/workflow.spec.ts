@@ -416,6 +416,11 @@ for (const width of [1320, 375]) {
     await expect(scoreboard.getByText('repeat · Hosted PDF', { exact: false })).toBeVisible()
     await expect(scoreboard.getByText('Neon at send and Helium High at completion', { exact: false })).toBeVisible()
     await expect(scoreboard.getByRole('listitem')).toHaveCount(25)
+    const pdfScores = scoreboard.getByRole('region', { name: 'Matched PDF scores' })
+    await expect(pdfScores.getByRole('link', { name: 'Provider error' })).toHaveCount(1)
+    await expect(pdfScores.getByRole('link', { name: /INVALID/ })).toHaveCount(1)
+    await expect(pdfScores.getByRole('link')).toHaveCount(19)
+
     await expect(scoreboard.getByText('Irys Thorough', {exact:true})).toHaveCount(7)
     await expect(scoreboard.getByText(/Hosted coverage · 7 of 8/)).toBeVisible()
     const matched = scoreboard.getByRole('listitem').filter({hasText: 'Browser capture'})

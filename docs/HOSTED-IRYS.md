@@ -4,6 +4,8 @@ On 23 December 2026 the signed-in [Hack2skill Resources page](https://hack2skill
 
 ## Matched PDF runs
 
+[ChatGPT, Claude and Gemini later ran these six cases using the same ordered attachments and prompts](../benchmarks/matched-pdf/README.md).
+
 On 29 December 2026 we used Chrome automation in one owner trial to send 12 first messages in 12 separate private Matters. Each pair used identical ordered PDFs and the same [case prompt](HOSTED-PROMPTS.md). We supplied no answers or keys. All 12 sent messages produced gradeable replies, with no resends or observed mode changes. Two planned Rajasthan slots were blocked before sending because the [issuer PDF](https://diprfile.rajasthan.gov.in/nitRelease/4979/2026/131-Corrigendum.pdf) timed out and we could not verify another copy against the manifest.
 
 **Seven replies passed every field** against the frozen key. The other five include four [disputed grades](#label-review). One field mismatch fails the whole reply. A score of 0/3 represents a single reply. This study is separate from the earlier attachment and URL tests.

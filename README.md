@@ -59,11 +59,19 @@ On the Ministry case, Quick swapped the dates. The prompt also asked for a revie
 
 In an [earlier Quick chat](benchmarks/comparison/hosted-sequence-mhi.json), the original notice passed all three checks. The amendment and repeat each scored 0/3. Quick gave the opening date for submission and requested review for opening. Two other fresh attachment chats also scored 0/3. Those earlier uploads lacked pre-send hash verification.
 
-In a [separate URL test](docs/HOSTED-IRYS.md#matched-fresh-issuer-url-runs), Irys Thorough, ChatGPT, Claude and Gemini each scored 3/3. Gemini’s displayed model changed between sending and completion. We cannot verify which bytes the providers fetched. We have no matched cross-provider PDF comparison.
+In a [separate URL test](docs/HOSTED-IRYS.md#matched-fresh-issuer-url-runs), Irys Thorough, ChatGPT, Claude and Gemini each scored 3/3. Gemini’s displayed model changed between sending and completion. We cannot verify which bytes the providers fetched.
 
 The [suite](benchmarks/hosted-suite/README.md) has eight case IDs from nine distinct issuer PDFs. Seven IDs have a hosted observation, including the original Ministry notice. The cases were known during development. Independent labels and an outside workflow export remain open. The results cannot estimate a general failure rate.
 
 </details>
+
+## Same files and prompts in ChatGPT, Claude and Gemini
+
+We repeated the six Irys cases with PDF attachments in fresh chats. On the Ministry pair, ChatGPT and Claude matched all three fields. Gemini returned an error, then matched all three fields in a fresh retry. Both Irys results stayed as recorded. Quick scored 0/3 and Thorough scored 3/3.
+
+Across the three baselines, 11 replies passed all fields, six missed at least one field, one reply failed the JSON format requirement and one attempt returned a provider error. The West Bengal cutoff and IIT clock labels are still under review. Gemini's model selector displayed Neon before the initial sends and Auto after the replies. These six cases do not establish a general ranking.
+
+[All 19 attempts, screenshots and exact replies](benchmarks/matched-pdf/README.md) · [Live scoreboard](https://parthkharat20.github.io/IRYS---MarkUp/#hosted-scoreboard)
 
 ## What the answer alone missed
 

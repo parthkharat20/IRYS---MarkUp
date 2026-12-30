@@ -1,3 +1,4 @@
+import { MatchedPdf } from './MatchedPdf'
 import {captures, groupRuns, matterCases, reviewNotes} from '../core/scoreboard'
 import cases from '../../../../benchmarks/hosted-suite/cases.json'
 import rows from '../../../../benchmarks/hosted-suite/scoreboard.json'
@@ -31,11 +32,12 @@ export function Scoreboard() {
   return <section tabIndex={-1} id="hosted-scoreboard" className="panel replay" aria-labelledby="scoreboard-heading">
     <h2 id="scoreboard-heading">Recorded cross-tool scoreboard</h2>
     <p><strong>Hosted coverage · {hostedCases.size} of {Object.keys(cases).length} case IDs.</strong> The original and amended Ministry cases share one tender. Attachments and URLs are separate
-      conditions. The records do not establish a matched cross-tool PDF comparison or a vendor ranking.</p>
+      conditions. The matched PDF tests cover six development cases and one account per tool.</p>
     <p><strong>Browser capture</strong> links the visible reply and screenshot from the owner’s trial.
       <strong> Owner-transcribed</strong> means the visible hosted reply was captured by the operator.
       <strong> Verified artifact</strong> means the local run has replayable artifacts. These grades
       cover answers. The availability of an independent task export is a separate question.</p>
+    <MatchedPdf />
     <h3>Matched Matter PDFs · 29 Dec 2026</h3>
     <p>One private Matter per mode and case. Same prompt and files within each pair.
       Local hashes checked before upload. Provider copies unverified.</p>

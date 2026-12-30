@@ -4,7 +4,9 @@
 
 The earlier 23 December evidence covers one hosted tender. Fractions count matching fields in each reply. Quick has one original answer at 3/3 and four post-amendment answers at 0/3, across three attachment chats. The separate suite URL condition has four 3/3 responses. The older Quick URL diagnostic used different prompts. Keep all three sets of evidence intact. [Recorded results](HOSTED-IRYS.md)
 
-## New matched PDF study
+## Matched PDF study
+
+The [completed ChatGPT, Claude and Gemini baseline runs](../benchmarks/matched-pdf/README.md) cover all six cases with matched Irys captures. The table below records the state of the original Irys study before those baselines ran.
 
 Twelve fresh Matter runs completed in Chrome on 29 December. Rajasthan was blocked before upload by an issuer timeout. West Bengal and IIT scores are [disputed](HOSTED-IRYS.md#label-review). [Inspect the screenshots and exact answers](HOSTED-IRYS.md#matched-pdf-runs). Each scored cell is one private Matter. Historical chats and URL trials are separate.
 

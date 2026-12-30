@@ -1,5 +1,9 @@
 # Current handoff
 
+## Matched attachment baselines
+
+[ChatGPT, Claude and Gemini](benchmarks/matched-pdf/README.md) received the six Irys PDF cases with the same ordered inputs and prompts. The retained set records 19 attempts, 17 graded replies, one JSON format failure and one Gemini error with a fresh retry. Rajasthan remains outside the matched set.
+
 ## Local task exports and controlled PDF comparisons · 30 December 2026
 
 Start with [the paired Workbench replies](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) or run `make replay` from the clone or replay ZIP. [Two Todoman runs](benchmarks/lab/README.md) tracked three stable tasks from the Ministry PDFs. Always editing changed three files on repeat. Checking the due time first changed none. The 24 field checks cover a re-export and two targeted PDF edits. These are local controls. No new hosted reply or external operator is claimed.
