@@ -1,0 +1,276 @@
+{
+  "tools": {
+    "pdfplumber": "0.11.9",
+    "pypdf": "7.4.2",
+    "pypdfium2": "5.16.0"
+  },
+  "notice_sha256": "eb243d3d952945f160a3b4b42da2ddc52b42ad69e3430e7f26a790887721c04d",
+  "arms": {
+    "issuer": {
+      "sha256": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521",
+      "changed_bounds_144dpi": [],
+      "checks": [
+        {
+          "field": "bid-due",
+          "marks": false,
+          "cell": "10-11-2026\n13-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "334674252d920be3d823b4006938516f73e81c4c3d3450cc5a7417a6aaae9d5f",
+          "assertionSha256": "0060bbe5f3f72a0aac713ef64d53b4fe18cfe5665e95aeec508f0813957eac74"
+        },
+        {
+          "field": "bid-due",
+          "marks": true,
+          "cell": "10-11-2026\n~~13-10-2026~~",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "75733684b8e3b1c86eaa24e8a339144602b7a2d249eb42bdfb4900fae04125f5",
+          "assertionSha256": "0060bbe5f3f72a0aac713ef64d53b4fe18cfe5665e95aeec508f0813957eac74"
+        },
+        {
+          "field": "opening",
+          "marks": false,
+          "cell": "11-11-2026\n14-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "21ba0f25b9b405a073c21f710f59e8932e7ec1985ed2217a63fa15097cd49cfe",
+          "assertionSha256": "477acb1b2b4f938d9aaf1d5f89e48bece9d3598ccb0ef9f01458704be262eec7"
+        },
+        {
+          "field": "opening",
+          "marks": true,
+          "cell": "11-11-2026\n~~14-10-2026~~",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "06569dee48deb973b613b0f5d8e7378f05677be213e59098b0620d6e0fe37c6d",
+          "assertionSha256": "477acb1b2b4f938d9aaf1d5f89e48bece9d3598ccb0ef9f01458704be262eec7"
+        },
+        {
+          "field": "release",
+          "marks": false,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "df0ec40a118ce61a2d18bd82ae3067a16775f41ef3da1c9d39d99ea3e93ddfa6",
+          "assertionSha256": "3624cc44cad7704641daa6411461cd0585834334af2d760dba415730d4ee1672"
+        },
+        {
+          "field": "release",
+          "marks": true,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "9bbb87e90398f162144b1e3f7b4fea8976a2273ad0760a760e91f0152d2476ae",
+          "assertionSha256": "3624cc44cad7704641daa6411461cd0585834334af2d760dba415730d4ee1672"
+        }
+      ]
+    },
+    "reexport": {
+      "sha256": "835a8e5a1b41ab77e7f3072315eb12e6702c30d3f496276d3c50e0112d743623",
+      "changed_bounds_144dpi": [],
+      "checks": [
+        {
+          "field": "bid-due",
+          "marks": false,
+          "cell": "10-11-2026\n13-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "a584361c9649fb67628253586ba711941f35c7ad6f38f264fffb61616222fa89",
+          "assertionSha256": "64810d96b312bcf5b9a0cc16a75062f33d24b64f5fe13823ef88495807637ea9"
+        },
+        {
+          "field": "bid-due",
+          "marks": true,
+          "cell": "10-11-2026\n~~13-10-2026~~",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "6cbeb66fca8f829f2c4522fbea608ddc26f6548894fcc5997f3a099523d26c26",
+          "assertionSha256": "64810d96b312bcf5b9a0cc16a75062f33d24b64f5fe13823ef88495807637ea9"
+        },
+        {
+          "field": "opening",
+          "marks": false,
+          "cell": "11-11-2026\n14-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "613afa1cfdf229355d4db0d39ac934babf48453c5b4f17bec1b89833e7e21d28",
+          "assertionSha256": "4888a5880266197fec54fefa5db872a1d144489f5daf916d2a02259f3aac6355"
+        },
+        {
+          "field": "opening",
+          "marks": true,
+          "cell": "11-11-2026\n~~14-10-2026~~",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "cf695504f6d11c958bc1b63e0b7fd32c92d0ce8fb7f6a7a3a7634779aca101ef",
+          "assertionSha256": "4888a5880266197fec54fefa5db872a1d144489f5daf916d2a02259f3aac6355"
+        },
+        {
+          "field": "release",
+          "marks": false,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "e759b286aa3778699ba6ff82fa4e5778553bc4db381d849c81ed4fe556add6dc",
+          "assertionSha256": "41a4de28c78de3515b576847b92cd24fe3637e031bf35e21c0aa54309494ddfc"
+        },
+        {
+          "field": "release",
+          "marks": true,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "686684b9e0466023d73712cd29380636fdaa67b301d32122adc272fd46e3406a",
+          "assertionSha256": "41a4de28c78de3515b576847b92cd24fe3637e031bf35e21c0aa54309494ddfc"
+        }
+      ]
+    },
+    "without-lines": {
+      "sha256": "4c3044cc025ad953cb76bb115dbe59c2330bae8189cd847262be49bf75217a01",
+      "changed_bounds_144dpi": [
+        [
+          896,
+          1051,
+          1009,
+          1053
+        ],
+        [
+          896,
+          1107,
+          1009,
+          1109
+        ]
+      ],
+      "checks": [
+        {
+          "field": "bid-due",
+          "marks": false,
+          "cell": "10-11-2026\n13-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "b4487202674e3b656e397478c08d74d68f55e2a445532bdb202295f364440cbf",
+          "assertionSha256": "329ea2473e9ab6c41dc31e7f4bc59030847db67d2fcbe27a936f026028c367bb"
+        },
+        {
+          "field": "bid-due",
+          "marks": true,
+          "cell": "10-11-2026\n13-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "55648f6266e0ac68697656f081024ea1c781f81dc61915ea571d5d2807a66b5a",
+          "assertionSha256": "329ea2473e9ab6c41dc31e7f4bc59030847db67d2fcbe27a936f026028c367bb"
+        },
+        {
+          "field": "opening",
+          "marks": false,
+          "cell": "11-11-2026\n14-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "0f2355a0af7c0285c1b0662cd51d2aa14da663ec268c30c260ff512a835ebb2a",
+          "assertionSha256": "78e0ef60676be37425ba687ebb3135e3e94e2e7bacee8b5d16d8c391fd5416cb"
+        },
+        {
+          "field": "opening",
+          "marks": true,
+          "cell": "11-11-2026\n14-10-2026",
+          "status": "FAIL",
+          "reason": "OLD_UNMARKED",
+          "observationSha256": "7c79398b7301f83518271717d75dd08d298b8e098d1ee646b505bc3d5db2edb0",
+          "assertionSha256": "78e0ef60676be37425ba687ebb3135e3e94e2e7bacee8b5d16d8c391fd5416cb"
+        },
+        {
+          "field": "release",
+          "marks": false,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "9bf2a244320483ffd53da2ee8ac59a4edf8d517b2087be49abaa1a2b68d47834",
+          "assertionSha256": "f20646f45713701352b6b47c071e49e478dc8619b4b38e24c84a68a4e09ef556"
+        },
+        {
+          "field": "release",
+          "marks": true,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "4de616f2eac91a6f58ecb4d8860eb0fbcfe9cb0910d7c4a00e235ba6cbf558f3",
+          "assertionSha256": "f20646f45713701352b6b47c071e49e478dc8619b4b38e24c84a68a4e09ef556"
+        }
+      ]
+    },
+    "without-old": {
+      "sha256": "edbee25f4ee6791d9fa831ba53a4d5a6b4590869c193f129197bbd1b4bf086b9",
+      "changed_bounds_144dpi": [
+        [
+          896,
+          1040,
+          1009,
+          1057
+        ],
+        [
+          896,
+          1096,
+          1009,
+          1113
+        ]
+      ],
+      "checks": [
+        {
+          "field": "bid-due",
+          "marks": false,
+          "cell": "10-11-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "754969cc504b973ebda651c3a2c63249431dabca21468f06d8802cc4f5e47061",
+          "assertionSha256": "88653c2d32a7bd5d829cbdedda99eac916ea486aeb8f5cc630953950a019bab7"
+        },
+        {
+          "field": "bid-due",
+          "marks": true,
+          "cell": "10-11-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "2abca28b80c9a7e87f494982d7948da53ee25382be46963b023da84b5c0dbb05",
+          "assertionSha256": "88653c2d32a7bd5d829cbdedda99eac916ea486aeb8f5cc630953950a019bab7"
+        },
+        {
+          "field": "opening",
+          "marks": false,
+          "cell": "11-11-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "091bbe547c64365a22f4755d7c1ed8d38ee85ae4d2235c7ff84a88a0b6ff5dee",
+          "assertionSha256": "d02e55dec72664ee97e8285b9adb64173fb9def5864452b5c879a756d39885e4"
+        },
+        {
+          "field": "opening",
+          "marks": true,
+          "cell": "11-11-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "6ce7a15c18252fbd12e7578c348b36e98d5d4b19cecacaa308ccc1dedf7abd34",
+          "assertionSha256": "d02e55dec72664ee97e8285b9adb64173fb9def5864452b5c879a756d39885e4"
+        },
+        {
+          "field": "release",
+          "marks": false,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "af2b9904870e85b0659ff7051d76d48c9838df9f7b6b1b0fb9036973768be2ee",
+          "assertionSha256": "7fb38dfc0c818a3d570f053ae54b8e5051cd953e3ae7a2a2423105ffa8d14975"
+        },
+        {
+          "field": "release",
+          "marks": true,
+          "cell": "15-07-2026",
+          "status": "PASS",
+          "reason": "PRESERVED",
+          "observationSha256": "3ba683de05f61369e182e8f941ee54097a46c9888a71b23d8c8662f23114ae35",
+          "assertionSha256": "7fb38dfc0c818a3d570f053ae54b8e5051cd953e3ae7a2a2423105ffa8d14975"
+        }
+      ]
+    }
+  }
+}

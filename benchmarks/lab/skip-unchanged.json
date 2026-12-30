@@ -1,0 +1,347 @@
+{
+  "workflow": "local rules, owner-run",
+  "todoman": "4.7.0",
+  "sources": {
+    "notice": "eb243d3d952945f160a3b4b42da2ddc52b42ad69e3430e7f26a790887721c04d",
+    "addendum": "e29fb4fe87a88c4d40388181312d7bd4d891ab8f6178aa5e75e594504267b521"
+  },
+  "stages": {
+    "fresh": {
+      "importer": {
+        "bid_due": "2026-11-10 16:00",
+        "technical_open": "2026-11-11 16:30",
+        "internal_check": "2026-11-03 16:00"
+      },
+      "read_utc": "2026-12-30T04:51:09.817379+00:00",
+      "native": [
+        {
+          "task": "bid_due",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-10T10:30:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "39a30321658bc641fe4600975a9e21b45a6381b5e24e5ee254852c061d5b4885",
+          "file_sha256": "7677974a1385bc7c749b54281495038ff29c7a55e5b4f38dbe6016445f25891a"
+        },
+        {
+          "task": "internal_check",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-03T10:30:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "e67200b241b7efdb094d830b605503d1f4032634774e88ae25451fc44cfb3b5b",
+          "file_sha256": "2138309c772cd79b1d57cd2509fcbf253ef7c7aabd74372ee9ad3b170502de89"
+        },
+        {
+          "task": "technical_open",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-11T11:00:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "995af03305291ddebfd0e31978c66669211c969f76c8c48f740d28425f9abb32",
+          "file_sha256": "8ed50f0b04a71d52228385fd4a880c384f696098411a20c59ec20739feddb7e4"
+        }
+      ],
+      "export": [
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794394800,
+          "id": 2,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "technical_open"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794306600,
+          "id": 1,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "bid_due"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1793701800,
+          "id": 3,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "internal_check"
+        }
+      ]
+    },
+    "original": {
+      "importer": {
+        "bid_due": "2026-10-13 16:00",
+        "technical_open": "2026-10-14 16:30",
+        "internal_check": "2026-10-06 16:00"
+      },
+      "read_utc": "2026-12-30T04:51:10.603353+00:00",
+      "native": [
+        {
+          "task": "bid_due",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-10-13T10:30:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "ea4a1971ee098c4170cc8d6672929cf930208868c39e027dc04e8b895df9a3bc",
+          "file_sha256": "e096950138604d3eb1bc405ccce143114c68920a42195f7d56277c82049dc49b"
+        },
+        {
+          "task": "technical_open",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-10-14T11:00:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "7d419bca0f8dfc38635bda1dc6652aba8a11005f559be892613d639fcd86f4b3",
+          "file_sha256": "2603852731b30f20223dfa698c500a2b10f9728db30933509620232f9cb4f2c1"
+        },
+        {
+          "task": "internal_check",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-10-06T10:30:00+00:00",
+          "sequence": 1,
+          "uid_sha256": "b0de2a3bd02f24e52af9baa1aa0613a30378246300fc1e4520e90e3fcbe5cb6d",
+          "file_sha256": "186952fce770936469fb069804a68d0ebb7a95cff188d4216c8696fde69b818c"
+        }
+      ],
+      "export": [
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1791975600,
+          "id": 2,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "technical_open"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1791887400,
+          "id": 1,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "bid_due"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1791282600,
+          "id": 3,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "internal_check"
+        }
+      ]
+    },
+    "update": {
+      "importer": {
+        "bid_due": "2026-11-10 16:00",
+        "technical_open": "2026-11-11 16:30",
+        "internal_check": "2026-11-03 16:00"
+      },
+      "read_utc": "2026-12-30T04:51:11.712015+00:00",
+      "native": [
+        {
+          "task": "bid_due",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-10T10:30:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "ea4a1971ee098c4170cc8d6672929cf930208868c39e027dc04e8b895df9a3bc",
+          "file_sha256": "a25076c4be6f1b9182410a085b939c62aa92b911a9433ffa22ed2cc6dbc28240"
+        },
+        {
+          "task": "technical_open",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-11T11:00:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "7d419bca0f8dfc38635bda1dc6652aba8a11005f559be892613d639fcd86f4b3",
+          "file_sha256": "f2e4c2fcca3c1422a96154fc118e1c9876549efcc20f6703545d73aa246df46f"
+        },
+        {
+          "task": "internal_check",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-03T10:30:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "b0de2a3bd02f24e52af9baa1aa0613a30378246300fc1e4520e90e3fcbe5cb6d",
+          "file_sha256": "268a79696940855c30d9559b88059d52e5c70d464f7cd87127cb337d95149286"
+        }
+      ],
+      "export": [
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794394800,
+          "id": 2,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "technical_open"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794306600,
+          "id": 1,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "bid_due"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1793701800,
+          "id": 3,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "internal_check"
+        }
+      ]
+    },
+    "repeat": {
+      "importer": {
+        "bid_due": "2026-11-10 16:00",
+        "technical_open": "2026-11-11 16:30",
+        "internal_check": "2026-11-03 16:00"
+      },
+      "read_utc": "2026-12-30T04:51:12.389932+00:00",
+      "native": [
+        {
+          "task": "bid_due",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-10T10:30:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "ea4a1971ee098c4170cc8d6672929cf930208868c39e027dc04e8b895df9a3bc",
+          "file_sha256": "a25076c4be6f1b9182410a085b939c62aa92b911a9433ffa22ed2cc6dbc28240"
+        },
+        {
+          "task": "technical_open",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-11T11:00:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "7d419bca0f8dfc38635bda1dc6652aba8a11005f559be892613d639fcd86f4b3",
+          "file_sha256": "f2e4c2fcca3c1422a96154fc118e1c9876549efcc20f6703545d73aa246df46f"
+        },
+        {
+          "task": "internal_check",
+          "status": "NEEDS-ACTION",
+          "due_utc": "2026-11-03T10:30:00+00:00",
+          "sequence": 2,
+          "uid_sha256": "b0de2a3bd02f24e52af9baa1aa0613a30378246300fc1e4520e90e3fcbe5cb6d",
+          "file_sha256": "268a79696940855c30d9559b88059d52e5c70d464f7cd87127cb337d95149286"
+        }
+      ],
+      "export": [
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794394800,
+          "id": 2,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "technical_open"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1794306600,
+          "id": 1,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "bid_due"
+        },
+        {
+          "categories": [],
+          "completed": false,
+          "completed_at": null,
+          "description": "",
+          "due": 1793701800,
+          "id": 3,
+          "list": "tasks",
+          "list_colour": null,
+          "location": "",
+          "percent": 0,
+          "priority": 0,
+          "recurring": false,
+          "start": null,
+          "summary": "internal_check"
+        }
+      ]
+    }
+  },
+  "skip_unchanged": true
+}

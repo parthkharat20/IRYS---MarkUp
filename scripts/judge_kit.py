@@ -11,6 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 FILES = [
     "LICENSE",
+    "packages/core/src/markflip/__init__.py",
+    "packages/core/src/markflip/core.py",
+    "packages/core/src/markflip/files.py",
+    "examples/lab/__init__.py",
+    "examples/lab/source.py",
+    "examples/lab/replay.py",
+    "benchmarks/public/mhi/case.json",
+    "benchmarks/lab/always-edit.json",
+    "benchmarks/lab/skip-unchanged.json",
+    "benchmarks/lab/pdf.json",
     "apps/web/probe/core/blackboard.ts",
     "contracts/trace.schema.json",
     "contracts/report.schema.json",
@@ -78,11 +88,12 @@ def bundle() -> bytes:
             raise ValueError("Invalid visual fixture")
         sources[path] = data
     recipes = read("Makefile").decode().split("\nevidence:\n", 1)[1].split("\nprobe-build:", 1)[0]
-    sources["Makefile"] = ("PYTHON ?= python3\n.PHONY: evidence blackboard\nevidence:\n" + recipes).encode()
+    sources["Makefile"] = ("PYTHON ?= python3\n.PHONY: evidence blackboard replay\nevidence:\n" + recipes).encode()
     sources["README.txt"] = (
         b"MarkFlip | Verified deadline replay\n\n"
         b"Extract the entire archive. Open a terminal in the MarkFlip folder.\n"
         b"Use Node 24, npm, Make and Python 3.12. No model account is needed.\n\n"
+        b"make replay      Run all three offline checks below.\n"
         b"make evidence    Regrade the stored answers and memory offline.\n"
         b"make blackboard  Also install locked npm packages and run local Irys MCP.\n\n"
         b"Expect two FAIL lines for the deliberately faulty append client.\n"
@@ -90,6 +101,8 @@ def bundle() -> bytes:
         b"python3 scripts/score_hosted.py  Regrade the recorded hosted answer comparison.\n"
         b"Scores compare against frozen labels. WB cutoff and IIT clock are disputed.\n"
         b"See https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/HOSTED-IRYS.md\n"
+        b"PYTHONPATH=packages/core/src python3 -m examples.lab.replay\n"
+        b"Reconcile two local Todoman exports. Repeat changes 3 files then 0.\n"
         b"Hosted task state was unobserved.\n\n"
         b"See docs/COMPARISON.md for methods and benchmarks/comparison for outputs.\n"
         b"The optional PDF recapture instructions refer to the full project.\n"

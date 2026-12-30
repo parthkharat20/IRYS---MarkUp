@@ -19,6 +19,13 @@ packages = ["packages/core/src/markflip"]
 dev = ["pytest>=8", "ruff", "mypy", "jsonschema>=4.18", "rfc3339-validator"]
 app = ["fastapi>=0.116", "uvicorn>=0.35", "httpx>=0.28"]
 field = ["pdfplumber==0.11.9"]
+lab = [
+    "icalendar==7.3.3",
+    "pillow==13.0.0",
+    "pypdf>=6.7.1",
+    "pypdfium2==5.16.0",
+    "todoman==4.7.0",
+]
 
 [tool.ruff]
 target-version = "py312"

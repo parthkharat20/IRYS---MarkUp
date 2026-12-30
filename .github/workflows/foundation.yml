@@ -32,10 +32,10 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv-tools"
           "$RUNNER_TEMP/uv-tools/bin/pip" install uv==0.12.3
-          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --group field --python 3.12
+          "$RUNNER_TEMP/uv-tools/bin/uv" sync --locked --group app --group field --group lab --python 3.12
       - name: Run offline replay tests and static checks
         run: |
-          .venv/bin/pytest tests examples/field examples/comparison
+          .venv/bin/python -m pytest tests examples/field examples/comparison examples/lab
           .venv/bin/ruff check packages/core/src apps/api tests examples scripts/score_hosted.py scripts/ingest_trial.py
           .venv/bin/mypy packages/core/src apps/api examples scripts/score_hosted.py scripts/ingest_trial.py
       - name: Verify the SDK wheel outside the checkout
@@ -102,7 +102,7 @@ jobs:
           python3 -I scripts/score_hosted.py > "$RUNNER_TEMP/reference.txt"
           python3 -I "$RUNNER_TEMP/kit/MarkFlip/scripts/score_hosted.py" > "$RUNNER_TEMP/replay.txt"
           diff -u "$RUNNER_TEMP/reference.txt" "$RUNNER_TEMP/replay.txt"
-          make -C "$RUNNER_TEMP/kit/MarkFlip" evidence
+          make -C "$RUNNER_TEMP/kit/MarkFlip" replay
           sha256sum "$kit" > "$RUNNER_TEMP/replay.sha256"
       - name: Archive local test results and replay checksum
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

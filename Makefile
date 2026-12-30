@@ -1,8 +1,9 @@
 PYTHON ?= python3
 
-.PHONY: help check app build-app serve probe probe-build probe-check evidence blackboard
+.PHONY: help check app build-app serve probe probe-build probe-check evidence blackboard replay
 
 help:
+	@echo "make replay       Check hosted replies, local boards and saved task exports"
 	@echo "make evidence     Regrade the recorded model and memory trials offline"
 	@echo "make blackboard   Replay the recorded writes in fresh local Irys MCP boards"
 	@echo "make probe        Build and serve the PDF inspector on 127.0.0.1:4178"
@@ -17,6 +18,10 @@ check:
 evidence:
 	$(PYTHON) -I examples/comparison/score.py --check
 	node --experimental-strip-types examples/blackboard/check.mjs
+
+replay: evidence
+	PYTHONPATH=packages/core/src $(PYTHON) -m examples.lab.replay
+	$(PYTHON) -I scripts/score_hosted.py
 
 blackboard: evidence
 	npm --prefix examples/blackboard ci --ignore-scripts --no-audit --no-fund
