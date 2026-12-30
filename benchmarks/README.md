@@ -2,6 +2,7 @@
 
 ## Recorded evidence
 
+- [Irys PDF controls](irys-controls/README.md) compare Quick and Thorough across the issuer page, a re-export and two targeted edits.
 - [Hosted suite](hosted-suite/README.md) contains public source hashes, prompts and frozen keys. The [Workbench study](../docs/HOSTED-IRYS.md) links screenshots and answers under `comparison/`.
 - [Local experiments](lab/README.md) show actual Todoman exports, native task revisions and controlled changes to a Ministry PDF. Use `make replay` in the repository root to check the saved deadlines.
 - [Browser tests](../docs/TEST-EVIDENCE.md) cover public issuer documents. The [trial ledger](trials/ledger.json) counts external receipts separately.

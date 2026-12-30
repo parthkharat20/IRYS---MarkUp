@@ -37,7 +37,7 @@ These counts describe the README at the time of the audit. Current scores live i
 ## What remains unknown
 
 - **Does Thorough fail in a Matter or do other assistants fail on the same files?** NOT RUN under those conditions. A URL pass cannot answer either question.
-- **What about the other seven IDs?** MHI original passed in the original stage. BARC, BMC, West Bengal, Rajasthan, FCC and IIT Dhanbad have no hosted grades. Development extraction or reader checks for them belong to different experiments. See the [blank matrix](HOSTED-COMPARISON-PLAN.md#new-matched-pdf-study).
+- **What about the other seven IDs?** MHI original passed in the original stage. BARC, BMC, West Bengal, Rajasthan, FCC and IIT Dhanbad have no hosted grades. Development extraction or reader checks for them belong to different experiments. See the [blank matrix](HOSTED-COMPARISON-PLAN.md#matched-pdf-study).
 - **Who checked the keys?** The [public case notes](../benchmarks/SOURCES.md), [tender audit](TENDER-AUDIT.md) and [comparison methods](COMPARISON.md) describe operator review. A second reviewer for each label is UNVERIFIED. Pin a new unseen set with the [holdout procedure](../benchmarks/holdout/README.md).
 - **Why use MarkFlip alongside a strike detector?** A detector can identify deleted text. Testing whether a conversion preserves that deletion, whether the reply reports the current value and whether a separate store retains an obsolete task requires different observations. The last check remains local or simulated here.
 
