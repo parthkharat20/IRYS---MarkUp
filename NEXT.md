@@ -1,5 +1,11 @@
 # Current handoff
 
+## Local task exports and controlled PDF comparisons · 30 December 2026
+
+Start with [the paired Workbench replies](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) or run `make replay` from the clone or replay ZIP. [Two Todoman runs](benchmarks/lab/README.md) tracked three stable tasks from the Ministry PDFs. Always editing changed three files on repeat. Checking the due time first changed none. The 24 field checks cover a re-export and two targeted PDF edits. These are local controls. No new hosted reply or external operator is claimed.
+
+MF-02 still needs an outside workflow, a new independently reviewed pair and its task export. The two disputed labels are unchanged. The Rajasthan issuer timed out again. The filed entry is untouched. Earlier dated sections below are historical.
+
 ## Public PDF pilot · 30 December 2026
 
 The [volunteer thread](https://github.com/parthkharat20/IRYS---MarkUp/issues/1), [PDF invitation](https://x.com/ParthK70372/status/2137931285675040855) and [export request](https://x.com/ParthK70372/status/2137931414607909095) are recruitment only. Four separate replies on X later returned 404. Delivery is unverified. No external receipts or independent task export have been admitted. Review new reports against [the pilot rules](docs/TRIALS.md). Preserve the filed Hack2skill entry.

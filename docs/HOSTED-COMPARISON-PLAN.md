@@ -39,6 +39,8 @@ Twelve fresh Matter runs completed in Chrome on 29 December. Rajasthan was block
 
 ### Control for the struck values
 
+The [local extraction experiment](../benchmarks/lab/README.md) now includes unchanged re-export, strike-only removal and complete removal of obsolete dates. The two hosted control rows above remain **NOT RUN**. Local parser results cannot fill a hosted cell.
+
 Use private working copies. Preserve the issuer files and their hashes. Use the unchanged original notice in both arms. From the same addendum, export A with all content intact and B with only the cancelled date tokens and their strike marks removed in rows 5 and 6. Use the same export settings. Preserve the replacement dates, positions, clocks, neighbouring rows and page geometry. Verify both the rendered differences and extracted text. Covering old values with white boxes can leave extractable text. If other content changes, log the confound and stop the controlled comparison.
 
 Label both derivatives as experimental in the private log. Record their own hashes, editing method and reviewed differences. Use neutral filenames in separate sessions. Do not label derivatives as hash-verified issuer files. Alternate A/B order across repeats. Use the unchanged `mhi-amended` prompt and key for both arms. Compare the issuer baseline to A for re-export effects, then A to B within the same mode. If a reviewer cannot confirm a clean edit, mark the comparison UNVERIFIED. Count changed, unchanged and worse answers. A change supports sensitivity to removing the obsolete text and marks together. It cannot identify a hidden parsing step or isolate the strike alone. An unchanged answer is worth reporting too.

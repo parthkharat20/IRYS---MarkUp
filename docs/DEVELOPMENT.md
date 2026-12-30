@@ -1,50 +1,52 @@
-# Local development
+# Developing MarkFlip
 
-## Phase 0 · macOS
+Use Python 3.12, uv, Node 24, npm and Make. Run commands from the root of a clone. If you unpacked an archive into another project, keep its files separate and check the Git root before committing.
 
-Extract the archive on your Desktop. It already has a single top-level IRYS folder. If that folder exists, compare the contents before merging to avoid overwriting local work. To extract missing files from a ZIP saved in Downloads without replacing existing files, use
+## Start with the recorded runs
 
 ```sh
-unzip -n "$HOME/Downloads/IRYS.zip" -d "$HOME/Desktop"
-cd "$HOME/Desktop/IRYS"
-python3 --version
 python3 scripts/check_foundation.py
+make replay
 ```
 
-If Finder already extracted the archive, move the complete folder to the Desktop and start with the second command. The check works from the extracted directory, even without Git. It requires Python 3.9+ with the standard library. Prefer Python 3.12 for the project. With Make available, `make check` is equivalent.
+The first command checks project files, links and fixtures. The second replays the stored evidence. Neither needs a model account. A recorded mismatch such as the Ministry Quick reply should still fail its grade when the replay succeeds.
 
-## Local Git
+## Run the apps
 
-The archive intentionally excludes Git history, remotes and IDE state. If this folder is a new stand-alone project and Git is installed, first check `git rev-parse --show-toplevel`. Only initialise when it reports that there is no repository and this is the intended root.
+| Command | What opens |
+|---|---|
+| `make probe` | The [public app running locally](http://127.0.0.1:4178/), with the PDF inspector and hosted results |
+| `make app` | The [local task workspace](http://127.0.0.1:8765/) with the read-only Python evaluator |
+| `make serve` | The previously built task workspace without reinstalling anything |
+
+The two web builds share the lockfile in `apps/web`. The browser inspector uses a PDF.js worker. The task workspace uses a separate loopback API. Only the static inspector and downloads go to GitHub Pages.
+
+## Test a change
+
+These commands mirror the [build workflow](../.github/workflows/foundation.yml). Run them after stopping the preview servers. The optional `lab` group installs the disposable task manager and PDF editing tools outside the published SDK.
 
 ```sh
-git init -b main
-git status --short
+uv sync --locked --group app --group field --group lab --python 3.12
+.venv/bin/python -m pytest tests examples/field examples/comparison examples/lab
+.venv/bin/ruff check packages/core/src apps/api tests examples scripts/score_hosted.py scripts/ingest_trial.py
+.venv/bin/mypy packages/core/src apps/api examples scripts/score_hosted.py scripts/ingest_trial.py
+npm --prefix apps/web ci
+npm --prefix apps/web exec -- playwright install chromium
+npm --prefix apps/web run build
+npm --prefix apps/web test
+npm --prefix apps/web run probe:build
+node --test apps/web/probe/tests/*.test.mjs
+node examples/field/reproduce.mjs
+npm --prefix apps/web run probe:browser
 ```
 
-Open the root in your editor so the agent sees [AGENTS.md](../AGENTS.md) and [NEXT.md](../NEXT.md). No extensions are mandatory. A local Git repository does not publish anything.
+The normal browser suite uses bundled fixtures. [Public issuer checks](TEST-EVIDENCE.md) need copies matching their pinned hashes. [Repeat the controlled PDF edits or task writes](../benchmarks/lab/README.md) only in new local folders. `make blackboard` installs the locked Irys MCP package and replays calls in disposable boards.
 
-## Toolchain by milestone
+## Where changes belong
 
-| When | Tooling | Boundary |
-|---|---|---|
-| Foundation | Python standard library, optional Git and Make | No installation step or keys |
-| MF-01 | Python 3.12, uv, pytest, Ruff, mypy | Core, tests and CLI. Root TOML provides settings. |
-| MF-03 | Isolated consumer and build environment | Package install and reproducible examples |
-| Browser app | Node 24 with npm, React, TypeScript, Tailwind, Playwright | Web viewer and end-to-end tests |
-| Local transport | FastAPI and Uvicorn | Loopback file replay |
+- [Python task evaluator](../packages/core/src/markflip/) owns task identity, timestamp validation and grading. The [API](../apps/api/) adapts requests.
+- [TypeScript checks](../apps/web/probe/core/) serve the browser and Node CLI. Keep presentation in [browser components](../apps/web/probe/browser/).
+- [Contracts](../contracts/README.md) describe accepted inputs and report versions. Keep tests and examples in step with changes.
+- [Benchmarks](../benchmarks/README.md) distinguish authored controls, recorded answers and separate destination captures. A changed source or label needs a new revision. Do not refresh checksums to hide a mismatch.
 
-The version files select runtime families. The root project defines one Python distribution under `packages/core/src`. Development dependencies are locked in `uv.lock`. Install with `uv sync --locked --python 3.12`. Run tests through the same environment. Install the local transport with `uv sync --locked --group app --python 3.12`. Use `npm ci` with the web lockfile in `apps/web`. Avoid two package managers for one environment.
-
-## Configuration
-
-[.env.example](../.env.example) documents planned safe defaults. There is no runtime consuming environment values yet. Leave it alone in Phase 0. When an adapter needs local settings, copy to a new ignored `.env` only if there is no existing local configuration. Require explicit opt-in before network or sandbox writes. Keep credentials out of frontend variables.
-
-Local run records belong in `.local/runs/<run-id>/`. Keep snapshots, raw captures and the reviewed key separate. Do not save secrets in editor settings or run notes. See [security](../SECURITY.md).
-
-## Troubleshooting
-
-- Missing `python3` or Python older than 3.9 — install a Python 3.12 interpreter for your OS, then retry using that executable.
-- Link or fixture failure — check the archive root and filename case. Verify the original before replacing a file. Do not regenerate checksums just to silence a failure.
-- Existing folder with conflicting files — extract into a separate directory and compare. The ZIP does not delete pre-existing content.
-- Green foundation check — the repository is structurally consistent. Product tests begin with MF-01.
+Keep raw runs and private files under ignored `.local/` directories. Never stage credentials, personal files or unredacted task identifiers. See [security](../SECURITY.md) and [download packaging](INSTALL.md).

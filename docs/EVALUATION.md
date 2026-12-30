@@ -2,6 +2,8 @@
 
 **Question** — when an input document changes, can the assistant identify the new obligation while its destination still contains the old task? No particular product failure is assumed.
 
+The [local storage experiment](../benchmarks/lab/README.md) checks the read-back mechanism on known Ministry documents. Its operator also ran the workflow. The following protocol is for an independent trial.
+
 ## Before the first run
 
 1. Ask a developer who owns a document-to-task workflow how they currently verify updates. Record an anonymised description of one recent manual check, the time it takes and the consequences of a missed change. Seek permission before quoting or publishing anything.

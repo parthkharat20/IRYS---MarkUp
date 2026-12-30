@@ -1,5 +1,11 @@
 # Evaluation material
 
+## Recorded evidence
+
+- [Hosted suite](hosted-suite/README.md) contains public source hashes, prompts and frozen keys. The [Workbench study](../docs/HOSTED-IRYS.md) links screenshots and answers under `comparison/`.
+- [Local experiments](lab/README.md) show actual Todoman exports, native task revisions and controlled changes to a Ministry PDF. Use `make replay` in the repository root to check the saved deadlines.
+- [Browser tests](../docs/TEST-EVIDENCE.md) cover public issuer documents. The [trial ledger](trials/ledger.json) counts external receipts separately.
+
 ## Task consistency
 
 [ESIC](public/esic/case.json) and [MHI](public/mhi/case.json) are historical cases based on [public sources](SOURCES.md). The assistant responses and task exports in these directories are deliberately authored controls. They are not measurements of a service.

@@ -11,7 +11,7 @@ The earlier narrated 83-second cut uses cropped captures of the saved Workbench 
 | Time | Show | Say |
 |---|---|---|
 | 0:00–0:15 | Open **Hosted result**. Point to reviewed 10 November and reported 11 November. | “If your team acted on this answer, it would work to a bid deadline one day late. We observed this in hosted Irys Workbench on a public tender.” |
-| 0:15–0:35 | Open page 1 of the addendum. Compare rows 5 and 6. Select **Original**, then **Amendment**. | “The revised submission date is on row 5. The opening date is on row 6. The original passed all three checks. The update failed all three.” |
+| 0:15–0:35 | Open page 1 of the addendum. Compare rows 5 and 6. In **Earlier Quick chats**, select **Original**, then **Amendment**. | “The revised submission date is on row 5. The opening date is on row 6. The original passed all three checks. The update failed all three.” |
 | 0:35–0:50 | Select **Repeat question**, then **Fresh pair**. | “Asking again in the same chat preserved the error. A fresh chat with both uploads also failed and swapped the two dates.” |
 | 0:50–1:10 | Show the two issuer links, exact prompt and answer download. | “Rerun it in Quick mode and compare your own answer with the reviewed values. Please report a pass too.” |
 | 1:10–1:30 | Open **Evidence** and switch to the scripted append control. | “MarkFlip also checks saved state separately. This local control deliberately leaves obsolete entries active with three correct answers. The hosted run measured answer accuracy only.” |

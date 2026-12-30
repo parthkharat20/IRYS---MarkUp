@@ -18,10 +18,14 @@ I wanted to know whether the same thing happened in Thorough. On 29 December I r
 
 Seven of the 12 replies passed every field against the original labels. Four of the five misses involve those two disputed labels. Rajasthan’s issuer timed out before upload. One account and one reply per mode per case tell us what happened on those files. They don’t tell us how often it happens.
 
+## What I checked after submission
+
+I tested the same Ministry files with a local task importer. When I sent the amendment twice, the dates stayed right but every task picked up a new revision. Checking the due time before sending an edit kept all three files unchanged. The [task exports and controlled PDF copies](../benchmarks/lab/README.md) are separate from the Irys replies. They are newer than the video.
+
 ## Judge walkthrough
 
-1. Open the [hosted replay](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Switch from **Original** to **Amendment**, then **Repeat question**. Check rows 5 and 6 on page 1 of the [issuer addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1).
-2. Choose **See scoreboard and caveats**. Compare the two Ministry screenshots, then open the FCC replies. Both modes declined to invent missing times. The [earlier URL tests](HOSTED-IRYS.md#matched-fresh-issuer-url-runs) used links. Irys Thorough, ChatGPT, Claude and Gemini all matched three fields there. Gemini’s displayed mode changed mid-run. Those results can’t settle a comparison on uploaded PDFs.
+1. Compare the two Ministry replies at the top, then scroll to **Earlier Quick chats** in the [hosted replay](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Switch from **Original** to **Amendment**, then **Repeat question**. Check rows 5 and 6 on page 1 of the [issuer addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1).
+2. Choose **See all results**. Compare the two Ministry screenshots, then open the FCC replies. Both modes declined to invent missing times. The [earlier URL tests](HOSTED-IRYS.md#matched-fresh-issuer-url-runs) used links. Irys Thorough, ChatGPT, Claude and Gemini all matched three fields there. Gemini’s displayed mode changed mid-run. Those results can’t settle a comparison on uploaded PDFs.
 3. Open [Evidence](https://parthkharat20.github.io/IRYS---MarkUp/#evidence). In a separate **scripted local control**, a deliberately faulty client kept adding correct answers to Irys Blackboard. Six entries stayed active, then nine. That demonstrates why the saved list needs its own check. I didn’t observe a hosted task write.
 
 [Step-by-step rerun](HOSTED-DEMO.md) · [Prompt sheet](HOSTED-PROMPTS.md) · [Public PDF screenshots and traces](TEST-EVIDENCE.md) · [Local comparison methods](COMPARISON.md) · [Market assumptions](MARKET-SIZING.md)
