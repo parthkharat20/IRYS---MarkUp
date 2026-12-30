@@ -74,7 +74,7 @@ function CaseRun({id}: {id: CaseId}) {
     <form onSubmit={submit}>
       <RunFields value={run} hosted onChange={value => {setRun(value); reset()}} />
       <label htmlFor="suite-input">Paste the answer JSON</label>
-      <p>Paste one JSON object, with or without a code fence. MarkFlip shows any formatting changes it applies.</p>
+      <p>Paste the complete reply to grade it immediately. Files and answers stay in this tab.</p>
       <textarea id="suite-input" rows={4} spellCheck={false} value={input}
         onChange={event => {setInput(event.target.value); reset()}} onPaste={event => {
           const field = event.currentTarget
@@ -147,9 +147,9 @@ function CaseRun({id}: {id: CaseId}) {
 
 export function SuiteGrader() {
   const [id, setId] = useState<CaseId>('mhi-amended')
-  return <section id="hosted-runner" className="panel replay" aria-labelledby="suite-heading">
+  return <section tabIndex={-1} id="hosted-runner" className="panel replay" aria-labelledby="suite-heading">
     <h2 id="suite-heading">Grade your own assistant run</h2>
-    <p>Run the case in your assistant of choice. Paste its JSON here for a strict all-pass grade. Files and answers stay in this tab.</p>
+    <p>Choose a case. Attach the listed PDFs in a fresh chat and send the copied prompt. Paste the reply here. Every field must match.</p>
     <label htmlFor="suite-case">Case </label>
     <select id="suite-case" value={id} onChange={event => setId(event.target.value as CaseId)}>
       {Object.entries(cases).map(([value, entry]) => <option key={value} value={value}>{entry.title}</option>)}

@@ -28,7 +28,7 @@ const hostedCases = new Set([...pdf, ...url].map(row => row.case))
 const unrun = Object.entries(cases).filter(([id]) => !hostedCases.has(id))
 
 export function Scoreboard() {
-  return <section id="hosted-scoreboard" className="panel replay" aria-labelledby="scoreboard-heading">
+  return <section tabIndex={-1} id="hosted-scoreboard" className="panel replay" aria-labelledby="scoreboard-heading">
     <h2 id="scoreboard-heading">Recorded cross-tool scoreboard</h2>
     <p><strong>Hosted coverage · {hostedCases.size} of {Object.keys(cases).length} case IDs.</strong> The original and amended Ministry cases share one tender. Attachments and URLs are separate
       conditions. The records do not establish a matched cross-tool PDF comparison or a vendor ranking.</p>

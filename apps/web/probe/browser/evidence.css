@@ -221,3 +221,32 @@
 .key-pass { color: #07644b; }
 .key-miss { color: #982e1b; }
 .proof .key-note { background: #fff4d9; color: #624315; padding: 10px; font-size: 14px; }
+
+.proof-intro .start-link {
+  padding: 10px 16px;
+  color: #14233e;
+  font-weight: 660;
+  background: #a8f2db;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.ministry figure { margin: 14px 0 20px; }
+.proof .ministry th, .proof .ministry td { font-variant-numeric: tabular-nums; }
+.ministry img { display: block; width: min(100%, 685px); height: auto; margin: 12px auto 0; }
+.ministry .short-date { display: none; }
+.ministry figcaption { margin-top: 9px; color: #4d5b71; }
+.ministry thead span { display: inline-block; margin-left: 8px; }
+.ministry details { background: #f2f6fb; padding: 14px; border-radius: 8px; }
+.proof .ministry summary { font-size: 17px; }
+@media (max-width: 640px) {
+  .proof-intro h1 { font-size: 26px; letter-spacing: -.6px; }
+  .proof .proof-intro p { font-size: 14px; }
+  .ministry img { margin: 0; }
+  .proof .ministry :is(th,td) { padding: 9px 3px; font-size: 12px; white-space: normal; }
+  .ministry thead span { display: block; margin: 0; }
+  .ministry .full-date { display: none; }
+  .ministry .short-date { display: block; white-space: nowrap; }
+  .ministry table { table-layout: fixed; }
+  .ministry th:first-child { width: 31%; }
+  .proof .ministry th[scope] { font-size: 12px; }
+}

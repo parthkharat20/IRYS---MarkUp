@@ -119,8 +119,13 @@ function App() {
   useEffect(() => {
     function navigate() {
       setWorkspace(route())
-      window.scrollTo(0, 0)
+      const target = document.getElementById(location.hash.slice(1))
+      if (target && location.hash.startsWith('#hosted-')) {
+        target.focus({ preventScroll: true })
+        target.scrollIntoView()
+      } else window.scrollTo(0, 0)
     }
+    navigate()
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
@@ -262,7 +267,12 @@ function App() {
                 ref={upload}
                 accept=".pdf,application/pdf"
                 onChange={(e) => {
-                  select(e.target.files?.[0])
+                  const file = e.target.files?.[0]
+                  if (file && workspace !== 'inspector') {
+                    setWorkspace('inspector')
+                    inspector()
+                  }
+                  select(file)
                   e.target.value = ''
                 }}
               />
@@ -306,7 +316,7 @@ function App() {
           </footer>
         </div>
         {workspace === 'challenge' && <Challenge />}
-        {workspace === 'hosted' && <Hosted />}
+        {workspace === 'hosted' && <Hosted pickPdf={() => upload.current?.click()} />}
         {workspace === 'evidence' && <Suspense fallback={<p>Loading recorded runs…</p>}><Evidence /></Suspense>}
         {workspace === 'pdf-tests' && <Suspense fallback={<p>Loading PDF tests…</p>}><PublicPdfTests /></Suspense>}
         {workspace === 'tender' && <TenderDemo openInspector={inspector} />}

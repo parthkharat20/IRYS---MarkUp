@@ -160,14 +160,15 @@ test('hosted result opens first and exposes actual answers and rerun inputs', as
   await expect(page.getByRole('link', {name:'Download Python SDK'})).toHaveAttribute('href', './markflip-0.1.0-py3-none-any.whl')
   await expect(page.getByRole('link', {name:'Watch the 92-second submission video'})).toHaveAttribute('href','https://youtu.be/PGDrySKGW6E')
   await expect(page.getByRole('status')).toContainText('0/3')
-  const bid = page.getByRole('row').filter({hasText:'Bid submission'})
+  const earlier = page.getByRole('region',{name:'Hosted answer comparison'})
+  const bid = earlier.getByRole('row').filter({hasText:'Bid submission'})
   await expect(bid).toContainText('2026-11-10 16:00')
   await expect(bid).toContainText('2026-11-11 16:00')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await page.getByRole('button',{name:'Original · 3/3'}).click()
   await expect(page.getByRole('status')).toContainText('PASS')
   await page.getByRole('button',{name:'Repeat question · 0/3'}).click()
-  await expect(page.getByRole('row').filter({hasText:'Technical opening'})).toContainText('REVIEW')
+  await expect(earlier.getByRole('row').filter({hasText:'Technical opening'})).toContainText('REVIEW')
   await page.getByText('Show exact prompt').click()
   await expect(page.getByText(/Use only the PDF attachments/)).toBeVisible()
   expect(JSON.parse(readFileSync(await save(page,'Download recorded answers'),'utf8')).sequence.stages).toHaveLength(3)
@@ -556,3 +557,45 @@ if (process.env.MARKFLIP_TENDER_PDFS) {
     await expect(own).not.toBeChecked()
   })
 }
+
+
+for (const width of [375, 1320]) {
+  test(`Ministry source, matched replies and local exports at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height:850})
+    await page.goto('./#hosted')
+    const paired = page.getByRole('region',{name:'Same two PDFs, same question'})
+    await expect.poll(() => paired.locator('img').evaluate((img:HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    await expect(paired.getByRole('link',{name:'Quick'})).toHaveAttribute('href', /amended-quick.jpg$/)
+    await expect(paired.getByRole('link',{name:'Thorough'})).toHaveAttribute('href', /amended-thorough.jpg$/)
+    const clocks = paired.getByRole('row').filter({hasText:'Technical opening'}).locator('time')
+    await expect(clocks).toHaveText(width === 375
+      ? ['11 Nov 16:30','10 Nov 16:30','11 Nov 16:30']
+      : ['2026-11-11 16:30','2026-11-10 16:30','2026-11-11 16:30'], {useInnerText:true})
+    await paired.getByText('What happened in the task list?').click()
+    await expect(paired.getByText('3 of 3 files')).toBeVisible()
+    await expect(paired.getByText('0 of 3 files')).toBeVisible()
+    await expect(page.getByRole('button',{name:'Check my PDF'})).toBeVisible()
+    await page.getByRole('link',{name:'Grade an AI answer'}).click()
+    await expect(page.locator('#hosted-runner')).toBeFocused()
+    await page.getByRole('link',{name:'See all results'}).click()
+    await expect(page.locator('#hosted-scoreboard')).toBeFocused()
+    await page.reload()
+    await expect(page.locator('#hosted-scoreboard')).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  })
+}
+
+test('check my PDF opens a local file directly without loading the fictional sample', async ({page}) => {
+  const loaded: string[] = []
+  page.on('request', req => {if (req.url().endsWith('.pdf')) loaded.push(req.url())})
+  await page.goto('./#hosted')
+  const picker = page.waitForEvent('filechooser')
+  await page.getByRole('button',{name:'Check my PDF'}).click()
+  const input = process.env.MARKFLIP_TENDER_PDFS
+    ? process.env.MARKFLIP_TENDER_PDFS + '/bmc.pdf' : fixture('scan.pdf')
+  await (await picker).setFiles(input)
+  await expect(page).toHaveURL(/#inspector$/)
+  const hash = createHash('sha256').update(readFileSync(input)).digest('hex')
+  await expect(page.locator('.digest')).toContainText(hash.slice(0, 12))
+  expect(loaded).toEqual([])
+})

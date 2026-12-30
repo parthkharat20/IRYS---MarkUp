@@ -6,6 +6,7 @@ import {gradeAnswers} from '../core/hosted-suite'
 import {serialize} from '../core/index'
 import {download} from './files'
 import { TrialCounter } from './Trial'
+import { Ministry } from './Ministry'
 import { Scoreboard } from './Scoreboard'
 import {SuiteGrader} from './SuiteGrader'
 
@@ -25,31 +26,26 @@ const stages = [
 const tasks = Object.keys(labels) as Task[]
 const correct = (stage: typeof stages[number]) => gradeAnswers(stage.key, stage.answer).correct
 
-export function Hosted() {
+export function Hosted({ pickPdf }: { pickPdf: () => void }) {
   const [step, setStep] = useState(1)
   const stage = stages[step]
   const count = correct(stage)
   return <article className="proof">
     <div className="proof-intro">
-      <span>MARKFLIP · RECORDED IRYS WORKBENCH RUN</span>
+      <span>MARKFLIP · TENDER DEADLINE CHECK</span>
       <h1>The bid was due 10 November. Irys Quick answered 11 November.</h1>
-      <p>The original notice passed all three deadline checks. After the amendment, the same chat missed all three. Asking again produced the same values.</p>
-      <p>In fresh private Matters with identical PDFs, Quick missed all three Ministry fields and Thorough matched all three. Both matched every field on BARC, BMC and FCC. Two other cases exposed disputed labels.</p>
+      <p>That was the day bids would open. Compare the reply with the Ministry’s own table, then check a deadline yourself.</p>
       <div className="row">
-        <a href="#hosted-reproduce" onClick={event => {
-          event.preventDefault()
-          document.getElementById('hosted-reproduce')?.scrollIntoView()
-        }}>Reproduce the test</a>
-        <a href="https://youtu.be/PGDrySKGW6E">Watch the 92-second submission video</a>
-        <a href="#hosted-scoreboard" onClick={event => {
-          event.preventDefault()
-          document.getElementById('hosted-scoreboard')?.scrollIntoView()
-        }}>See scoreboard and caveats</a>
-        <a href={root + 'docs/HOSTED-IRYS.md#observed-hosted-result'}>Read the evidence</a>
-        <a href="#pdf-tests">See verified PDF tests</a>
+        <button className="start-link" onClick={pickPdf}>Check my PDF</button>
+        <a href="#hosted-runner">Grade an AI answer</a>
+        <a href="#hosted-scoreboard">See all results</a>
       </div>
     </div>
+    <Ministry />
+    <SuiteGrader />
     <section className="panel replay" aria-label="Hosted answer comparison">
+      <h2>Earlier Quick chats</h2>
+      <p>These runs used a different prompt. The first three steps share a chat. Fresh pair used another chat. Uploaded file hashes were unverified.</p>
       <div className="row steps" role="group" aria-label="Hosted trial stage">
         {stages.map((item,i) => <button key={item.name} aria-pressed={i === step}
           className={i === step ? 'primary' : 'secondary'} onClick={() => setStep(i)}>
@@ -74,7 +70,7 @@ export function Hosted() {
         The result measures answer accuracy. Internal causes and external task state were unobserved.</p>
     </section>
     <section className="panel replay" id="hosted-reproduce">
-      <h2>Run the same check in Workbench</h2>
+      <h2>Repeat the earlier chat in Workbench</h2>
       <ol>
         <li>Verify the issuer PDFs with the hash checks in the grader below. Start a new private Quick chat. Upload the <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-07/nit.pdf">original notice</a> and send the prompt below.</li>
         <li>In the same chat, attach only the <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf">addendum</a> and send the exact prompt again.</li>
@@ -88,7 +84,6 @@ export function Hosted() {
       </div>
     </section>
     <TrialCounter hosted />
-    <SuiteGrader />
     <Scoreboard />
     <section className="panel replay" aria-labelledby="downloads-heading">
       <h2 id="downloads-heading">Use MarkFlip in your workflow</h2>
@@ -96,6 +91,8 @@ export function Hosted() {
       <div className="row">
         <a href="./markflip-extension.zip" download>Download Chrome extension</a>
         <a href="./markflip-0.1.0-py3-none-any.whl" download>Download Python SDK</a>
+        <a href="https://youtu.be/PGDrySKGW6E">Watch the 92-second submission video</a>
+        <a href="#pdf-tests">See verified PDF tests</a>
         <a href={root + 'docs/INSTALL.md'}>Installation and examples</a>
       </div>
     </section>
