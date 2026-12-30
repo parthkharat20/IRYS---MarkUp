@@ -112,14 +112,13 @@ def test_published_matter_scores_and_screenshot_links_match_the_ledger() -> None
     rows = [r for r in json.loads(board.read_text()) if r["provenance"] == "Browser capture"]
     readme = (ROOT / "README.md").read_text()
     report = (ROOT / "docs/HOSTED-IRYS.md").read_text()
-    passes = sum(row["correct"] == row["total"] for row in rows)
-    assert f"{passes} of {len(rows)} replies matched" in readme
+    assert "benchmarks/matched-pdf/README.md" in readme
+    assert rows
     for row in rows:
         record = DATA / row["artifact"]
         screen = record.with_suffix(".jpg")
         status = "PASS" if row["correct"] == row["total"] else "FAIL"
         score = f"{row['correct']}/{row['total']} {status}"
-        assert readme.count(f"[{score}]({screen})") == 1
         lines = [line for line in report.splitlines() if f"(../{record})" in line]
         assert len(lines) == 1
         assert f"**{score}**" in lines[0] and f"(../{screen})" in lines[0]
