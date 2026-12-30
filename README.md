@@ -1,48 +1,57 @@
 # MarkFlip
 
-**The tender closed on 10 November. Irys Quick said 11 November.**
+**When a PDF changes, check that the new deadline made it through.**
 
-Both dates were printed in the Ministry of Heavy Industries amendment. The second was when bids would be opened. If a team copied that answer into its task list, it would be working to a deadline a day late.
+MarkFlip checks three places a deadline can go wrong: the text extracted from a PDF, the answer an AI gives, and the date saved in a task list.
 
-MarkFlip is a test kit for people building document assistants. Give it a revised PDF, the assistant’s answer, or an export from your task tracker. It checks each against a reviewed reference, so you can see where the dates stopped agreeing.
+| Use MarkFlip in… | What you can do | Get it |
+| --- | --- | --- |
+| **Web app** | Compare the PDF with its extracted text, or [paste an AI reply for grading](https://parthkharat20.github.io/IRYS---MarkUp/#hosted-runner). | [Open MarkFlip](https://parthkharat20.github.io/IRYS---MarkUp/) |
+| **Chrome** | Keep the PDF inspector one click away. It processes files locally and requests no extension permissions. | [Download ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-extension.zip) · [Load unpacked](docs/INSTALL.md#chrome-extension) |
+| **Python or CI** | Compare a reviewed deadline, an assistant answer and a separate task export. Use the SDK from Python or the CLI in a build. | [Download wheel](https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl) · [SDK and CLI guide](docs/INSTALL.md#python-sdk-and-cli) |
 
-[**Open the live comparison**](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E) · [Download the offline replay](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip)
+## One tender, two dates
 
-[![Ministry addendum. Row 5 shows 10 November for bid submission. Row 6 shows 11 November for technical opening.](benchmarks/lab/issuer.png)](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1)
+India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. The next row said **11 November**, the day bids would be opened. Irys Quick gave 11 November as the submission deadline. Irys Thorough gave 10 November with the same two PDFs and prompt.
 
-## Try it on a deadline
+[![MarkFlip compares the original Ministry table with Irys Quick and Thorough replies. Quick puts bid submission on 11 November. Thorough puts it on 10 November.](assets/readme/ministry-comparison.jpg)](https://parthkharat20.github.io/IRYS---MarkUp/#hosted)
 
-Open the [PDF inspector](https://parthkharat20.github.io/IRYS---MarkUp/#inspector), load a public amendment, mark the current and cancelled dates, and paste the date cell your parser extracted. MarkFlip shows whether the cancelled value survived as ordinary text. The PDF stays in your browser.
+[Open the comparison](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E)
 
-If you’re checking an assistant, [choose a case and paste its reply](https://parthkharat20.github.io/IRYS---MarkUp/#hosted-runner). If it writes to a task tracker, pass a separately exported snapshot to the [Python CLI](docs/INSTALL.md#python-sdk-and-cli). A correct reply can still leave an old deadline active.
+<details>
+<summary>See the PDF inspector on the Ministry amendment</summary>
 
-## What we found
+![PDF inspector showing the Ministry addendum beside extracted text and a warning that the strikethrough may have been lost](assets/readme/pdf-inspector.png)
 
-| Check | What happened | Proof |
-|---|---|---|
-| **Assistant reply** | With the same two Ministry PDFs and the same prompt, Irys Quick gave 11 November. Irys Thorough, ChatGPT, Claude, and Gemini on a fresh retry gave 10 November. | [Six matched cases, exact replies and screenshots](benchmarks/matched-pdf/README.md) |
-| **PDF extraction** | Plain text dropped the cancellation marks on two revised dates. The strike-aware reader kept them. In Irys, removing the old dates and both strike lines took Quick from 0/3 to 3/3 on this case. | [Eight Irys control runs](benchmarks/irys-controls/README.md) · [Local PDF checks](benchmarks/lab/README.md#which-marks-affected-the-pdf-reader) |
-| **Saved tasks** | Our local importer saved the right deadlines in Todoman. Sending the same amendment again still rewrote all three tasks. Checking the saved time before editing reduced that to zero. | [Two task exports and replay steps](benchmarks/lab/README.md#saved-tasks) |
+</details>
 
-The hosted comparison covers six development cases. Two labels are disputed. The local PDF experiment isolates what happened in our reader. The hosted runs recorded replies, and the task exports came from our own local test. An independently reviewed case with a separate workflow export is still open. [Evaluation methods](docs/EVALUATION.md) · [Disputed labels](docs/HOSTED-IRYS.md#label-review)
+## What we can show
 
-## Reproduce the evidence
+- **Same PDFs across five settings.** On the Ministry case, ChatGPT, Claude and Gemini on retry also got the submission date right. The six-case comparison includes the misses, one provider error, and two disputed labels. [Replies and screenshots](benchmarks/matched-pdf/README.md)
+- **An edit changed the Quick result.** Quick scored 0/3 on the issuer PDF, a visually identical re-export and a strike-only edit. It scored 3/3 when both old date strings and their strikes were removed. Thorough scored 3/3 each time. [Eight Workbench runs](benchmarks/irys-controls/README.md)
+- **Correct dates can still be rewritten.** In our local Todoman test, sending the same amendment again rewrote three already-correct tasks. Checking the saved deadline first reduced that to zero. [Task exports and PDF controls](benchmarks/lab/README.md)
 
-From a clean clone or the extracted replay kit, use Python 3.12, Node 24 and Make.
+The hosted studies used known cases. The Todoman export came from our own test. An independent workflow export is still open. [Evaluation protocol](docs/EVALUATION.md)
+
+## Run the replay
+
+Run `make replay` in a clone or the extracted [replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) with Python 3.12, Node 24 and Make. It checks saved replies and local task observations offline. [Matched attachment replay](benchmarks/matched-pdf/README.md)
+
+<details>
+<summary>Run the Python SDK on a sample with one stale task</summary>
+
+Install the released wheel with Python 3.12 or newer, then run this from the repository root.
 
 ```sh
-make replay
+python -m pip install https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl
+python examples/sdk_replay.py benchmarks/public/esic \
+  --answers benchmarks/public/esic/answers.csv \
+  --register benchmarks/public/esic/register.csv \
+  --origin simulated
 ```
 
-This regrades the saved Irys replies and checks the recorded Blackboard and Todoman state. It needs no provider account. The [matched attachment replay](benchmarks/matched-pdf/README.md) also checks the published ChatGPT, Claude and Gemini captures.
+Expected output is `simulated: 2/3 fully correct` with exit code 1. In this sample all three dates in the reply are correct. The physical deposit task still carries the old deadline. [View the task report](contracts/examples/esic-stale.json)
 
-## In the repository
+</details>
 
-| Path | What’s there |
-|---|---|
-| [`apps/web/probe`](apps/web/probe/) | Browser inspector, answer grading and evidence viewer |
-| [`packages/core`](packages/core/) | Python evaluator for a reviewed key, assistant reply and saved task snapshot |
-| [`benchmarks`](benchmarks/) | Source hashes, reviewed keys, recorded replies and task exports |
-| [`examples`](examples/) | Local PDF, Blackboard and task-store experiments |
-
-[Install the CLI or Chrome extension](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Development and tests](docs/DEVELOPMENT.md) · [MIT license](LICENSE)
+[Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [CI checks](https://github.com/parthkharat20/IRYS---MarkUp/actions/workflows/foundation.yml) · [MIT license](LICENSE)
