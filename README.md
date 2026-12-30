@@ -18,12 +18,22 @@ India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. 
 
 [Open the comparison](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E)
 
-<details>
-<summary>See the PDF inspector on the Ministry amendment</summary>
+## Chrome and Python in use
 
-![PDF inspector showing the Ministry addendum beside extracted text and a warning that the strikethrough may have been lost](assets/readme/pdf-inspector.png)
+**Chrome extension.** We opened the Ministry addendum in the installed extension. It flagged the cancelled date when the extracted cell carried it without the strike. The same check passed when the extraction preserved the mark.
 
-</details>
+![Installed MarkFlip Chrome extension showing the Ministry PDF and flagging the unmarked cancelled date as OLD_UNMARKED](assets/readme/chrome-extension-in-use.png)
+
+**Python SDK.** The published wheel checked a simulated task export. The reply had the corrected deadline, while the saved physical deposit task was still a day late.
+
+```text
+simulated | 3/3 answers correct | 2/3 tasks fully correct
+physical_deposit  STALE_TASK
+  Answer: 2026-01-06T17:00:00+05:30
+  Saved:  2026-01-07T17:00:00+05:30
+```
+
+[Run the SDK example](#run-the-replay) · [See the full task report](contracts/examples/esic-stale.json)
 
 ## What we can show
 
@@ -50,7 +60,7 @@ python examples/sdk_replay.py benchmarks/public/esic \
   --origin simulated
 ```
 
-Expected output is `simulated: 2/3 fully correct` with exit code 1. In this sample all three dates in the reply are correct. The physical deposit task still carries the old deadline. [View the task report](contracts/examples/esic-stale.json)
+The example script prints `simulated: 2/3 fully correct` and exits with code 1.
 
 </details>
 
