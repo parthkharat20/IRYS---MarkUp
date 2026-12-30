@@ -1,8 +1,19 @@
 # MarkFlip
 
-**When a PDF changes, check that the new deadline made it through.**
+**The AI got the deadline right. The task was still a day late.**
 
-MarkFlip checks three places a deadline can go wrong: the text extracted from a PDF, the answer an AI gives, and the date saved in a task list.
+Even when Claude gets a deadline right, the task tracker can still hold the old date. MarkFlip compares a reviewed deadline, the assistant’s reply, and a separate task export to catch that gap.
+
+**Python SDK output from a simulated reply and task export**
+
+```text
+simulated | 3/3 answers correct | 2/3 tasks fully correct
+physical_deposit  STALE_TASK
+  Answer: 2026-01-06T17:00:00+05:30
+  Saved:  2026-01-07T17:00:00+05:30
+```
+
+[Run the stale-task example](#run-the-replay) · [See the full task report](contracts/examples/esic-stale.json)
 
 | Use MarkFlip in… | What you can do | Get it |
 | --- | --- | --- |
@@ -18,22 +29,11 @@ India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. 
 
 [Open the comparison](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E)
 
-## Chrome and Python in use
+## Chrome extension in use
 
 **Chrome extension.** We opened the Ministry addendum in the installed extension. It flagged the cancelled date when the extracted cell carried it without the strike. The same check passed when the extraction preserved the mark.
 
 ![Installed MarkFlip Chrome extension showing the Ministry PDF and flagging the unmarked cancelled date as OLD_UNMARKED](assets/readme/chrome-extension-in-use.png)
-
-**Python SDK.** The published wheel checked a simulated task export. The reply had the corrected deadline, while the saved physical deposit task was still a day late.
-
-```text
-simulated | 3/3 answers correct | 2/3 tasks fully correct
-physical_deposit  STALE_TASK
-  Answer: 2026-01-06T17:00:00+05:30
-  Saved:  2026-01-07T17:00:00+05:30
-```
-
-[Run the SDK example](#run-the-replay) · [See the full task report](contracts/examples/esic-stale.json)
 
 ## What we can show
 
