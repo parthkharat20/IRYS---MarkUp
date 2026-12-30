@@ -21,7 +21,7 @@ If you’re checking an assistant, [choose a case and paste its reply](https://p
 | Check | What happened | Proof |
 |---|---|---|
 | **Assistant reply** | With the same two Ministry PDFs and the same prompt, Irys Quick gave 11 November. Irys Thorough, ChatGPT, Claude, and Gemini on a fresh retry gave 10 November. | [Six matched cases, exact replies and screenshots](benchmarks/matched-pdf/README.md) |
-| **PDF extraction** | Plain text dropped the cancellation marks on two revised dates. The strike-aware reader kept them. Removing only the two lines reproduced the local failure, with the text in the same positions. | [Controlled PDF copies and 24 checks](benchmarks/lab/README.md#which-marks-affected-the-pdf-reader) |
+| **PDF extraction** | Plain text dropped the cancellation marks on two revised dates. The strike-aware reader kept them. In Irys, removing the old dates and both strike lines took Quick from 0/3 to 3/3 on this case. | [Eight Irys control runs](benchmarks/irys-controls/README.md) · [Local PDF checks](benchmarks/lab/README.md#which-marks-affected-the-pdf-reader) |
 | **Saved tasks** | Our local importer saved the right deadlines in Todoman. Sending the same amendment again still rewrote all three tasks. Checking the saved time before editing reduced that to zero. | [Two task exports and replay steps](benchmarks/lab/README.md#saved-tasks) |
 
 The hosted comparison covers six development cases. Two labels are disputed. The local PDF experiment isolates what happened in our reader. The hosted runs recorded replies, and the task exports came from our own local test. An independently reviewed case with a separate workflow export is still open. [Evaluation methods](docs/EVALUATION.md) · [Disputed labels](docs/HOSTED-IRYS.md#label-review)

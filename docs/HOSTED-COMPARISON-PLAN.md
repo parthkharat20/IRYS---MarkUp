@@ -20,8 +20,8 @@ Twelve fresh Matter runs completed in Chrome on 29 December. Rajasthan was block
 | `rajasthan` · roads scan, page 4 | 2 | BLOCKED | BLOCKED | NOT RUN | NOT RUN |
 | `fcc` · original then extension together | 6 | PASS 6/6 | PASS 6/6 | NOT RUN | NOT RUN |
 | `embassy` · IIT Dhanbad corrigendum | 1 | FAIL 0/1 † | FAIL 0/1 † | NOT RUN | NOT RUN |
-| MHI controlled pair A · unchanged content re-export | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| MHI controlled pair B · struck values removed | 3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| MHI controlled pair A · unchanged content re-export | 3 | FAIL 0/3 | PASS 3/3 | NOT RUN | NOT RUN |
+| MHI controlled pair B · struck values removed | 3 | PASS 3/3 | PASS 3/3 | NOT RUN | NOT RUN |
 
 † Frozen score under label review.
 
@@ -41,7 +41,7 @@ Twelve fresh Matter runs completed in Chrome on 29 December. Rajasthan was block
 
 ### Control for the struck values
 
-The [local extraction experiment](../benchmarks/lab/README.md) now includes unchanged re-export, strike-only removal and complete removal of obsolete dates. The two hosted control rows above remain **NOT RUN**. Local parser results cannot fill a hosted cell.
+The [local extraction experiment](../benchmarks/lab/README.md) now includes unchanged re-export, strike-only removal and complete removal of obsolete dates. The [hosted controls](../benchmarks/irys-controls/README.md) then ran all four versions in fresh Quick and Thorough Matters. The local reader results remain separate.
 
 Use private working copies. Preserve the issuer files and their hashes. Use the unchanged original notice in both arms. From the same addendum, export A with all content intact and B with only the cancelled date tokens and their strike marks removed in rows 5 and 6. Use the same export settings. Preserve the replacement dates, positions, clocks, neighbouring rows and page geometry. Verify both the rendered differences and extracted text. Covering old values with white boxes can leave extractable text. If other content changes, log the confound and stop the controlled comparison.
 

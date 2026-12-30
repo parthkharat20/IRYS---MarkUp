@@ -1,5 +1,9 @@
 # Current handoff
 
+## Controlled Irys PDF test and README refresh
+
+[Eight private Matter runs](benchmarks/irys-controls/README.md) crossed four hash-checked PDF versions with Quick and Thorough. Quick matched every field only after the old date strings and strikes were removed together. Thorough matched all four. The README points directly to the public document and the three kinds of evidence. Rajasthan was retried and no matching source was obtained. An independently reviewed unseen case and outside task workflow export remain open.
+
 ## Matched attachment baselines
 
 [ChatGPT, Claude and Gemini](benchmarks/matched-pdf/README.md) received the six Irys PDF cases with the same ordered inputs and prompts. The retained set records 19 attempts, 17 graded replies, one JSON format failure and one Gemini error with a fresh retry. Rajasthan remains outside the matched set.

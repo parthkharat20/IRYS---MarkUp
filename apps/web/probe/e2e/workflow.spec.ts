@@ -420,6 +420,9 @@ for (const width of [1320, 375]) {
     await expect(pdfScores.getByRole('link', { name: 'Provider error' })).toHaveCount(1)
     await expect(pdfScores.getByRole('link', { name: /INVALID/ })).toHaveCount(1)
     await expect(pdfScores.getByRole('link')).toHaveCount(19)
+    const controls = scoreboard.getByRole('region', { name: 'Controlled Irys PDF scores' })
+    await expect(controls.getByRole('link')).toHaveCount(8)
+    await expect(controls.getByRole('link', { name: '0/3 FAIL' })).toHaveCount(3)
 
     await expect(scoreboard.getByText('Irys Thorough', {exact:true})).toHaveCount(7)
     await expect(scoreboard.getByText(/Hosted coverage · 7 of 8/)).toBeVisible()

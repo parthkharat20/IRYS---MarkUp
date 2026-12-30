@@ -1,3 +1,4 @@
+import { ControlRuns } from './ControlRuns'
 import { MatchedPdf } from './MatchedPdf'
 import {captures, groupRuns, matterCases, reviewNotes} from '../core/scoreboard'
 import cases from '../../../../benchmarks/hosted-suite/cases.json'
@@ -38,6 +39,7 @@ export function Scoreboard() {
       <strong> Verified artifact</strong> means the local run has replayable artifacts. These grades
       cover answers. The availability of an independent task export is a separate question.</p>
     <MatchedPdf />
+    <ControlRuns />
     <h3>Matched Matter PDFs · 29 Dec 2026</h3>
     <p>One private Matter per mode and case. Same prompt and files within each pair.
       Local hashes checked before upload. Provider copies unverified.</p>
