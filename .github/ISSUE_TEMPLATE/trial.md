@@ -1,20 +1,15 @@
 ---
 name: Report a MarkFlip trial
-about: Share a first or repeat run without uploading files
+about: Share one redacted receipt or explain where you got stuck
 title: "[Trial] "
 ---
 
 ## Trial outcome
 
-This issue will be public. Omit names, private links, filenames, documents, traces and credentials. Only share results you have permission to publish.
+What were you checking? Did you choose your own public PDF, try a sample or check a saved task list?
 
-- What job were you trying to do?
-- How did you hear about the trial? Event community, LinkedIn, a direct invitation, GitHub or somewhere else?
-- Optional trial alias. Reuse it for a repeat trial. It can be any made-up name.
-- Which version or public demo did you use? Was it your first or a repeat run?
-- Did you use a bundled example, your own public test or an independent sandbox?
-- What did you complete? What needed review, or prevented completion?
-- Did it catch a real regression? Describe the check and how you verified the outcome.
-- How long did your usual check take and how long did this take?
-- Which step did you reach? Example, own PDF, own board snapshot, or independent task export?
-- May we include your anonymised result in the public trial count? Yes / No
+What happened, or which step stopped you? For a repeat, mention your earlier issue number.
+
+If you have a result, use **Share anonymized result → Open pre-filled GitHub issue** in MarkFlip instead of retyping your answers here. Only submit a receipt you consent to publishing. Reports without a receipt help us fix problems but do not count as completed runs.
+
+This issue and your GitHub username will be public. Leave out files, raw answers, names, screenshots, credentials, private links and task exports.

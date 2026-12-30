@@ -1,5 +1,11 @@
 # Current handoff
 
+## Public PDF pilot · 30 December 2026
+
+The [volunteer thread](https://github.com/parthkharat20/IRYS---MarkUp/issues/1), [PDF invitation](https://x.com/ParthK70372/status/2137931285675040855) and [export request](https://x.com/ParthK70372/status/2137931414607909095) are recruitment only. Four separate replies on X later returned 404. Delivery is unverified. No external receipts or independent task export have been admitted. Review new reports against [the pilot rules](docs/TRIALS.md). Preserve the filed Hack2skill entry.
+
+The inspector recognizes byte-identical fictional fixtures even when renamed. The optional own-PDF statement stays outside the receipt. The 375 px browser check uses the real Mumbai Packet A row and manual selection because the PDF text runs also include prose. This is a maintainer regression test. The rewritten [repository brief](docs/SUBMISSION.md) includes the paired Irys results and the two label disputes.
+
 ## Extended hosted study · 29 December 2026
 
 Eight additional replies bring the [paired study](docs/HOSTED-IRYS.md#matched-pdf-runs) to 12 private Matters. Both modes matched BMC and FCC. Both disagreed with the hosted reference on West Bengal and IIT. [Check these two labels independently](docs/HOSTED-IRYS.md#label-review) before drawing any accuracy conclusion. The issuer timed out before either Rajasthan upload. Only retry with a matching SHA-256. Seven of eight hosted case IDs have an observation including the earlier Ministry original. No independent export, community trial or submission change.

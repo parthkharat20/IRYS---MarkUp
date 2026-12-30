@@ -1,57 +1,41 @@
-# IRYS Prove & Build · Challenge 02
+# MarkFlip · IRYS Prove & Build · Challenge 02
 
-[Hosted demo](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [92-second YouTube walkthrough](https://youtu.be/PGDrySKGW6E) · [Judge walkthrough and rerun](HOSTED-DEMO.md) · [Hosted run data](HOSTED-IRYS.md) · [Public PDF test evidence](TEST-EVIDENCE.md) · [Source](https://github.com/parthkharat20/IRYS---MarkUp)
+[Replay the bid deadline](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second walkthrough](https://youtu.be/PGDrySKGW6E) · [Inspect the original replies](HOSTED-IRYS.md) · [Download the offline replay](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip)
 
 ## Submission pitch
 
-**The bid was due 10 November. Hosted Irys Workbench answered 11 November.** On a public Ministry amendment, the original-only chat passed 3/3, then the amendment and identical follow-up each scored 0/3. Two separate fresh chats with both files attached also scored 0/3 each, including the later suite-prompt attempt. There are four post-amendment failures across three attachment chats, all on one tender. MarkFlip compares the agent’s dates with a reviewed key and can audit saved state when an independent export is available.
+The bid was due on 10 November. Irys Quick said 11 November. Both dates were in the amendment. The second one was when the Ministry would open the bids.
 
-The hosted case shows an answer failure on a real amendment. A separate local Irys Blackboard control shows the complementary risk. A deliberately faulty client reused correct answers and left six active entries, then nine. MarkFlip caught both conflicts in the saved state.
+That’s why I built MarkFlip. If I’m the person putting a deadline in the team calendar, I want to see the row that changed, the answer we relied on and the date that actually got saved. MarkFlip checks each of those separately. If I can’t get a task export, the last question stays open.
 
-## Where we stand
+## What happened when I checked again
 
-The signed-in [Challenge 02 form](https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6b17c4edf754aeba18a74bf1) weights product sense, engineering quality and go-to-market equally. The [Irys research methodology](https://www.irys.ai/research) informs our strict scoring. Its benchmark results do not apply to this project.
+In the [original chat](HOSTED-IRYS.md#observed-hosted-result), Quick got all three dates right before the amendment. After the new PDF arrived, the submission date was a day late. Asking again gave the same answer. In that earlier experiment, four replies after the amendment across three attachment chats each missed all three fields. One of those fields was an internal reminder calculated from the submission date, so the errors were related.
 
-| Criterion | Evidence today | Remaining risk |
-|---|---|---|
-| Product sense | A release check for teams turning bid amendments into tasks. One reviewed value, one agent answer and every active entry can be inspected together. | No observed customer workflow or willingness to pay. Count eligible revisions per team and time per check before sizing the opportunity. |
-| Engineering | Four tools each passed 3/3 in the matched fresh URL condition. Quick’s attachment runs used a different delivery method. The recorded local comparison comprised six GPT-6.2-sol sessions and two mixed-matter sessions, one per model. Both mixed-matter sessions passed all five stages. The 26 December browser rerun inspected 10 issuer PDFs. [Local methods](COMPARISON.md#what-actually-ran-on-22-december-2026) · [PDF evidence](TEST-EVIDENCE.md) The browser and CLI check separate exports, including repeat deliveries. The scripted client failed twice. | A small, author-labelled set. Hosted revision replacement, production task actions, automatic OCR and cost savings remain untested. |
-| Distribution | Public GitHub repository, a no-login test runner, a captioned demo and consent-based receipts. | Zero confirmed outside runs, independently reproduced regressions or repeat users. This is the biggest competitive gap. |
+I wanted to know whether the same thing happened in Thorough. On 29 December I ran both modes in separate private Matters with identical files and prompts for each case. On the Ministry pair, [Quick swapped the dates](../benchmarks/comparison/hosted-matter-mhi-amended-quick.jpg) and [Thorough got all three fields right](../benchmarks/comparison/hosted-matter-mhi-amended-thorough.jpg). Both modes matched every field on BARC, Mumbai and the FCC notices.
 
-**Defensible difference.** Existing tools already detect strike marks, alert on tenders or measure extraction coverage. The useful check is whether a specific obsolete value survives conversion or still competes with its replacement in memory, even when the final answer looks right. See the [market review](strategy/PRODUCT_BET.md) and [pdfmux comparison](COMPARISON.md). Avoid a novelty claim about PDF parsing alone.
+**The most useful surprise was a problem with my own test.** In West Bengal’s table, the revised column says “No Change”. Both modes kept the original cutoff. My hosted key expected `REVIEW`. The IIT notice also leaves room for disagreement about whether the clock carries forward. I kept the [source rows and original grades](HOSTED-IRYS.md#label-review) together so another reviewer can check my call.
 
-The project fits Challenge 02 on product and engineering evidence. It exercises hosted Irys on an actual revision and the open-source Blackboard on local read-backs. The highest-value result to add after filing is independent use of this workflow by bid coordinators or document automation teams. A controlled comparison with matching prompts and PDFs strengthens the empirical story.
+Seven of the 12 replies passed every field against the original labels. Four of the five misses involve those two disputed labels. Rajasthan’s issuer timed out before upload. One account and one reply per mode per case tell us what happened on those files. They don’t tell us how often it happens.
 
 ## Judge walkthrough
 
-Open with the actual late bid date in the [hosted result](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Show the source row, switch from Original to Amendment and Repeat question, then give judges the exact prompt and both PDFs. Close with the separate local saved-state control. Use the [90-second walkthrough](HOSTED-DEMO.md#walkthrough--about-90-seconds) for the on-screen steps and narration.
+1. Open the [hosted replay](https://parthkharat20.github.io/IRYS---MarkUp/#hosted). Switch from **Original** to **Amendment**, then **Repeat question**. Check rows 5 and 6 on page 1 of the [issuer addendum](https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1).
+2. Choose **See scoreboard and caveats**. Compare the two Ministry screenshots, then open the FCC replies. Both modes declined to invent missing times. The [earlier URL tests](HOSTED-IRYS.md#matched-fresh-issuer-url-runs) used links. Irys Thorough, ChatGPT, Claude and Gemini all matched three fields there. Gemini’s displayed mode changed mid-run. Those results can’t settle a comparison on uploaded PDFs.
+3. Open [Evidence](https://parthkharat20.github.io/IRYS---MarkUp/#evidence). In a separate **scripted local control**, a deliberately faulty client kept adding correct answers to Irys Blackboard. Six entries stayed active, then nine. That demonstrates why the saved list needs its own check. I didn’t observe a hosted task write.
+
+[Step-by-step rerun](HOSTED-DEMO.md) · [Prompt sheet](HOSTED-PROMPTS.md) · [Public PDF screenshots and traces](TEST-EVIDENCE.md) · [Local comparison methods](COMPARISON.md) · [Market assumptions](MARKET-SIZING.md)
 
 ## Distribution test
 
-Use the [local grader and public run sheet](../benchmarks/hosted-suite/README.md) for a fresh attempt. Report consented completions in the [trial ledger](TRIALS.md). The [market sizing worksheet](MARKET-SIZING.md) records the assumptions to test with coordinators. The [outreach drafts](LAUNCH-KIT.md) are ready for owner review.
+I’m asking five people to choose a public PDF I didn’t pick and check a deadline without coaching. If someone stops halfway through, I want to know which step lost them. I’m also looking for a workflow owner who can export the saved tasks from a disposable workspace. [Try either check](PILOT.md).
 
-Invite a bid-automation engineer and a coordinator to use a public revision without coaching. Measure attempts, completions, elapsed time, disputed fields, confirmed regressions and repeat use after a change. Ask which manual check this replaced. Retain outcomes only with consent through the [trial form](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=trial.md). Identify repeated reports from the same participant and distinguish demo plays from attempts with outside files. Share no private traces. Use the [independent protocol](EVALUATION.md) before counting an external task run.
-
-**[Published X recruitment post](https://x.com/ParthK70372/status/2135591495097098302)**
-
-The post opens with “3 correct answers. 6 active deadlines.” It identifies the deliberate fault in the local replay and invites readers to try the three-minute pilot. A post view does not count as a trial.
-
-The [hosted results post](https://x.com/ParthK70372/status/2135596236447355317) reports the original, amendment and repeat grades and links to the judge rerun.
-
-**Hack2skill community invitation draft**
-
-The Hack2skill Discord server requires membership screening and staff permission for self-promotion. Ask where an event pilot invitation is allowed before posting.
-
-I’m testing MarkFlip with bid coordinators and people building document-to-task workflows. The three-minute exercise uses a real tender amendment and a simulated register. If you have a public amendment of your own, the same guide shows how to check it and share an outcome. I’d like to know what you completed, what needed review, and where you got stuck. Please keep private documents and task details out of the feedback. [Try the pilot](PILOT.md) #ProveItWithIRYS
+The [PDF invitation](https://x.com/ParthK70372/status/2137931285675040855) and [task export request](https://x.com/ParthK70372/status/2137931414607909095) are public. As of the 29 December check, I had **no confirmed outside completions and no independent task export**. The [trial ledger](TRIALS.md) counts reviewed receipts separately from invitations, demo runs and repeat users. I haven’t measured time savings or willingness to pay.
 
 ## Submission status and evidence limits
 
-- The entrant confirmed filing MarkFlip under Challenge 02 on Hack2skill. The entry uses the public repository, live app, and 92-second YouTube walkthrough.
-- The MIT-licensed repository, method and issues returned HTTP 200 signed out. The [standalone replay](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip) allows signed-out evaluation independently of GitHub. The [public YouTube walkthrough](https://youtu.be/PGDrySKGW6E) features the author’s introduction and narration. The [X pilot invitation](https://x.com/ParthK70372/status/2136825687931830427) asks five testers to try a public tender.
-- The [attachment replay](HOSTED-IRYS.md#observed-hosted-result) has five saved Quick grades. The original passed 3/3, then same-chat amendment, repeat and each fresh pair returned 0/3. The [matched URL comparison](HOSTED-IRYS.md#matched-fresh-issuer-url-runs) has four 3/3 owner-transcribed replies. Gemini’s displayed mode changed during its run. The inputs and prompts do not support an attachment-versus-URL ranking. No hosted task export was observed.
-- The [live issuer PDF tests](https://parthkharat20.github.io/IRYS---MarkUp/#pdf-tests) present the scan review and AIC BARC controls with screenshots and downloadable rerun inputs. The [trial ledger](TRIALS.md) tracks outside completions separately.
-- Challenge 01 would require a separate check of its empirical report, size and public-post requirements. No dual entry is assumed.
+This is the repository brief, updated after the owner confirmed filing Challenge 02. The filed Hack2skill entry is unchanged. The judging categories are product sense, engineering and go-to-market. Numerical weights are unverified. The [Irys research methodology](https://www.irys.ai/research) informed the all-pass rule. MarkFlip’s results come from its own [published artifacts](../benchmarks/hosted-suite/scoreboard.json).
 
 ## Owner run sheet
 
-Follow the [matched comparison and closeout plan](HOSTED-COMPARISON-PLAN.md). Confirm the Irys account expiry and Hack2skill edit rules while signed in. Preserve the submitted entry unless a change is approved.
+[Matched comparison plan](HOSTED-COMPARISON-PLAN.md) · [Independent capture protocol](EVALUATION.md) · [Prior work and product scope](strategy/PRODUCT_BET.md)

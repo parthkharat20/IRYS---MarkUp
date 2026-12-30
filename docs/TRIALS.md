@@ -1,6 +1,14 @@
 # External trial ledger
 
-The [public ledger](../benchmarks/trials/ledger.json) has **zero verified external runs** as of the 26 December check. It counts completed, consented receipts from real outside testers after maintainer review. It does not count site visits, developer runs, demonstrations, distinct people or social views. A reviewed report remains **Community self-reported** unless separately corroborated. The counter measures admitted reports and does not certify reproduction of a vendor result.
+The [public ledger](../benchmarks/trials/ledger.json) has **zero verified external runs** as of the 29 December check. It counts completed, consented receipts from real outside testers after maintainer review. It does not count site visits, developer runs, demonstrations, distinct people or social views. A reviewed report remains **Community self-reported** unless separately corroborated. The counter measures admitted reports and does not certify reproduction of a vendor result.
+
+## Five-person pilot
+
+The [GitHub volunteer thread](https://github.com/parthkharat20/IRYS---MarkUp/issues/1) is a recruitment issue, excluded from the ledger. The [public invitation](https://x.com/ParthK70372/status/2137931285675040855) asks people to choose their own public notice. The [task export request](https://x.com/ParthK70372/status/2137931414607909095) is separate. An invitation, a volunteer offer and a completed check are three different events.
+
+For the five-person target, review distinct outside contributors with a consented **field** receipt who confirm they chose their own public PDF. The optional statement in the GitHub draft is a self-report. The fallback case ID alone proves nothing about the document. Check repeats privately and count each person once. A REVIEW verdict can be a completed check. A blocker without a grade cannot. Exact copies of MarkFlip’s fictional PDF fixtures are flagged as simulated in the inspector, even under another filename.
+
+For an independent export, verify the destination, time, revision and independent read-back under the [capture protocol](EVALUATION.md). A state receipt alone cannot establish those facts. Keep the original export private and obtain separate publication permission for a summary.
 
 ## Share a result
 

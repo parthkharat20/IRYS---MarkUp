@@ -11,6 +11,8 @@ MarkFlip helps bid teams catch a missed revision before a deadline becomes a mis
 
 [Quick start](#quick-start) · [Workflow](#workflow) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Installation](#installation-and-integration) · [Development](#development)
 
+**Have a public notice with a changed deadline?** [Check one date in your browser](https://parthkharat20.github.io/IRYS---MarkUp/#inspector) and [share a redacted result](docs/PILOT.md). If your workflow creates tasks, [volunteer a private test workspace](https://github.com/parthkharat20/IRYS---MarkUp/issues/new?template=task-export.md). Keep the export private.
+
 ## Same PDFs, same prompt, two Irys modes
 
 Irys Quick gave the technical opening date as the bid deadline. Thorough returned the correct date. Both got every field right on three other cases. Two more cases raised questions about **our own grading labels**.
