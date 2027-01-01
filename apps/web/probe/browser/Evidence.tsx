@@ -118,9 +118,9 @@ export function Evidence() {
   }
   return <article className="proof">
     <div className="proof-intro">
-      <span>MINISTRY OF HEAVY INDUSTRIES · LOCAL BLACKBOARD MCP</span>
+      <span>IRYS STATEFUL SWARMS · LOCAL BLACKBOARD MCP</span>
       <h1>Did the old deadline stay active?</h1>
-      <p>The bid moved from 13 October to 10 November. Follow three dates from a public
+      <p>The bid moved from 13 October to 10 November. Follow three dates from a Ministry of Heavy Industries
         amendment into an AI agent’s saved memory.</p>
       <div className="row">
         <a href="https://www.heavyindustries.gov.in/sites/default/files/2026-10/addendum_1_extension_of_bid_submission_date.pdf#page=1"
@@ -164,8 +164,8 @@ export function Evidence() {
         <a href={repo + '/tree/main/benchmarks/comparison'} target="_blank" rel="noreferrer">Raw runs on GitHub</a>
       </div>
       <p>Unzip the kit. Run <code>make blackboard</code> in the MarkFlip folder with Node 24,
-        npm, Python 3.12 and Make. No API key required.</p>
-      <p>Local Irys open-source package · No hosted Workbench trial or external task export.
+        npm, Python 3.12 and Make. No API key required. The two FAIL lines are expected for the scripted control.</p>
+      <p>This replay checks local memory. It cannot verify an external task update.
         {final ? ' Scored from the final file on disk.' : ' Scored from the MCP read-back.'}</p>
     </section>
     <LocalBoard />

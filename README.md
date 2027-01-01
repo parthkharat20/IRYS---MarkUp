@@ -29,7 +29,13 @@ The SDK reads the saved date from a separate export. An assistant saying “upda
 
 [![Simulated replay. The reviewed date and reply both say 6 January. The exported task says 7 January. MarkFlip checks the task ID and flags the stale date.](assets/readme/task-replay.svg)](docs/ARCHITECTURE.md)
 
-## One tender, two dates
+## What stayed in the local Irys Blackboard?
+
+[Replay the amendment](https://parthkharat20.github.io/IRYS---MarkUp/#evidence) and select **Repeat**. The recorded agent kept three deadlines active. Switch to **Scripted append control**. The same three answers are correct, but nine entries are active. We deliberately introduced that bug in the test client.
+
+Run `make blackboard` in the extracted [replay kit](https://parthkharat20.github.io/IRYS---MarkUp/markflip-replay.zip). MarkFlip replays recorded operations against [Irys Stateful Swarms’ Blackboard MCP](examples/blackboard/package.json) and checks the server’s saved JSON after each step. No model key required. [Method and raw events](docs/COMPARISON.md#2-a-real-amendment-persisted-across-processes)
+
+## Irys Workbench · One tender, two dates
 
 India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. The next row said **11 November**, the day bids would be opened. Irys Quick gave 11 November as the submission deadline. Irys Thorough gave 10 November with the same two PDFs and prompt.
 

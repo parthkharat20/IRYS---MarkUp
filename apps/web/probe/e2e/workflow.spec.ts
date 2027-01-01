@@ -187,6 +187,8 @@ test('grades an assistant response against the public case locally', async ({pag
 
 test('replays real MCP read-backs separately from scripted append and exports trace', async ({page}) => {
   await page.goto('./#evidence')
+  await expect(page.getByText('IRYS STATEFUL SWARMS · LOCAL BLACKBOARD MCP')).toBeVisible()
+  await expect(page.getByText(/two FAIL lines are expected/)).toBeVisible()
   const status = page.getByRole('status')
   await expect(status).toContainText('PASS')
   await page.getByRole('button', {name:'Fresh', exact:true}).click()

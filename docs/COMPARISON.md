@@ -1,6 +1,6 @@
 # Did the obsolete deadline survive?
 
-[Blind challenge](https://markflip.suregiraffe512.chatgpt.site/#challenge) · [Evidence replay](https://markflip.suregiraffe512.chatgpt.site/#evidence) · [68-second local replay archive](walkthrough.mp4) · [Run files](../benchmarks/comparison/)
+[Blind challenge](https://parthkharat20.github.io/IRYS---MarkUp/#challenge) · [Evidence replay](https://parthkharat20.github.io/IRYS---MarkUp/#evidence) · [68-second local replay archive](walkthrough.mp4) · [Run files](../benchmarks/comparison/)
 
 A bid operations engineer needs to decide whether to release an amendment workflow. One question tests the PDF conversion. Can a reader distinguish the cancelled date? A second tests the answer. Did the agent identify the revision? A third tests persistence. Does its saved memory have exactly one correct active value per deadline? A task system needs its own export before anyone can claim the team’s calendar changed.
 
@@ -19,7 +19,7 @@ The first regrades saved answers and state offline. The second also installs loc
 
 The first six GPT-6.2-sol sessions compared input formats, exercised memory and tested US filings, two sessions each. Two additional sessions ran the mixed document sequence below, one per model. Readers were instructed to use only their assigned packets. They received no key, scored output, expected dates or solution-specific filenames. The image reader for the first comparison needed one retry after an execution limit. We retained the completed answers, with whitespace normalized. The runner did not expose sampling settings, token totals or billed costs. No tuning was performed between conditions.
 
-One operator selected and labelled the cases. These are small development measurements. Distinct sessions on the same model do not give independent human ground truth. There was no hosted Irys run, no customer trial and no external task action. The hosted interface reached sign-in before capture. The open-source package and the hosted product have different boundaries.
+One operator selected and labelled the cases. These are small development measurements. Distinct sessions on the same model do not give independent human ground truth. On 22 December we reached the Workbench sign-in screen. These local tests involved no customer or external task action. The [later Workbench tests](https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/HOSTED-IRYS.md) measured answers separately.
 
 ### 1. Same questions, different inputs
 
@@ -138,4 +138,4 @@ Exit 0 means all memory checks passed, 1 means a mismatch or review and 2 indica
 
 ## What remains unproven
 
-[Hosted Irys Workbench](https://www.irys.ai/docs/workbench) fresh versus in-place is blocked at sign-in. Use a disposable, authorised workspace and the [capture protocol](EVALUATION.md) after access. A second upload into a new chat is a fresh condition. If revision replacement or an independent export is unavailable, mark that condition unsupported. A second human must freeze an unseen key before a customer run. We have no evidence of paid demand, external adoption, time savings, automatic repair or production reliability.
+We tested fresh uploads and same-chat attachments in hosted Irys Workbench. Neither establishes what happens when a document is replaced in place. Use a disposable, authorised workspace and the [capture protocol](https://github.com/parthkharat20/IRYS---MarkUp/blob/main/docs/EVALUATION.md) to test replacement. If revision replacement or an independent export is unavailable, mark that condition unsupported. A second human must freeze an unseen key before a customer run. We have no evidence of paid demand, external adoption, time savings, automatic repair or production reliability.
