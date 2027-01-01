@@ -21,6 +21,14 @@ physical_deposit  STALE_TASK
 | **Chrome** | Keep the PDF inspector one click away. It processes files locally and requests no extension permissions. | [Download ZIP](https://parthkharat20.github.io/IRYS---MarkUp/markflip-extension.zip) · [Load unpacked](docs/INSTALL.md#chrome-extension) |
 | **Python or CI** | Compare a reviewed deadline, an assistant answer and a separate task export. Use the SDK from Python or the CLI in a build. | [Download wheel](https://parthkharat20.github.io/IRYS---MarkUp/markflip-0.1.0-py3-none-any.whl) · [SDK and CLI guide](docs/INSTALL.md#python-sdk-and-cli) |
 
+[Get v0.1.0 with SHA-256 checksums](https://github.com/parthkharat20/IRYS---MarkUp/releases/tag/v0.1.0)
+
+## How MarkFlip catches a stale task
+
+The SDK reads the saved date from a separate export. An assistant saying “updated” is never proof that the task changed.
+
+[![Simulated replay. The reviewed date and reply both say 6 January. The exported task says 7 January. MarkFlip checks the task ID and flags the stale date.](assets/readme/task-replay.svg)](docs/ARCHITECTURE.md)
+
 ## One tender, two dates
 
 India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. The next row said **11 November**, the day bids would be opened. Irys Quick gave 11 November as the submission deadline. Irys Thorough gave 10 November with the same two PDFs and prompt.
@@ -29,19 +37,24 @@ India’s Ministry of Heavy Industries moved a bid deadline to **10 November**. 
 
 [Open the comparison](https://parthkharat20.github.io/IRYS---MarkUp/#hosted) · [Watch the 92-second demo](https://youtu.be/PGDrySKGW6E)
 
+## Same PDFs, same prompt
+
+We used the same attachments and prompt for each case across five settings. Each cell counts matching fields in a single reply. These chats tested answers only.
+
+[![Six-case results. Only Irys Quick missed the Ministry deadline. All five passed BARC. The table links to the original replies, the Gemini retry and both disputed keys.](assets/readme/matched-pdfs.svg)](benchmarks/matched-pdf/README.md)
+
+[Scores and screenshots](benchmarks/matched-pdf/README.md) · [Disputed labels](docs/HOSTED-IRYS.md#label-review)
+
+- **An edit changed the Quick result.** Quick scored 0/3 on the issuer PDF, a visually identical re-export and a strike-only edit. It scored 3/3 when both old date strings and their strikes were removed. Thorough scored 3/3 each time. [Eight Workbench runs](benchmarks/irys-controls/README.md)
+- **Correct dates can still be rewritten.** In our local Todoman test, sending the same amendment again rewrote three already-correct tasks. Checking the saved deadline first reduced that to zero. [Task exports and PDF controls](benchmarks/lab/README.md)
+
+The hosted studies used known cases. The Todoman export came from our own test. An independent workflow export is still open. [Evaluation protocol](docs/EVALUATION.md)
+
 ## Chrome extension in use
 
 **Chrome extension.** We opened the Ministry addendum in the installed extension. It flagged the cancelled date when the extracted cell carried it without the strike. The same check passed when the extraction preserved the mark.
 
 ![Installed MarkFlip Chrome extension showing the Ministry PDF and flagging the unmarked cancelled date as OLD_UNMARKED](assets/readme/chrome-extension-in-use.png)
-
-## What we can show
-
-- **Same PDFs across five settings.** On the Ministry case, ChatGPT, Claude and Gemini on retry also got the submission date right. The six-case comparison includes the misses, one provider error, and two disputed labels. [Replies and screenshots](benchmarks/matched-pdf/README.md)
-- **An edit changed the Quick result.** Quick scored 0/3 on the issuer PDF, a visually identical re-export and a strike-only edit. It scored 3/3 when both old date strings and their strikes were removed. Thorough scored 3/3 each time. [Eight Workbench runs](benchmarks/irys-controls/README.md)
-- **Correct dates can still be rewritten.** In our local Todoman test, sending the same amendment again rewrote three already-correct tasks. Checking the saved deadline first reduced that to zero. [Task exports and PDF controls](benchmarks/lab/README.md)
-
-The hosted studies used known cases. The Todoman export came from our own test. An independent workflow export is still open. [Evaluation protocol](docs/EVALUATION.md)
 
 ## Run the replay
 

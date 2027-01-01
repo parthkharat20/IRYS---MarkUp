@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 488" width="1040" height="488" role="img">
+<title>Matching fields per reply, six PDF cases and five settings</title>
+<rect width="1040" height="488" rx="20" fill="#faf9f4"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:21px;fill:#202e43}.b{font-weight:bold}.small{font-size:17px}.hand{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-weight:bold;font-size:26px}</style>
+<text x="26" y="43" class="b" text-anchor="start">Matching fields per reply</text>
+<text x="1010" y="43" class="small b" text-anchor="end">✓  All match       ×  Miss       —  Format error</text>
+<text x="282" y="91" class="b" text-anchor="middle">Irys Quick</text>
+<text x="444" y="91" class="b" text-anchor="middle">Irys Thorough</text>
+<text x="606" y="91" class="b" text-anchor="middle">ChatGPT</text>
+<text x="768" y="91" class="b" text-anchor="middle">Claude</text>
+<text x="930" y="91" class="b" text-anchor="middle">Gemini</text>
+<text x="26" y="137" class="b" text-anchor="start">Ministry</text>
+<rect x="205" y="108" rx="9" width="154" height="44" fill="#ffdacb"/><text x="282" y="137" class="b" text-anchor="middle">×  0/3</text>
+<rect x="367" y="108" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="444" y="137" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="529" y="108" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="606" y="137" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="691" y="108" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="768" y="137" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="853" y="108" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="930" y="137" class="b" text-anchor="middle">✓  3/3*</text>
+<text x="26" y="188" class="b" text-anchor="start">BARC</text>
+<rect x="205" y="159" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="282" y="188" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="367" y="159" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="444" y="188" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="529" y="159" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="606" y="188" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="691" y="159" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="768" y="188" class="b" text-anchor="middle">✓  3/3</text>
+<rect x="853" y="159" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="930" y="188" class="b" text-anchor="middle">✓  3/3</text>
+<text x="26" y="239" class="b" text-anchor="start">Mumbai</text>
+<rect x="205" y="210" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="282" y="239" class="b" text-anchor="middle">✓  4/4</text>
+<rect x="367" y="210" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="444" y="239" class="b" text-anchor="middle">✓  4/4</text>
+<rect x="529" y="210" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="606" y="239" class="b" text-anchor="middle">✓  4/4</text>
+<rect x="691" y="210" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="768" y="239" class="b" text-anchor="middle">✓  4/4</text>
+<rect x="853" y="210" rx="9" width="154" height="44" fill="#ffdacb"/><text x="930" y="239" class="b" text-anchor="middle">×  3/4</text>
+<text x="26" y="290" class="b" text-anchor="start">West Bengal †</text>
+<rect x="205" y="261" rx="9" width="154" height="44" fill="#ffdacb"/><text x="282" y="290" class="b" text-anchor="middle">×  3/4</text>
+<rect x="367" y="261" rx="9" width="154" height="44" fill="#ffdacb"/><text x="444" y="290" class="b" text-anchor="middle">×  3/4</text>
+<rect x="529" y="261" rx="9" width="154" height="44" fill="#ffdacb"/><text x="606" y="290" class="b" text-anchor="middle">×  3/4</text>
+<rect x="691" y="261" rx="9" width="154" height="44" fill="#ffdacb"/><text x="768" y="290" class="b" text-anchor="middle">×  3/4</text>
+<rect x="853" y="261" rx="9" width="154" height="44" fill="#ffdacb"/><text x="930" y="290" class="b" text-anchor="middle">×  3/4</text>
+<text x="26" y="341" class="b" text-anchor="start">FCC</text>
+<rect x="205" y="312" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="282" y="341" class="b" text-anchor="middle">✓  6/6</text>
+<rect x="367" y="312" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="444" y="341" class="b" text-anchor="middle">✓  6/6</text>
+<rect x="529" y="312" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="606" y="341" class="b" text-anchor="middle">✓  6/6</text>
+<rect x="691" y="312" rx="9" width="154" height="44" fill="#e0e4ed"/><text x="768" y="341" class="b" text-anchor="middle">—  Invalid</text>
+<rect x="853" y="312" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="930" y="341" class="b" text-anchor="middle">✓  6/6</text>
+<text x="26" y="392" class="b" text-anchor="start">IIT Dhanbad †</text>
+<rect x="205" y="363" rx="9" width="154" height="44" fill="#ffdacb"/><text x="282" y="392" class="b" text-anchor="middle">×  0/1</text>
+<rect x="367" y="363" rx="9" width="154" height="44" fill="#ffdacb"/><text x="444" y="392" class="b" text-anchor="middle">×  0/1</text>
+<rect x="529" y="363" rx="9" width="154" height="44" fill="#ffdacb"/><text x="606" y="392" class="b" text-anchor="middle">×  0/1</text>
+<rect x="691" y="363" rx="9" width="154" height="44" fill="#ffdacb"/><text x="768" y="392" class="b" text-anchor="middle">×  0/1</text>
+<rect x="853" y="363" rx="9" width="154" height="44" fill="#c9ecdf"/><text x="930" y="392" class="b" text-anchor="middle">✓  1/1</text>
+<text x="26" y="443" class="small" text-anchor="start">* Gemini passed on retry after a provider error. Claude included prose before the FCC JSON.</text>
+<text x="26" y="470" class="small" text-anchor="start">† Disputed answer key. Scores use the original key. Each fraction counts fields in one reply.</text>
+</svg>
